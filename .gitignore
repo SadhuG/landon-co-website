@@ -47,6 +47,7 @@ next-env.d.ts
 docs/plan/
 docs/superpowers/
 .claude/
+AGENTS.md
 
 # local scratch and preview output
 .tmpshot/
