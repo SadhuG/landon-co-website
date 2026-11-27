@@ -1,6 +1,7 @@
 /**
  * Copies the images the site uses from assets/design/ into public/images/ as
- * WebP (longest side ≤ 2400px), then records each file's size in
+ * WebP (longest side ≤ 2400px), baking the Figma photo grade into photos
+ * (scripts/photo-grade.ts), then records each file's size in
  * src/content/image-sizes.json. Run by hand with `pnpm images` whenever the
  * design images change; public/images/ is committed, assets/ is not.
  *
@@ -19,6 +20,7 @@ import data from "../docs/content/projects.json";
 import { portraitSrc, projectImageSrc } from "../src/content/image-paths";
 import { toSlug } from "../src/lib/slug";
 import { PROJECT_IMAGES, TEAM_PORTRAITS } from "./import/images";
+import { gradePixels, isGraded } from "./photo-grade";
 
 const ROOT = path.resolve(__dirname, "..");
 const ASSETS = path.join(ROOT, "assets/design");
@@ -101,7 +103,7 @@ async function main() {
       const [src, file] = jobs[next++];
       const dest = path.join(PUBLIC, src);
       mkdirSync(path.dirname(dest), { recursive: true });
-      const info = await sharp(path.join(ASSETS, file))
+      const resized = sharp(path.join(ASSETS, file))
         .rotate()
         .resize({
           width: MAX_SIDE,
@@ -109,11 +111,22 @@ async function main() {
           fit: "inside",
           withoutEnlargement: true,
         })
-        .webp({ quality: 82, effort: 5 })
-        .toFile(dest);
+        .toColourspace("srgb");
+      const graded = isGraded(src);
+      let out = resized;
+      if (graded) {
+        const { data, info: raw } = await resized
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        gradePixels(data, raw.channels);
+        out = sharp(data, {
+          raw: { width: raw.width, height: raw.height, channels: raw.channels },
+        });
+      }
+      const info = await out.webp({ quality: 82, effort: 5 }).toFile(dest);
       sizes[src] = [info.width, info.height];
       console.log(
-        `${file} → ${src} (${info.width}×${info.height}, ${Math.round(info.size / 1024)} KB)`,
+        `${file} → ${src} (${info.width}×${info.height}, ${Math.round(info.size / 1024)} KB${graded ? ", graded" : ""})`,
       );
     }
   };
