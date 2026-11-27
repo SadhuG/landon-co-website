@@ -13,6 +13,64 @@
   --color-stone: #6b675f;
   --color-laterite: #9a4f2e;
   --color-ink-15: #11111126;
+
+  /* Type scale: Figma text styles "Geist/*" (Caption 13 px is retired: no 13 px text).
+     Line heights are in px because Figma rounds each style's % line height to whole
+     pixels when it lays text out (Heading 1: 105% of 56 = 58.8 -> 59 per line). */
+  --text-display: 96px;
+  --text-display--line-height: 96px;
+  --text-display--letter-spacing: -0.04em;
+  --text-h1: 56px;
+  --text-h1--line-height: 59px;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: 36px;
+  --text-h2--line-height: 40px;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 500;
+  --text-h3: 24px;
+  --text-h3--line-height: 29px;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 500;
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 30px;
+  --text-body: 17px;
+  --text-body--line-height: 26px;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  /* Geist/Label is Geist Mono: pair with font-mono. */
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--letter-spacing: 0.06em;
+  /* Mobile styles "Geist/Mobile/*". */
+  --text-m-display: 48px;
+  --text-m-display--line-height: 48px;
+  --text-m-display--letter-spacing: -0.03em;
+  --text-m-h1: 36px;
+  --text-m-h1--line-height: 38px;
+  --text-m-h1--letter-spacing: -0.02em;
+  --text-m-h2: 28px;
+  --text-m-h2--line-height: 32px;
+  --text-m-h2--letter-spacing: -0.015em;
+  --text-m-h2--font-weight: 500;
+  --text-m-h3: 20px;
+  --text-m-h3--line-height: 24px;
+  --text-m-h3--letter-spacing: -0.01em;
+  --text-m-h3--font-weight: 500;
+
+  /* Layout, measured from Figma auto-layout (Design page 175:7395). */
+  --spacing-nav: 99px; /* desktop nav: 24 + 50 + 24 + 1 px ink-15 line */
+  --spacing-nav-mobile: 65px; /* mobile nav: 10 + 44 + 10 + 1 px line */
+  --spacing-page-x: 80px; /* desktop page margin (1280 content in 1440) */
+  --spacing-page-x-mobile: 20px; /* mobile page margin (350 content in 390) */
+  --spacing-section: 120px; /* section padding, site pages */
+  --spacing-section-mobile: 64px;
+  --spacing-section-home: 80px; /* homepage section padding */
+  --spacing-section-home-mobile: 56px;
+  --spacing-title-gap: 64px; /* section title to content, site pages */
+  --spacing-title-gap-home: 72px;
+  --spacing-title-gap-home-mobile: 40px;
+  --container-page: 1440px;
+  --container-summary: 440px; /* section header summary width */
 }
 
 @theme inline {

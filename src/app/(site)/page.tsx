@@ -1,14 +1,29 @@
-import { Button } from "@/components/ui/button";
+import { ArrowLink } from "@/components/site/arrow-link";
+import { Container } from "@/components/site/container";
+import { SectionHeader } from "@/components/site/section-header";
 
+/** Placeholder until phase 04 builds the homepage sections. */
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-start justify-center gap-4 px-6 py-24 md:px-16">
-      <p className="font-mono text-sm text-laterite">P—021</p>
-      <h1 className="text-5xl font-medium tracking-tight">Landon &amp; Co.</h1>
-      <p className="max-w-md border-t border-ink-15 pt-4 text-stone">
-        Site build in progress.
-      </p>
-      <Button>Start a project</Button>
-    </main>
+    <Container className="flex flex-col gap-title-gap py-section-mobile lg:py-section">
+      <SectionHeader
+        as="h1"
+        title={
+          <>
+            Homes, offices and cafés
+            <br />
+            we drew, built
+            <br />
+            and handed over.
+          </>
+        }
+        summary="Site build in progress. The homepage sections arrive in the next phase."
+      />
+      <div>
+        <ArrowLink kind="page" href="/projects">
+          View all projects
+        </ArrowLink>
+      </div>
+    </Container>
   );
 }
