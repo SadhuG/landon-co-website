@@ -43,3 +43,15 @@ export function validateEnquiry(input: Enquiry): {
   if (!v("message")) errors.message = ENQUIRY_ERRORS.message;
   return { ok: Object.keys(errors).length === 0, errors };
 }
+
+export type EnquiryResult = { ok: boolean; errors: EnquiryErrors };
+
+/** The five fields from a submitted form; anything else is ignored. */
+export function readEnquiry(data: FormData): Enquiry {
+  return Object.fromEntries(
+    ENQUIRY_FIELDS.map((k) => {
+      const value = data.get(k);
+      return [k, typeof value === "string" ? value : ""];
+    }),
+  ) as Enquiry;
+}

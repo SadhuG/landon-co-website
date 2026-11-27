@@ -5,7 +5,12 @@ import { SmartLink } from "./smart-link";
 /** ↗ goes to a separate page; → opens a side panel on the same page. */
 export const ARROWS = { page: "↗", panel: "→" } as const;
 
-type Common = { children: ReactNode; className?: string };
+type Common = {
+  children: ReactNode;
+  className?: string;
+  /** false hides the arrow (Figma "Send another note" uses the link style without one). */
+  arrow?: boolean;
+};
 
 export type ArrowLinkProps =
   | (Common & { kind: "page"; href: string } & Omit<
@@ -26,11 +31,12 @@ const styles =
   "inline-flex items-center gap-2 pt-1 pb-[5px] text-small text-ink shadow-[inset_0_-1px_0_var(--color-ink)] transition-shadow hover:shadow-[inset_0_-2px_0_var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-laterite";
 
 export function ArrowLink(props: ArrowLinkProps) {
-  const arrow = (
-    <span aria-hidden="true" data-arrow>
-      {ARROWS[props.kind]}
-    </span>
-  );
+  const arrow =
+    props.arrow === false ? null : (
+      <span aria-hidden="true" data-arrow>
+        {ARROWS[props.kind]}
+      </span>
+    );
 
   if (props.kind === "page") {
     const { children, className, href, ...rest } = props;
@@ -60,8 +66,11 @@ export function ArrowLink(props: ArrowLinkProps) {
   );
 }
 
-function withoutKind<T extends { kind: string }>(props: T): Omit<T, "kind"> {
+function withoutKind<T extends { kind: string; arrow?: boolean }>(
+  props: T,
+): Omit<T, "kind" | "arrow"> {
   const rest: Partial<T> = { ...props };
   delete rest.kind;
-  return rest as Omit<T, "kind">;
+  delete rest.arrow;
+  return rest as Omit<T, "kind" | "arrow">;
 }

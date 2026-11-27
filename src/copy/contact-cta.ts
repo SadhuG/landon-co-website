@@ -39,6 +39,6 @@ export const enquiryForm = {
   },
   submit: "Send enquiry",
   sending: "Sending…",
-  /** Figma prototype: every Send enquiry goes to Contact · Sent (phase 06). */
+  /** Figma prototype: every Send enquiry goes to Contact · Sent. */
   sentHref: "/contact/sent",
 };

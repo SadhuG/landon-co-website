@@ -2,31 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLink } from "@/components/site/arrow-link";
 import { Container } from "@/components/site/container";
+import { Fact } from "@/components/site/facts";
 import type { Project } from "@/content";
 import { projectDetail as copy } from "@/copy/projects";
 import { projectCodeLine } from "@/lib/project-code";
 import { serviceLinks } from "@/lib/projects";
 import { objectPosition } from "@/lib/site-image";
 
-function Fact({
-  label,
-  children,
-  center,
-}: {
+/** Facts row: key 120 + 24 gap (mobile 112 + 16). */
+function DetailFact(props: {
   label: string;
   children: React.ReactNode;
   center?: boolean;
 }) {
   return (
-    <div
-      className={
-        "flex gap-4 border-t border-ink-15 py-3 lg:gap-6 " +
-        (center ? "items-center" : "items-start")
-      }
-    >
-      <dt className="w-28 shrink-0 text-small text-stone lg:w-30">{label}</dt>
-      <dd className="min-w-0 flex-1 text-small">{children}</dd>
-    </div>
+    <Fact {...props} keyClassName="w-28 lg:w-30" className="gap-4 lg:gap-6" />
   );
 }
 
@@ -59,10 +49,12 @@ export function DetailHeader({ project }: { project: Project }) {
             <p className="text-body-lg">{project.oneLiner}</p>
           </div>
           <dl className="w-full lg:ml-auto lg:w-[400px] lg:shrink-0">
-            <Fact label={copy.facts.location}>{project.location}</Fact>
-            <Fact label={copy.facts.year}>{project.year}</Fact>
-            <Fact label={copy.facts.size}>{project.size}</Fact>
-            <Fact label={copy.facts.services} center>
+            <DetailFact label={copy.facts.location}>
+              {project.location}
+            </DetailFact>
+            <DetailFact label={copy.facts.year}>{project.year}</DetailFact>
+            <DetailFact label={copy.facts.size}>{project.size}</DetailFact>
+            <DetailFact label={copy.facts.services} center>
               <span className="flex flex-wrap gap-x-4">
                 {services.map((s) => (
                   <ArrowLink key={s.label} kind="page" href={s.href}>
@@ -70,7 +62,7 @@ export function DetailHeader({ project }: { project: Project }) {
                   </ArrowLink>
                 ))}
               </span>
-            </Fact>
+            </DetailFact>
           </dl>
         </div>
       </Container>

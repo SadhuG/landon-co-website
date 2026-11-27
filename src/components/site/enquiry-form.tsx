@@ -1,12 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, useTransition, type ReactNode } from "react";
+import { sendEnquiry } from "@/app/(site)/contact/actions";
 import { enquiryForm as copy } from "@/copy/contact-cta";
 import {
   ENQUIRY_FIELDS,
+  readEnquiry,
   validateEnquiry,
-  type Enquiry,
   type EnquiryErrors,
   type EnquiryField,
 } from "@/lib/enquiry";
@@ -50,7 +51,14 @@ function Field({
         name,
         "aria-invalid": Boolean(error),
         "aria-describedby": error ? errorId : undefined,
-        className: cn(fieldBox, error ? "border-laterite" : "border-ink"),
+        // An invalid field stays Laterite while focused (2 px, like Focus),
+        // so the error still reads when the form moves focus to it.
+        className: cn(
+          fieldBox,
+          error
+            ? "border-laterite focus:border-laterite focus:shadow-[inset_0_0_0_1px_var(--color-laterite)]"
+            : "border-ink",
+        ),
       })}
       {error ? (
         <p id={errorId} className="text-small text-laterite">
@@ -62,29 +70,37 @@ function Field({
 }
 
 /**
- * The enquiry form from the homepage CTA. Checks the fields in the browser
- * (same rules the server will use, src/lib/enquiry.ts), then goes to the
- * Contact · Sent page as in the Figma prototype. Delivery is phase 06.
+ * The enquiry form (homepage CTA, site-page contact blocks and /contact).
+ * Checks the fields in the browser, then sends them to the `sendEnquiry`
+ * server action, which checks them again with the same rules
+ * (src/lib/enquiry.ts). Invalid fields get the Figma error state and the
+ * first one takes focus; a sent note goes to Contact · Sent, as in the
+ * Figma prototype (every Send enquiry → Contact · Sent).
  */
 export function EnquiryForm({ className }: { className?: string }) {
   const router = useRouter();
   const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [pending, startTransition] = useTransition();
+
+  const showErrors = (form: HTMLFormElement, next: EnquiryErrors) => {
+    setErrors(next);
+    const first = ENQUIRY_FIELDS.find((k) => next[k]);
+    if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+  };
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const values = Object.fromEntries(
-      ENQUIRY_FIELDS.map((k) => [k, String(data.get(k) ?? "")]),
-    ) as Enquiry;
-    const result = validateEnquiry(values);
-    setErrors(result.errors);
-    if (!result.ok) {
-      const first = ENQUIRY_FIELDS.find((k) => result.errors[k]);
-      e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
-      return;
-    }
-    // TODO(delivery): phase 06 sends this through a server action.
-    router.push(copy.sentHref);
+    if (pending) return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const result = validateEnquiry(readEnquiry(data));
+    showErrors(form, result.errors);
+    if (!result.ok) return;
+    startTransition(async () => {
+      const sent = await sendEnquiry(data);
+      if (sent.ok) router.push(copy.sentHref);
+      else showErrors(form, sent.errors);
+    });
   };
 
   return (
@@ -174,13 +190,14 @@ export function EnquiryForm({ className }: { className?: string }) {
       </Field>
       <button
         type="submit"
+        aria-disabled={pending}
         className={cn(
           buttonStyles.base,
           buttonStyles.primary,
           "mt-6 w-full cursor-pointer lg:w-auto lg:self-start",
         )}
       >
-        {copy.submit}
+        {pending ? copy.sending : copy.submit}
       </button>
     </form>
   );
