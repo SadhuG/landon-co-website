@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe coherence review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111111;--paper:#ffffff;--lime:#F3F0EA;--stone:#6B675F;--lat:#9A4F2E;--rule:rgba(17,17,17,.15)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#F3F0EA;--paper:#161615;--lime:#22211F;--stone:#A8A398;--lat:#D08A68;--rule:rgba(243,240,234,.18)}}
+:root[data-theme="dark"]{--ink:#F3F0EA;--paper:#161615;--lime:#22211F;--stone:#A8A398;--lat:#D08A68;--rule:rgba(243,240,234,.18)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Geist,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+header.top{border-bottom:1px solid var(--rule);padding:20px 0}
+header.top .wrap{display:flex;justify-content:space-between;font:12px/1.3 "Geist Mono",monospace;letter-spacing:.06em;color:var(--stone)}
+h1{font-weight:400;font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.04em;margin:72px 0 24px;max-width:14ch}
+h2{font-weight:400;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;line-height:1.05;margin:0}
+h3{font-weight:500;font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.lede{font-size:20px;max-width:60ch;margin:0 0 56px}
+section{border-top:1px solid var(--ink);padding:28px 0 72px}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:36px}
+.head p{color:var(--stone);margin:6px 0 0;max-width:46ch}
+.code{font:12px/1.3 "Geist Mono",monospace;letter-spacing:.06em;color:var(--lat)}
+figure{margin:0 0 40px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);background:#E8E5DE}
+figcaption{font-size:14px;color:var(--stone);margin-top:10px;max-width:70ch}
+/* matrix */
+.matrix{width:100%;border-collapse:collapse;font-size:14px}
+.matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:middle}
+.matrix thead th{font-weight:500;font-size:13px;color:var(--stone);white-space:nowrap}
+.matrix td.c{text-align:center;width:9%}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%}
+.ok{background:var(--ink)}
+.off{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--lat);position:relative}
+.off::after{content:"";position:absolute;inset:5px 1px;background:var(--lat)}
+.part{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.na{width:12px;height:1px;background:var(--stone);border-radius:0;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:20px;font-size:14px;color:var(--stone);margin:16px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.scroll{overflow-x:auto}
+/* fixes */
+ol.fixes{list-style:none;padding:0;margin:0;counter-reset:f}
+ol.fixes li{counter-increment:f;display:grid;grid-template-columns:56px 1fr 160px;gap:20px;border-top:1px solid var(--rule);padding:22px 0}
+ol.fixes li::before{content:counter(f,decimal-leading-zero);font:12px/1.9 "Geist Mono",monospace;color:var(--stone)}
+ol.fixes p{margin:0;max-width:68ch}
+ol.fixes .why{color:var(--stone);font-size:15px;margin-top:6px}
+.tag{font:12px/1.9 "Geist Mono",monospace;letter-spacing:.06em;color:var(--stone);text-align:right}
+.tag.hi{color:var(--lat)}
+.verdict{background:var(--lime);padding:28px 32px;margin:0 0 72px;display:grid;grid-template-columns:1fr 2fr;gap:32px}
+.verdict p{margin:0}
+.verdict strong{font-weight:500;font-size:22px;display:block;letter-spacing:-.01em}
+.keep li{margin-bottom:8px}
+@media (max-width:760px){.wrap{padding:0 16px}.head,.verdict{grid-template-columns:1fr}ol.fixes li{grid-template-columns:40px 1fr}.tag{grid-column:2;text-align:left}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span>L&amp;CO · WIREFRAMES</span><span>COHERENCE REVIEW · 27 NOV 2026</span></div></header>
+<main class="wrap">
+<h1>Do the pages belong to one site?</h1>
+<p class="lede">A check of all eight desktop pages, the mobile homepage and the panels in “L&amp;Co v4”, against the brand guidelines (Colour, Typography, Graphic language) and against each other.</p>
+
+<div class="verdict">
+  <p><strong>Yes, with a stale homepage.</strong></p>
+  <p>Nav, footer, contact block, the one typeface, the four colours, square edges and left-aligned text are the same everywhere, so the site already reads as one studio. The mismatches cluster on the homepage, which was drawn before the later pages set the patterns. The bigger brand gap is something missing on every page: the Laterite project code, the guidelines’ own signature device, never shows up on the site.</p>
+</div>
+
+<section>
+  <div class="head"><h2>All pages, side by side</h2><p>Same chrome top and bottom on every page. The homepage’s middle (rounded service tiles, boxed process cards, small section headings) is where it looks like a different hand.</p></div>
+  <figure><img src="../../.claude/previews/review/2026-11-27_coherence_contact-sheet.png" alt="Eight desktop page wireframes side by side"><figcaption>Home, Services, Process, Projects, Project detail, Studio, Legal, 404. Exported from Figma at 1×.</figcaption></figure>
+</section>
+
+<section>
+  <div class="head"><h2>Where each page stands</h2><p>Every rule below comes from the brand guidelines or from a pattern three or more pages already share. Measured in Figma, not by eye.</p></div>
+  <div class="scroll">
+  <table class="matrix">
+    <thead><tr><th>Check</th><th>Home</th><th>Services</th><th>Process</th><th>Projects</th><th>Detail</th><th>Studio</th><th>Legal</th><th>404</th></tr></thead>
+    <tbody>
+      <tr><td>Same nav, footer and contact block</td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td></tr>
+      <tr><td>Only Ink, Paper, Limewash, Stone</td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot part"></i></td><td class="c"><i class="dot part"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td></tr>
+      <tr><td>Hairline rules at Ink 15%</td><td class="c"><i class="dot part"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot na"></i></td></tr>
+      <tr><td>Rules stay inside the page margins</td><td class="c"><i class="dot na"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot na"></i></td></tr>
+      <tr><td>Shared section header (line, 56 px, summary right)</td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot part"></i></td><td class="c"><i class="dot part"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot na"></i></td><td class="c"><i class="dot na"></i></td></tr>
+      <tr><td>Shared page header (title, intro below)</td><td class="c"><i class="dot na"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td></tr>
+      <tr><td>One project card layout</td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot na"></i></td><td class="c"><i class="dot na"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot na"></i></td><td class="c"><i class="dot na"></i></td><td class="c"><i class="dot na"></i></td></tr>
+      <tr><td>Project code in Laterite</td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot na"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot off"></i></td><td class="c"><i class="dot na"></i></td><td class="c"><i class="dot na"></i></td><td class="c"><i class="dot na"></i></td></tr>
+      <tr><td>Square corners</td><td class="c"><i class="dot part"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td><td class="c"><i class="dot ok"></i></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="legend"><span><i class="dot ok"></i>Matches</span><span><i class="dot part"></i>Partly</span><span><i class="dot off"></i>Doesn’t match</span><span><i class="dot na"></i>Doesn’t apply</span></div>
+</section>
+
+<section>
+  <div class="head"><h2>Section headers</h2><p>Projects and Studio share one header. The homepage uses a smaller, line-less version, and Services runs its line edge to edge.</p></div>
+  <figure><img src="../../.claude/previews/review/2026-11-27_coherence_cmp_section-headers.png" alt="Four section headers compared"><figcaption>Homepage headings are 36 px Medium. Every other page’s section heading is 56 px Regular, so going from Home to Projects the type size jumps.</figcaption></figure>
+</section>
+
+<section>
+  <div class="head"><h2>Project cards and page headers</h2><p>Two small mismatches you’d notice moving from one page to the next.</p></div>
+  <figure><img src="../../.claude/previews/review/2026-11-27_coherence_cmp_project-card.png" alt="Homepage card versus Projects page card"><figcaption>“View project ↗” moves from the right of the category line to above the title.</figcaption></figure>
+  <figure><img src="../../.claude/previews/review/2026-11-27_coherence_cmp_page-headers.png" alt="Services, Projects and Process page headers"><figcaption>Process puts its intro beside the title. Every other page puts it underneath.</figcaption></figure>
+</section>
+
+<section>
+  <div class="head"><h2>What to fix, in order</h2><p>Nothing here needs a redesign. Most fixes swap a homepage piece for the one the newer pages already use.</p></div>
+  <ol class="fixes">
+    <li><div><h3>Give the homepage the shared section header</h3><p>“Spaces that hold a life”, “Projects”, “Services” and “Selected work” get the top line, 56 px heading and summary on the right, like Projects and Studio.</p><p class="why">The homepage is the first page people see, and right now it’s the one that matches least.</p></div><span class="tag hi">HIGH</span></li>
+    <li><div><h3>Bring back the project code</h3><p>Put the code (for example <span class="code">P-014 · RESIDENTIAL · ALIBAG · 2024</span>) at the top of every project card and the Project detail header, in Laterite. On cards it can replace the grey “Residential” line, so one line both names the type and fixes the card mismatch.</p><p class="why">The guidelines call it the only routine use of Laterite. Without it the site is tidy but could belong to any studio. Today Laterite appears nowhere on the site.</p></div><span class="tag hi">HIGH</span></li>
+    <li><div><h3>Settle the line weights</h3><p>The guidelines say 1 px Ink at 15%. The pages use full Ink for section lines, 15% on the hero slides, 12% under the nav, plus an off-palette grey (#D1CCC4) on Process and pure black (#000) on Studio and Project detail. My suggestion: keep full Ink for the line that opens a section, use Ink 15% for rows inside it (fact tables, FAQ, comparison table), and update the guidelines to say so.</p><p class="why">Full-Ink section lines have become part of how the site looks, so changing the guidelines is cheaper than redrawing every page. This one is your call.</p></div><span class="tag hi">DECIDE</span></li>
+    <li><div><h3>Pull the Services and Legal lines into the margins</h3><p>They currently run 0–1440 px. Every other page stops at 80 / 1360 px.</p></div><span class="tag">MEDIUM</span></li>
+    <li><div><h3>Durations on Services vs. none on Process</h3><p>Services shows “Typical length” on each service and in the comparison table, while Process now has no durations anywhere, for the same reason (project types vary too much). Someone reading both pages will see the conflict.</p></div><span class="tag hi">DECIDE</span></li>
+    <li><div><h3>Process page header</h3><p>Move the intro under the “Process” title, like the other pages. The step bar still follows directly after.</p></div><span class="tag">LOW</span></li>
+    <li><div><h3>One link style</h3><p>Links currently come in three styles: underlined with ↗ (“View project”), small and underlined (Studio’s “How we build ↗”), and grey 20 px with no underline (“All projects ↗” on Project detail). Pick the “View project” style for all inline links. Jump links (↓) can stay as they are.</p></div><span class="tag">LOW</span></li>
+    <li><div><h3>Small token slips</h3><p>13 px text (footer column titles, contact labels) isn’t on the type scale, so use 12 or 14. “Step 01 of 05” is Geist Mono on the Process page but Geist on the step panel, so pick one.</p></div><span class="tag">LOW</span></li>
+  </ol>
+</section>
+
+<section>
+  <div class="head"><h2>Keep as is</h2><p>These looked like exceptions but are working.</p></div>
+  <ul class="keep">
+    <li>The homepage’s four service tiles joined by the hatched plus. They’re the only rounded corners on the site, but this is the one place the plus works as a join, which is how the guidelines describe it. It’s the single bold moment on the site, so keep it.</li>
+    <li>Limewash bands for “Which one fits?”, “Questions people ask” and “Drawings”. Three pages use the same 36 px heading on Limewash for their closing section, which makes it a pattern, not drift.</li>
+    <li>↗ for new pages and → for side panels, as agreed.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="head"><h2>Outside this check</h2><p>Gaps found along the way. They don’t affect whether the pages match.</p></div>
+  <ul class="keep">
+    <li>Only the homepage has a mobile version. The seven other pages are desktop only.</li>
+    <li>Brand Guidelines page 11 (Digital) still shows an older nav (Journal, Contact) and the hero “One practice, from drawing to handover.” It should be updated to match the site.</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

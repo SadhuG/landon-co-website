@@ -1,0 +1,370 @@
+{
+ "_note": "Portfolio case study. Every studio fact, person, client and project below is invented placeholder content, written to be believable. Phone numbers and the address are made up.",
+ "studio": {
+  "name": "Landon & Co.",
+  "short": "L&Co",
+  "founded": "2011",
+  "team": "18 people",
+  "handedOver": "60+ projects",
+  "city": "Pune, Maharashtra",
+  "address": [
+   "12 Neem Lane, Koregaon Park",
+   "Pune, Maharashtra 411001"
+  ],
+  "phone": "+91 20 4120 7700",
+  "whatsapp": "+91 98220 77001",
+  "mail": "hello@landon.co",
+  "careers": "careers@landon.co",
+  "hours": "Mon–Sat, 10am–6pm",
+  "people": [
+   {
+    "name": "Meera Landon",
+    "role": "Founder, principal architect"
+   },
+   {
+    "name": "Kabir Sethi",
+    "role": "Interior lead"
+   },
+   {
+    "name": "Joseph D’Souza",
+    "role": "Site lead"
+   },
+   {
+    "name": "Ishita Rao",
+    "role": "Project architect"
+   },
+   {
+    "name": "Arjun Menon",
+    "role": "Project architect"
+   },
+   {
+    "name": "Tanvi Kulkarni",
+    "role": "Interior designer"
+   },
+   {
+    "name": "Rohan Patil",
+    "role": "Site engineer"
+   },
+   {
+    "name": "Farah Sheikh",
+    "role": "Studio manager"
+   }
+  ]
+ },
+ "projects": [
+  {
+   "code": "P—021",
+   "name": "Basalt House",
+   "type": "Residential",
+   "location": "Pune, Maharashtra",
+   "year": "2025",
+   "size": "4,800 sq ft",
+   "services": "Turn-key",
+   "oneLiner": "A two-storey family home under long concrete roofs.",
+   "brief": "A family of five on a sloping plot at the edge of the city wanted a house open to the garden, a pool for the hot months and walls that would never need painting.",
+   "whatWeDid": "Walls of basalt quarried on the plot itself, board-formed concrete roofs that cantilever over the terraces, and full-height glazing set deep in their shade. The upper floor is a teak-clad box for the bedrooms. Our site team cast the concrete and laid the stone.",
+   "captions": [
+    "The house from the garden, late afternoon.",
+    "The double-height living room and basalt wall.",
+    "Formwork under the cantilever before the pour.",
+    "The 1:50 model we built for the first presentation."
+   ],
+   "quote": "We wanted something calm that would age well. Three monsoons in, the stone and concrete look better every year.",
+   "client": "Rohini and Sameer Gokhale, owners",
+   "image": "generated/basalt-house/set-a/*.png (Codex)",
+   "homepage": "Services tiles, Recent work carousel"
+  },
+  {
+   "code": "P—014",
+   "name": "Villa Aranya",
+   "type": "Residential",
+   "location": "Alibag, Maharashtra",
+   "year": "2024",
+   "size": "4,200 sq ft",
+   "services": "Turn-key",
+   "oneLiner": "A four-bedroom courtyard home on a sloping site.",
+   "brief": "The site drops four metres from the road to the back of the plot. The family wanted every bedroom to open onto a garden, and a house that stays cool without air conditioning.",
+   "whatWeDid": "We split the house into three blocks that step down the slope around a central court. Deep verandas shade the walls, and the court pulls breezes through every room.",
+   "captions": [
+    "The central court, looking down the slope.",
+    "Deep verandas keep the walls in shade.",
+    "Every bedroom opens onto a garden.",
+    "Kitchen joinery in teak, drawn and built by the studio."
+   ],
+   "quote": "We open the court doors in the morning and the breeze does the rest. In two summers we’ve switched the air conditioning on twice.",
+   "client": "Sana and Nikhil Deshpande, owners",
+   "image": "villa-aranya",
+   "homepage": "Hero slide 1, grid"
+  },
+  {
+   "code": "P—012",
+   "name": "Terrace House",
+   "type": "Residential",
+   "location": "Bengaluru, Karnataka",
+   "year": "2023",
+   "size": "5,200 sq ft",
+   "services": "Turn-key",
+   "oneLiner": "A city house that steps back in planted terraces.",
+   "brief": "A family on a narrow residential plot wanted a garden on every floor and rooms that stay cool without shutting out the street.",
+   "whatWeDid": "Each floor steps back from the one below, so every level gets a deep terrace planted from built-in concrete planters. Lime-plastered walls, exposed slab edges and steel-framed sliding doors keep it simple; the planting shades the glass.",
+   "captions": [
+    "The house from across the street.",
+    "The first-floor terrace off the living room.",
+    "Built-in planters along the slab edges.",
+    "The stair, lit from the top terrace."
+   ],
+   "quote": "We have breakfast on a different terrace depending on where the sun is. The house feels twice its size.",
+   "client": "Kavya and Arjun Reddy, owners",
+   "image": "generated/hero/terrace-house.png (Codex)",
+   "homepage": "Hero slide 2, grid"
+  },
+  {
+   "code": "P—011",
+   "name": "Kanak Offices",
+   "type": "Commercial",
+   "location": "Jaipur, Rajasthan",
+   "year": "2023",
+   "size": "18,000 sq ft",
+   "services": "Turn-key",
+   "oneLiner": "A three-floor workplace with daylight at every desk.",
+   "brief": "A jewellery exporter needed offices, a design room and a secure vault on a narrow plot, with daylight good enough to judge stones by.",
+   "whatWeDid": "A brick jaali skin wraps the building, so every desk gets soft, even daylight without glare or heat. The design room sits on the top floor under north light.",
+   "captions": [
+    "The brick jaali facing the street.",
+    "Desks along the screened facade.",
+    "North light over the design room.",
+    "The jaali at dusk, lit from inside."
+   ],
+   "quote": "Our designers stopped carrying stones to the window. The light is right at every desk.",
+   "client": "Aditi Kasliwal, director, Kanak Jewels",
+   "image": "generated/hero/kanak-offices.png (Codex; brick photo removed 2026-11-27)",
+   "homepage": "Hero slide 3, grid"
+  },
+  {
+   "code": "P—017",
+   "name": "Studio Pavilion",
+   "type": "Commercial",
+   "location": "Kochi, Kerala",
+   "year": "2025",
+   "size": "1,400 sq ft",
+   "services": "Architecture, Construction",
+   "oneLiner": "A garden pavilion for a ceramics studio and gallery.",
+   "brief": "A ceramicist wanted one place to make, fire and sell her work, on a walled garden plot in Fort Kochi that floods ankle-deep most monsoons.",
+   "whatWeDid": "One thin concrete roof on steel columns covers an open workshop and a glazed gallery at the street end. The floor sits on a raised plinth above the flood line, the open sides let sea breezes carry the kiln heat away, and the kiln shed and clay yard sit at the back under the mango tree.",
+   "captions": [
+    "The pavilion from the street gate.",
+    "The open workshop under the roof.",
+    "The gallery room at the street end.",
+    "The kiln shed and clay yard."
+   ],
+   "quote": "Customers walk past the wheels to reach the gallery. Half of them buy something because they've just watched it being made.",
+   "client": "Leela Varghese, ceramicist",
+   "image": "generated/hero/studio-pavilion.png (Codex)",
+   "homepage": "Hero slide 4, grid"
+  },
+  {
+   "code": "P—008",
+   "name": "Stepwell Residence",
+   "type": "Residential",
+   "location": "Ahmedabad, Gujarat",
+   "year": "2021",
+   "size": "6,500 sq ft",
+   "services": "Turn-key",
+   "oneLiner": "A family home stepped down around a water court.",
+   "brief": "A family wanted a home that stays cool through Ahmedabad’s summer and keeps the rainwater it collects.",
+   "whatWeDid": "Living rooms step down around a sunken water court that stores roof rainwater and cools the air around it. Lighting at dusk turns the court into the centre of the house.",
+   "captions": [
+    "The house from the street at dusk.",
+    "Steps down to the water court.",
+    "The living room level with the water.",
+    "Rainwater from the roof feeds the court."
+   ],
+   "quote": "In May the court is the coolest place in the city.",
+   "client": "Hetal and Paresh Shah, owners",
+   "image": "generated/projects/stepwell-residence.png (Codex)",
+   "homepage": "Carousel"
+  },
+  {
+   "code": "P—006",
+   "name": "Haveli Restoration",
+   "type": "Residential",
+   "location": "Udaipur, Rajasthan",
+   "year": "2019",
+   "size": "9,800 sq ft",
+   "services": "Architecture, Interior",
+   "oneLiner": "A 19th-century haveli restored as a family home.",
+   "brief": "A family haveli empty for thirty years, with failing lime plaster and a roof that leaked in four rooms.",
+   "whatWeDid": "We repaired the stone and lime by hand with local masons, added bathrooms and a kitchen inside the old walls, and replanted the forecourt.",
+   "captions": [
+    "The restored forecourt.",
+    "Lime plaster, redone by hand.",
+    "Original doors, repaired.",
+    "A new kitchen inside old walls."
+   ],
+   "quote": "It’s our grandparents’ house again, just with better plumbing.",
+   "client": "The Mehta family, owners",
+   "image": "generated/projects/haveli-restoration.png (Codex)",
+   "homepage": "Carousel"
+  },
+  {
+   "code": "P—018",
+   "name": "Monsoon Pavilion",
+   "type": "Residential",
+   "location": "Lonavala, Maharashtra",
+   "year": "2025",
+   "size": "3,100 sq ft",
+   "services": "Turn-key",
+   "oneLiner": "A weekend house built for heavy rain and long views.",
+   "brief": "A weekend home on a ridge that gets four metres of rain a year, for a family that comes up mostly in the monsoon.",
+   "whatWeDid": "A wide roof with deep eaves, raised floors and stone plinths. The living room opens on three sides to the valley.",
+   "captions": [
+    "The house in the monsoon forest.",
+    "Deep eaves over the deck.",
+    "Valley views from the living room.",
+    "Stone plinths keep floors dry."
+   ],
+   "quote": "We come up for the rain now, not in spite of it.",
+   "client": "Karan and Neha Malhotra, owners",
+   "image": "generated/projects/monsoon-pavilion.png (Codex)",
+   "homepage": "Carousel"
+  },
+  {
+   "code": "P—016",
+   "name": "The Linen Room",
+   "type": "Residential",
+   "location": "New Delhi, Delhi",
+   "year": "2024",
+   "size": "1,850 sq ft",
+   "services": "Interior",
+   "oneLiner": "A flat refitted with built-in joinery and soft light.",
+   "brief": "A two-bedroom flat with too little storage and harsh west light.",
+   "whatWeDid": "Built-in oak joinery along every wall, linen blinds and lime-washed walls that soften the afternoon sun.",
+   "captions": [
+    "Morning light in the bedroom.",
+    "Oak joinery along the hall.",
+    "Linen blinds on the west side.",
+    "A reading corner by the window."
+   ],
+   "quote": "Everything has a place, and the afternoon light is lovely now instead of harsh.",
+   "client": "Rhea Kapoor, owner",
+   "image": "generated/projects/linen-room.png (Codex)",
+   "homepage": "Carousel"
+  },
+  {
+   "code": "P—009",
+   "name": "Banyan Studio",
+   "type": "Commercial",
+   "location": "Bengaluru, Karnataka",
+   "year": "2021",
+   "size": "7,200 sq ft",
+   "services": "Architecture, Interior",
+   "oneLiner": "A design office arranged around an old banyan tree.",
+   "brief": "A product design firm wanted an open studio for forty people on a plot with a protected banyan tree.",
+   "whatWeDid": "Two open floors wrap the tree. Desks face the canopy, and meeting rooms sit on the quieter street side.",
+   "captions": [
+    "Open desks around the tree.",
+    "The canopy from the upper floor.",
+    "Meeting rooms on the street side.",
+    "The model shop."
+   ],
+   "quote": "The tree is in every conversation. Clients ask for meetings here on purpose.",
+   "client": "Vikram Iyer, founder, Fieldwork Design",
+   "image": "generated/projects/banyan-studio.png (Codex)",
+   "homepage": "Carousel"
+  },
+  {
+   "code": "P—015",
+   "name": "Salt House",
+   "type": "Commercial",
+   "location": "Goa",
+   "year": "2024",
+   "size": "11,500 sq ft",
+   "services": "Turn-key",
+   "oneLiner": "A twelve-room guesthouse a short walk from the beach.",
+   "brief": "A twelve-room guesthouse among coconut palms that had to stand up to salt air and be built in one dry season.",
+   "whatWeDid": "Fair-faced concrete, lime and teak that weather well by the sea. Rooms open onto shaded terraces under the palms.",
+   "captions": [
+    "The guesthouse under the palms.",
+    "Shaded terraces outside each room.",
+    "The pool court.",
+    "Teak doors that weather silver."
+   ],
+   "quote": "Guests write about the quiet. That was the whole idea.",
+   "client": "Marisa and Joel Fernandes, owners",
+   "image": "generated/projects/salt-house.png (Codex)",
+   "homepage": "Carousel"
+  },
+  {
+   "code": "P—010",
+   "name": "Kiln & Co. Café",
+   "type": "Commercial",
+   "location": "Mumbai, Maharashtra",
+   "year": "2022",
+   "size": "2,600 sq ft",
+   "services": "Interior, Construction",
+   "oneLiner": "A café and pottery shop in a converted warehouse.",
+   "brief": "A café owner and a potter sharing one old warehouse in Byculla, with a budget for the fit-out only.",
+   "whatWeDid": "We kept the warehouse shell, added a mezzanine for the pottery shop and built every counter and shelf in the studio’s workshop.",
+   "captions": [
+    "The café floor.",
+    "The pottery shop on the mezzanine.",
+    "Counters built in our workshop.",
+    "The original warehouse trusses."
+   ],
+   "quote": "People come for coffee and leave with a bowl.",
+   "client": "Zoya Merchant, owner",
+   "image": "generated/projects/kiln-cafe.png (Codex)",
+   "homepage": "Carousel"
+  }
+ ],
+ "unused": [
+  {
+   "code": "P—019",
+   "name": "Lakeview Duplex",
+   "type": "Residential",
+   "location": "Nashik, Maharashtra",
+   "oneLiner": "A two-storey home facing the Gangapur lake.",
+   "where": "Projects component v1 (3×2), not placed on any page"
+  },
+  {
+   "code": "P—022",
+   "name": "Jharokha House",
+   "type": "Residential",
+   "location": "Jaipur, Rajasthan",
+   "oneLiner": "A family residence now on site, due for completion in 2026.",
+   "where": "Brand Guidelines only: site hoarding and hard-hat examples (“Now on site”)"
+  },
+  {
+   "code": "P—020",
+   "name": "Tamarind Café",
+   "type": "Commercial",
+   "location": "Bengaluru, Karnataka",
+   "oneLiner": "An all-day café in a 1960s bungalow.",
+   "where": "Projects component v1 (3×2), was “Banyan Café”, renamed to avoid clashing with Banyan Studio"
+  },
+  {
+   "code": "—",
+   "name": "Pepper Vine House",
+   "type": "Residential",
+   "location": "Coorg, Karnataka",
+   "oneLiner": "Retired 2026-11-27: replaced by Basalt House as the Services-tile project (user wanted modern buildings).",
+   "where": "Images kept on disk in assets/design/generated/pepper-vine/, not used"
+  },
+  {
+   "code": "—",
+   "name": "The Courtyard House",
+   "type": "Residential",
+   "location": "Jodhpur, Rajasthan",
+   "oneLiner": "Retired 2026-11-27: replaced by Terrace House under P—012 at the user's request.",
+   "where": "Image kept on disk as generated/hero/courtyard-house.png, not used"
+  },
+  {
+   "code": "P—013",
+   "name": "Neem Row House",
+   "type": "Residential",
+   "location": "Pune, Maharashtra",
+   "oneLiner": "Retired 2026-11-28: replaced by Basalt House (P—021) on every page at the user's request.",
+   "where": "Not used"
+  }
+ ]
+}

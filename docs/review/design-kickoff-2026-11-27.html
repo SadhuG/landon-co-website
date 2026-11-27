@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe audit and design start</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111111;--paper:#ffffff;--lime:#F3F0EA;--stone:#6B675F;--lat:#9A4F2E;--rule:rgba(17,17,17,.15)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#F3F0EA;--paper:#161615;--lime:#22211F;--stone:#A8A398;--lat:#D08A68;--rule:rgba(243,240,234,.18)}}
+:root[data-theme="dark"]{--ink:#F3F0EA;--paper:#161615;--lime:#22211F;--stone:#A8A398;--lat:#D08A68;--rule:rgba(243,240,234,.18)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+header.top{border-bottom:1px solid var(--rule);padding:20px 0}
+header.top .wrap{display:flex;justify-content:space-between;font:12px/1.3 "Geist Mono",monospace;letter-spacing:.06em;color:var(--stone)}
+h1{font-weight:400;font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.04em;margin:72px 0 24px;max-width:15ch}
+h2{font-weight:400;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;line-height:1.05;margin:0}
+h3{font-weight:500;font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.lede{font-size:20px;max-width:60ch;margin:0 0 56px}
+section{padding:72px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:40px}
+.head p{color:var(--stone);margin:6px 0 0;max-width:46ch}
+.code{font:12px/1.3 "Geist Mono",monospace;letter-spacing:.06em;color:var(--lat)}
+.verdict{background:var(--lime);padding:28px 32px;display:grid;grid-template-columns:1fr 2fr;gap:32px}
+.verdict strong{font-weight:500;font-size:22px;display:block;letter-spacing:-.01em}
+.verdict p{margin:0}
+/* coverage grid */
+.cov{width:100%;border-collapse:collapse;font-size:15px}
+.cov th,.cov td{border-bottom:1px solid var(--rule);padding:12px 8px;text-align:left}
+.cov thead th{font-weight:500;color:var(--stone);font-size:14px}
+.cov td.c{text-align:center;width:13%}
+.sq{display:inline-block;width:14px;height:14px;background:var(--ink)}
+.sq.st{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sq.no{background:transparent;box-shadow:inset 0 0 0 1.5px var(--lat)}
+.sq.na{width:14px;height:1px;background:var(--stone);vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:22px;font-size:14px;color:var(--stone);margin-top:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.scroll{overflow-x:auto}
+/* lists */
+ol.items{list-style:none;padding:0;margin:0}
+ol.items li{display:grid;grid-template-columns:1fr 150px;gap:24px;border-top:1px solid var(--rule);padding:20px 0}
+ol.items p{margin:0;max-width:66ch}
+ol.items .why{color:var(--stone);font-size:15px;margin-top:6px}
+.tag{font:12px/1.9 "Geist Mono",monospace;letter-spacing:.06em;color:var(--stone);text-align:right}
+.tag.done{color:var(--ink)}
+.tag.you{color:var(--lat)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
+.stats div{padding:20px 24px 20px 0;border-right:1px solid var(--rule)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-weight:400;font-size:44px;letter-spacing:-.03em;line-height:1}
+.stats span{font-size:14px;color:var(--stone)}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+figcaption{font-size:14px;color:var(--stone);margin-top:10px;max-width:70ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule)}
+.map div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.map .code{display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--rule);padding:24px 0 48px;color:var(--stone);font-size:14px}
+a{color:inherit}
+@media (max-width:760px){.wrap{padding:0 16px}.head,.verdict,.pair{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.map{grid-template-columns:1fr 1fr}ol.items li{grid-template-columns:1fr}.tag{text-align:left}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span>L&amp;CO · WIREFRAME AUDIT AND DESIGN START</span><span>27 NOV 2026</span></div></header>
+<main class="wrap">
+<h1>Ready for design, with three questions.</h1>
+<p class="lede">A measured check of all 34 wireframe frames in “L&amp;Co v4” against the hand sketches, the brand guidelines and the site rules, followed by the first design screen: the desktop homepage with real photography and drawings.</p>
+
+<div class="verdict">
+  <strong>The wireframes are complete and correct.</strong>
+  <p>Every page in the nav and footer exists at both widths, every link lands where it should, and the 12 project codes match on every page. What was left were token slips on the Process page and a spelling mismatch, which I fixed. The gaps that remain are facts only the studio can give and one interaction (the FAQ) that isn’t wired.</p>
+</div>
+
+<section>
+  <div class="head"><h2>Measured, not eyeballed</h2><p>Read from the Figma file with a script, then spot-checked against screenshots.</p></div>
+  <div class="stats">
+    <div><b>34</b><span>frames checked, 17 desktop and 17 mobile</span></div>
+    <div><b>0</b><span>broken links, and no link crosses from desktop to mobile</span></div>
+    <div><b>12</b><span>projects, each with one code used identically everywhere</span></div>
+    <div><b>0</b><span>detached components, missing fonts or 13 px text</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><h2>Coverage</h2><p>Every page and state the nav, footer and sketches call for, at both widths.</p></div>
+  <div class="scroll">
+  <table class="cov">
+    <thead><tr><th>Page or state</th><th class="c">Desktop</th><th class="c">Mobile</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Homepage</td><td class="c"><span class="sq"></span></td><td class="c"><span class="sq"></span></td><td>All sketch sections present</td></tr>
+      <tr><td>Services, Process, Projects, Studio</td><td class="c"><span class="sq"></span></td><td class="c"><span class="sq"></span></td><td></td></tr>
+      <tr><td>Project detail</td><td class="c"><span class="sq"></span></td><td class="c"><span class="sq"></span></td><td>One template (Villa Aranya)</td></tr>
+      <tr><td>Contact and Contact · Sent</td><td class="c"><span class="sq"></span></td><td class="c"><span class="sq"></span></td><td></td></tr>
+      <tr><td>Legal · Privacy and Terms, 404</td><td class="c"><span class="sq"></span></td><td class="c"><span class="sq"></span></td><td></td></tr>
+      <tr><td>Process step panels (5)</td><td class="c"><span class="sq"></span></td><td class="c"><span class="sq"></span></td><td>Open from “Learn more →”</td></tr>
+      <tr><td>Mobile menu</td><td class="c"><span class="sq na"></span></td><td class="c"><span class="sq"></span></td><td></td></tr>
+      <tr><td>Form error example</td><td class="c"><span class="sq"></span></td><td class="c"><span class="sq st"></span></td><td>Mobile can use the Input field’s Error state; no example frame</td></tr>
+      <tr><td>FAQ open and close</td><td class="c"><span class="sq no"></span></td><td class="c"><span class="sq no"></span></td><td>Only the first answer is shown; questions aren’t clickable</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="legend"><span><span class="sq"></span>Complete</span><span><span class="sq st"></span>Covered by a component state</span><span><span class="sq no"></span>Missing</span><span><span class="sq na"></span>Doesn’t apply</span></div>
+</section>
+
+<section>
+  <div class="head"><h2>What I found</h2><p>Fixed items changed nothing visible. They make the pages follow the tokens again.</p></div>
+  <ol class="items">
+    <li><div><p>Process · Desktop had 43 text layers not linked to text styles and 71 colour fills not linked to colour variables.</p><p class="why">They looked right but wouldn’t update with the tokens. All now linked, with values unchanged.</p></div><span class="tag done">FIXED</span></li>
+    <li><div><p>Homepage · Mobile had three progress-bar lines set as Ink at 15% opacity instead of the brand/ink-15 colour.</p><p class="why">This is the pattern that has silently turned lines full Ink before.</p></div><span class="tag done">FIXED</span></li>
+    <li><div><p>“cafes” on the Projects and Process intros, “cafés” on the homepage.</p></div><span class="tag done">FIXED · 4 PLACES</span></li>
+    <li><div><p>A hero tab layer was still named “Kanak Residences” while showing “Kanak Offices”.</p></div><span class="tag done">FIXED · 4 VARIANTS</span></li>
+    <li><div><p>The FAQ on Process can’t be opened or closed in the prototype.</p><p class="why">Your rule says every carousel control must work. An accordion is the same kind of control. I suggest an Open/Closed component wired on click.</p></div><span class="tag you">YOUR CALL</span></li>
+    <li><div><p>Placeholder facts are still in place: phone, address, studio facts ([Year], [18] people, [60+] projects, [City]), eight team names and the Villa Aranya client quote.</p></div><span class="tag you">NEEDS THE STUDIO</span></li>
+    <li><div><p>Studio Pavilion is described as “a timber pavilion”, but the best pavilion photo available is a concrete frame on water.</p><p class="why">Change the copy to “a pavilion”, or keep looking for a timber photo.</p></div><span class="tag you">YOUR CALL</span></li>
+  </ol>
+</section>
+
+<section>
+  <div class="head"><h2>First design screen</h2><p>A copy of the homepage on a new Design page, so the wireframes stay untouched.</p></div>
+  <div class="pair">
+    <figure><img src="../../.claude/previews/2026-11-27_design_home_before-after_top.png" alt="Wireframe and design homepage top, side by side"><figcaption>Top of the homepage, wireframe on the left and design on the right.</figcaption></figure>
+    <figure><img src="../../.claude/previews/2026-11-27_design_home_services-tiles_v2.png" alt="Service tiles with drawings and a photo"><figcaption>Three drawings and one finished photo: the tiles tell the story from drawing to built space.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="head"><h2>One image per project</h2><p>Each project keeps the same picture on every page. Photos come from Pexels, drawings were generated for Villa Aranya.</p></div>
+  <div class="map">
+    <div><span class="code">P—014</span>Villa Aranya</div><div><span class="code">P—012</span>The Courtyard House</div><div><span class="code">P—011</span>Kanak Offices</div><div><span class="code">P—017</span>Studio Pavilion</div>
+    <div><span class="code">P—013</span>Neem Row House</div><div><span class="code">P—008</span>Stepwell Residence</div><div><span class="code">P—006</span>Haveli Restoration</div><div><span class="code">P—018</span>Monsoon Pavilion</div>
+    <div><span class="code">P—016</span>The Linen Room</div><div><span class="code">P—009</span>Banyan Studio</div><div><span class="code">P—015</span>Salt House</div><div><span class="code">P—010</span>Kiln &amp; Co. Café</div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Plan: docs/plan/design/00-overview.md · Image credits: assets/design/photos/credits.json</div></footer>
+</body>
+</html>
