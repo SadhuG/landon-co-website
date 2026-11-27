@@ -19,11 +19,11 @@ export type ArrowLinkProps =
 
 /**
  * Figma "Button / Style=Link" (15:933): Geist/Small label, 8 px gap to the
- * arrow, 4 px vertical padding, 1 px Ink underline (2 px on hover),
+ * arrow, 4 px padding above, 5 below (Figma hugs it to 29 px), 1 px Ink underline (2 px on hover),
  * 2 px Laterite focus outline.
  */
 const styles =
-  "inline-flex items-center gap-2 py-1 text-small text-ink shadow-[inset_0_-1px_0_var(--color-ink)] transition-shadow hover:shadow-[inset_0_-2px_0_var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-laterite";
+  "inline-flex items-center gap-2 pt-1 pb-[5px] text-small text-ink shadow-[inset_0_-1px_0_var(--color-ink)] transition-shadow hover:shadow-[inset_0_-2px_0_var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-laterite";
 
 export function ArrowLink(props: ArrowLinkProps) {
   const arrow = (

@@ -1,29 +1,44 @@
-import { ArrowLink } from "@/components/site/arrow-link";
-import { Container } from "@/components/site/container";
-import { SectionHeader } from "@/components/site/section-header";
+import { ContactCta } from "@/components/sections/home/contact-cta";
+import { FeaturedGrid } from "@/components/sections/home/featured-grid";
+import { HeroSlides } from "@/components/sections/home/hero-slides";
+import { Intro } from "@/components/sections/home/intro";
+import { ProcessSteps } from "@/components/sections/home/process-steps";
+import { RecentWork } from "@/components/sections/home/recent-work";
+import { Services } from "@/components/sections/home/services";
+import { content } from "@/content";
+import { SITE_IMAGES } from "@/content/site-images";
+import { process } from "@/copy/home";
 
-/** Placeholder until phase 04 builds the homepage sections. */
-export default function Home() {
+/** Homepage (Figma Homepage · Desktop · Design 175:7425, Mobile 186:13950). */
+export default async function Home() {
+  "use cache";
+  const [home, contact] = await Promise.all([
+    content.getHomepage(),
+    content.getContact(),
+  ]);
+
+  const slides = home.featured.map((p) => ({
+    name: p.name,
+    href: `/projects/${p.slug}`,
+    image: p.mainImage,
+  }));
+  const steps = process.steps.map((s) => ({
+    ...s,
+    photo:
+      s.image.set === "studio"
+        ? SITE_IMAGES.deliverables.studio[s.image.key]
+        : SITE_IMAGES.deliverables.site[s.image.key],
+  }));
+
   return (
-    <Container className="flex flex-col gap-title-gap py-section-mobile lg:py-section">
-      <SectionHeader
-        as="h1"
-        title={
-          <>
-            Homes, offices and cafés
-            <br />
-            we drew, built
-            <br />
-            and handed over.
-          </>
-        }
-        summary="Site build in progress. The homepage sections arrive in the next phase."
-      />
-      <div>
-        <ArrowLink kind="page" href="/projects">
-          View all projects
-        </ArrowLink>
-      </div>
-    </Container>
+    <>
+      <HeroSlides slides={slides} />
+      <Intro />
+      <FeaturedGrid projects={home.featured} />
+      <Services />
+      <ProcessSteps steps={steps} />
+      <RecentWork projects={home.recentWork} />
+      <ContactCta contact={contact} />
+    </>
   );
 }

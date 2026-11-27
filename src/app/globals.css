@@ -56,6 +56,18 @@
   --text-m-h3--line-height: 24px;
   --text-m-h3--letter-spacing: -0.01em;
   --text-m-h3--font-weight: 500;
+  /* Raised ↗ after a linked title (separate Figma text layers, auto line height). */
+  --text-arrow-h1: 24px; /* on 56 px titles */
+  --text-arrow-h1--line-height: 31px;
+  --text-arrow-m-h1: 16px; /* on 36 px mobile titles */
+  --text-arrow-m-h1--line-height: 21px;
+  --text-arrow-h3: 12px; /* on 24 px service tile titles */
+  --text-arrow-h3--line-height: 16px;
+  --text-arrow-m-h3: 10px; /* on 20 px mobile tile titles */
+  --text-arrow-m-h3--line-height: 13px;
+
+  /* Figma prototype "Smart animate" curve on the homepage carousels. */
+  --ease-carousel: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout, measured from Figma auto-layout (Design page 175:7395). */
   --spacing-nav: 99px; /* desktop nav: 24 + 50 + 24 + 1 px ink-15 line */
@@ -162,5 +174,14 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* Sideways scroll rows (process steps): scrollable by touch, trackpad and
+   keyboard, without a visible scrollbar (none in Figma). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
