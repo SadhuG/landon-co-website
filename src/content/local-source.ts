@@ -45,10 +45,39 @@ function toProject(p: SourceProject): Project {
   };
 }
 
-const inSourceOrder = data.projects.map(toProject);
+/**
+ * The studio's order for the Projects page, by project code (Figma Projects ·
+ * Desktop · Design 186:12701, left to right, top to bottom). Sanity replaces
+ * this with drag-to-order lists per type (phase 11). Projects missing here
+ * follow in projects.json order.
+ */
+export const PROJECT_ORDER = [
+  "P—014", // Villa Aranya
+  "P—012", // Terrace House
+  "P—008", // Stepwell Residence
+  "P—021", // Basalt House
+  "P—006", // Haveli Restoration
+  "P—018", // Monsoon Pavilion
+  "P—016", // The Linen Room
+  "P—011", // Kanak Offices
+  "P—009", // Banyan Studio
+  "P—017", // Studio Pavilion
+  "P—015", // Salt House
+  "P—010", // Kiln & Co. Café
+];
+
+const rank = (p: Project) => {
+  const i = PROJECT_ORDER.indexOf(p.code);
+  return i === -1 ? PROJECT_ORDER.length : i;
+};
+const inPageOrder = data.projects
+  .map(toProject)
+  .map((p, i) => ({ p, i }))
+  .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+  .map(({ p }) => p);
 const projects: Project[] = [
-  ...inSourceOrder.filter((p) => p.type === "residential"),
-  ...inSourceOrder.filter((p) => p.type === "commercial"),
+  ...inPageOrder.filter((p) => p.type === "residential"),
+  ...inPageOrder.filter((p) => p.type === "commercial"),
 ];
 const bySlug = new Map(projects.map((p) => [p.slug, p]));
 

@@ -5,7 +5,7 @@
  * hard-coding file names. Files are copied by `pnpm images`.
  */
 import { siteImage } from "./image-paths";
-import type { SiteImage } from "./types";
+import type { GalleryItem, SiteImage } from "./types";
 
 const STUDIO_DELIVERABLES = [
   "d01-brief",
@@ -134,3 +134,23 @@ export const SITE_IMAGES = {
     ),
   },
 } as const;
+
+/**
+ * Drawings band on Project detail, by project slug. The three drawings are
+ * Villa Aranya's (its court plan and section), so only Villa Aranya shows the
+ * band; other projects leave it out rather than borrow these. Not in the
+ * Sanity model yet: add a "Drawings" list to Project if more projects get
+ * drawings. Captions verbatim from Figma (186:12679, 12682, 12685).
+ */
+const aranya = (image: SiteImage, caption: string): GalleryItem => ({
+  image: { ...image, alt: `Villa Aranya: ${caption.toLowerCase()}` },
+  caption,
+});
+
+export const projectDrawings: Record<string, GalleryItem[] | undefined> = {
+  "villa-aranya": [
+    aranya(SITE_IMAGES.drawings.sitePlan, "Site plan"),
+    aranya(SITE_IMAGES.drawings.groundFloorPlan, "Ground floor plan"),
+    aranya(SITE_IMAGES.drawings.sectionCourt, "Section through the court"),
+  ],
+};

@@ -9,8 +9,9 @@
  */
 import type { StudioDeliverable, SiteDeliverable } from "@/content/site-images";
 
-export type Break = { br: "all" | "lg" | "sm" };
-export type TitlePart = string | Break;
+import { br, type TitlePart } from "./title";
+
+export type { Break, TitlePart } from "./title";
 /** A section title whose `link` phrase is underlined, with a raised ↗ after it. */
 export type LinkedTitle = {
   before?: TitlePart[];
@@ -18,8 +19,6 @@ export type LinkedTitle = {
   after: TitlePart[];
   href: string;
 };
-
-const br = (at: Break["br"] = "all"): Break => ({ br: at });
 
 export const hero = {
   headline: "Design that stands.",
@@ -202,39 +201,4 @@ export const recentWork = {
   previous: "Previous project",
   next: "Next project",
   label: "Recent work",
-};
-
-export const contactCta = {
-  title: [
-    "Tell us about",
-    br("lg"),
-    "your site and when",
-    br("lg"),
-    "you’d like to start.",
-  ] satisfies TitlePart[],
-  call: "Call",
-  whatsapp: "WhatsApp",
-  mail: "Mail",
-  address: "Address",
-  more: { label: "Studio hours and what happens next", href: "/contact" },
-};
-
-export const enquiryForm = {
-  name: { label: "Name", placeholder: "Your full name" },
-  email: { label: "Email", placeholder: "you@example.com" },
-  phone: { label: "Phone number", placeholder: "+91 98765 43210" },
-  service: {
-    label: "Service",
-    placeholder: "Choose a service",
-    options: ["Architecture", "Interior", "Construction", "Turn-key"],
-  },
-  message: {
-    label: "Message",
-    placeholder:
-      "Tell us about the site, the size and when you’d like to start.",
-  },
-  submit: "Send enquiry",
-  sending: "Sending…",
-  /** Figma prototype: every Send enquiry goes to Contact · Sent (phase 06). */
-  sentHref: "/contact/sent",
 };

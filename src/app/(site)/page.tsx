@@ -1,10 +1,10 @@
-import { ContactCta } from "@/components/sections/home/contact-cta";
 import { FeaturedGrid } from "@/components/sections/home/featured-grid";
 import { HeroSlides } from "@/components/sections/home/hero-slides";
 import { Intro } from "@/components/sections/home/intro";
 import { ProcessSteps } from "@/components/sections/home/process-steps";
 import { RecentWork } from "@/components/sections/home/recent-work";
 import { Services } from "@/components/sections/home/services";
+import { ContactCta } from "@/components/site/contact-cta";
 import { content } from "@/content";
 import { SITE_IMAGES } from "@/content/site-images";
 import { process } from "@/copy/home";

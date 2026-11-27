@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useState, type ReactNode } from "react";
-import { enquiryForm as copy } from "@/copy/home";
+import { enquiryForm as copy } from "@/copy/contact-cta";
 import {
   ENQUIRY_FIELDS,
   validateEnquiry,

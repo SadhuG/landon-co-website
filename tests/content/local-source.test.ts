@@ -35,21 +35,21 @@ describe("local content source", () => {
     expect(content).toBe(localSource);
   });
 
-  it("lists the 12 live projects, residential first, in projects.json order", async () => {
+  it("lists the 12 live projects, residential first, in the Projects page order", async () => {
     const projects = await content.getProjects();
     expect(projects).toHaveLength(12);
-    expect(projects[0].code).toBe("P—021");
+    expect(projects[0].code).toBe("P—014");
     expect(projects.map((p) => p.slug)).toEqual([
-      "basalt-house",
       "villa-aranya",
       "terrace-house",
       "stepwell-residence",
+      "basalt-house",
       "haveli-restoration",
       "monsoon-pavilion",
       "the-linen-room",
       "kanak-offices",
-      "studio-pavilion",
       "banyan-studio",
+      "studio-pavilion",
       "salt-house",
       "kiln-co-cafe",
     ]);
