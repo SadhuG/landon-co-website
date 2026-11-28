@@ -29,7 +29,7 @@ export function VisitStudio({ contact }: { contact: ContactDetails }) {
         <TitleText parts={copy.title} />
       </h2>
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-20">
-        <div className="flex flex-col items-start gap-4 lg:w-[440px] lg:shrink-0 lg:gap-5">
+        <div className="flex min-w-0 flex-col items-start gap-4 lg:w-[440px] lg:gap-5">
           <address className="text-body-lg not-italic">
             {contact.address.map((line) => (
               <span key={line} className="block">
@@ -43,7 +43,7 @@ export function VisitStudio({ contact }: { contact: ContactDetails }) {
             {copy.directions.label}
           </ArrowLink>
         </div>
-        <div className="relative h-[260px] w-full lg:h-[428px] lg:w-[760px] lg:shrink-0">
+        <div className="relative h-[260px] w-full min-w-0 lg:h-[428px] lg:w-[760px]">
           <Image
             src={map.src}
             alt={map.alt}

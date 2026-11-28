@@ -28,14 +28,14 @@ export function SendNote({
       aria-labelledby="note-title"
       className="flex flex-col gap-12 pb-section-mobile lg:flex-row lg:gap-20 lg:pb-section"
     >
-      <div className="flex flex-col gap-4 lg:w-[600px] lg:shrink-0 lg:gap-6">
+      <div className="flex min-w-0 flex-col gap-4 lg:w-[600px] lg:gap-6">
         <h2 id="note-title" className="text-m-h1 font-normal lg:text-h1">
           <TitleText parts={copy.note.title} />
         </h2>
         <p className="text-body-lg text-stone">{copy.note.text}</p>
       </div>
       {sent ? (
-        <div className="flex flex-col items-start gap-5 lg:w-[600px] lg:shrink-0">
+        <div className="flex min-w-0 flex-col items-start gap-5 lg:w-[600px]">
           <h2 className="text-m-h2 lg:text-h2">{copy.sent.title}</h2>
           <p className="text-body-lg text-stone">
             {copy.sent.reply(contact.hours)}
@@ -46,7 +46,7 @@ export function SendNote({
           </ArrowLink>
         </div>
       ) : (
-        <EnquiryForm className="lg:w-[600px] lg:shrink-0" />
+        <EnquiryForm className="min-w-0 lg:w-[600px]" />
       )}
     </Container>
   );

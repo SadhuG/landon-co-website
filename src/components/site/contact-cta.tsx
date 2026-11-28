@@ -59,7 +59,7 @@ export function ContactCta({
             : "py-section-home-mobile lg:py-section-home",
         )}
       >
-        <div className="flex flex-col gap-8 lg:w-[600px] lg:shrink-0 lg:gap-10">
+        <div className="flex min-w-0 flex-col gap-8 lg:w-[600px] lg:gap-10">
           <h2 className="text-m-h1 font-normal lg:text-h1">
             {page ? (
               <>
@@ -111,7 +111,7 @@ export function ContactCta({
             </ArrowLink>
           </div>
         </div>
-        <EnquiryForm className="lg:w-[600px] lg:shrink-0" />
+        <EnquiryForm className="min-w-0 lg:w-[600px]" />
       </Container>
 
       <div

@@ -48,11 +48,13 @@ export function Compare({ services }: { services: Service[] }) {
           </p>
         </div>
 
-        <table className="hidden w-full table-fixed border-separate border-spacing-0 lg:table">
+        {/* The table needs Figma's 1280 px row (400 + 4 × 220, kept as shares so
+            it fits 1120 at 1280); narrower desktops use the per-service list. */}
+        <table className="hidden w-full table-fixed border-separate border-spacing-0 xl:table">
           <colgroup>
-            <col className="w-[400px]" />
+            <col className="w-[31.25%]" />
             {services.map((s) => (
-              <col key={s.id} className="w-[220px]" />
+              <col key={s.id} className="w-[17.1875%]" />
             ))}
           </colgroup>
           <thead>
@@ -96,7 +98,7 @@ export function Compare({ services }: { services: Service[] }) {
           </tbody>
         </table>
 
-        <ul className="lg:hidden">
+        <ul className="xl:hidden">
           {services.map((s) => (
             <li key={s.id} className="border-t border-ink-15 pt-5 pb-6">
               <h3 className="text-m-h3">{s.title}</h3>

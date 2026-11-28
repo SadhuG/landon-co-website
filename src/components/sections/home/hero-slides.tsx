@@ -24,7 +24,8 @@ const activeLink =
  * Hero (Figma Hero v1 · Image + featured card, Slide=1–4; Mobile / Hero).
  * Full-bleed photo, no gradient or overlay; picker card bottom-left.
  * Tabs/bars pick a slide, the photo swipes, slides advance every 6 s
- * (paused on hover or focus, and off with reduced motion).
+ * (paused on hover or focus, and off with reduced motion). Wider than
+ * 1440 the headline and picker line up with the 1280 content column.
  */
 export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
   const [active, setActive] = useState(0);
@@ -56,7 +57,7 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label={hero.pickerLabel}
-      className="relative flex h-[600px] flex-col justify-between overflow-hidden px-page-x-mobile pt-10 pb-5 lg:h-[800px] lg:p-20"
+      className="relative flex h-[600px] flex-col justify-between overflow-hidden px-page-x-mobile pt-10 pb-5 lg:h-[800px] lg:p-20 lg:px-[max(5rem,calc((100%-80rem)/2))]"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -79,7 +80,7 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
             fill
             sizes="100vw"
             loading="eager"
-            fetchPriority={i === 0 ? "high" : "auto"}
+            fetchPriority={i === 0 ? "high" : "low"}
             draggable={false}
             className={cn(
               "object-cover transition-opacity duration-300 ease-out motion-reduce:transition-none",

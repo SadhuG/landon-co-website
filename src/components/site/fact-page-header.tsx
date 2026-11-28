@@ -21,8 +21,8 @@ export function FactPageHeader({
     <Container className="flex flex-col gap-8 pt-12 pb-16 lg:gap-14 lg:py-24">
       <h1 className="text-m-display lg:text-display">{title}</h1>
       <div className="flex flex-col gap-8 lg:flex-row lg:gap-20">
-        <p className="text-body-lg lg:w-[720px] lg:shrink-0">{intro}</p>
-        <FactList rows={facts} className="lg:ml-auto lg:w-[480px]" />
+        <p className="min-w-0 text-body-lg lg:w-[720px]">{intro}</p>
+        <FactList rows={facts} className="min-w-0 lg:ml-auto lg:w-[480px]" />
       </div>
     </Container>
   );
