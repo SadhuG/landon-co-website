@@ -47,6 +47,15 @@ export type StudioDeliverable = (typeof STUDIO_DELIVERABLES)[number];
 export type SiteDeliverable = (typeof SITE_DELIVERABLES)[number];
 export type ProcessPhoto = (typeof PROCESS_PHOTOS)[number];
 
+/**
+ * A deliverable picture (Services and Process pages, process panels): one of
+ * the two one-shoot sets, or a Basalt House service tile.
+ */
+export type DeliverableRef =
+  | { set: "studio"; key: StudioDeliverable }
+  | { set: "site"; key: SiteDeliverable }
+  | { set: "tile"; key: keyof typeof SITE_IMAGES.serviceTiles };
+
 /** "d04-concept-sketches" → "Concept sketches" */
 const label = (stem: string) => {
   const words = stem.replace(/^(d\d+|process-\d+)-/, "").replace(/-/g, " ");
@@ -154,3 +163,14 @@ export const projectDrawings: Record<string, GalleryItem[] | undefined> = {
     aranya(SITE_IMAGES.drawings.sectionCourt, "Section through the court"),
   ],
 };
+
+export function deliverableImage(ref: DeliverableRef): SiteImage {
+  switch (ref.set) {
+    case "studio":
+      return SITE_IMAGES.deliverables.studio[ref.key];
+    case "site":
+      return SITE_IMAGES.deliverables.site[ref.key];
+    case "tile":
+      return SITE_IMAGES.serviceTiles[ref.key];
+  }
+}
