@@ -4,13 +4,14 @@ import { ProjectsHeader } from "@/components/sections/projects/page-header";
 import { ContactCta } from "@/components/site/contact-cta";
 import { content } from "@/content";
 import { projectsPage } from "@/copy/projects";
-import { brand } from "@/copy/shell";
 import { groupByType } from "@/lib/projects";
+import { pageMetadata } from "@/lib/site-meta";
 
-export const metadata: Metadata = {
-  title: `${projectsPage.title} · ${brand.name}`,
+export const metadata: Metadata = pageMetadata({
+  title: projectsPage.title,
   description: projectsPage.intro,
-};
+  path: "/projects",
+});
 
 /** Projects (Figma Projects · Desktop · Design 186:12701, Mobile 186:13551). */
 export default async function ProjectsPage() {

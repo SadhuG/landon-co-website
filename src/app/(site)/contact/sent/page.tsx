@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { ContactPageSections } from "@/components/sections/contact/contact-page";
 import { content } from "@/content";
 import { contactPage } from "@/copy/contact";
-import { brand } from "@/copy/shell";
+import { pageMetadata } from "@/lib/site-meta";
 
 export const metadata: Metadata = {
-  title: `${contactPage.sent.title} · ${brand.name}`,
+  ...pageMetadata({
+    title: contactPage.sent.title,
+    description: contactPage.intro,
+    path: "/contact/sent",
+  }),
   robots: { index: false },
 };
 

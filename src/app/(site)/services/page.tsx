@@ -6,12 +6,13 @@ import { ContactCta } from "@/components/site/contact-cta";
 import { IntroPageHeader } from "@/components/site/intro-page-header";
 import { content } from "@/content";
 import { servicesPage, services } from "@/copy/services";
-import { brand } from "@/copy/shell";
+import { pageMetadata } from "@/lib/site-meta";
 
-export const metadata: Metadata = {
-  title: `${servicesPage.title} · ${brand.name}`,
+export const metadata: Metadata = pageMetadata({
+  title: servicesPage.title,
   description: servicesPage.intro,
-};
+  path: "/services",
+});
 
 /** Services (Figma Services · Desktop · Design 186:12893, Mobile 186:13743). */
 export default async function ServicesPage() {

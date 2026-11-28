@@ -8,8 +8,8 @@ import { Story } from "@/components/sections/project-detail/story";
 import { ContactCta } from "@/components/site/contact-cta";
 import { content } from "@/content";
 import { projectDrawings } from "@/content/site-images";
-import { brand } from "@/copy/shell";
 import { moreProjects } from "@/lib/projects";
+import { pageMetadata, projectOgImage } from "@/lib/site-meta";
 
 /** Every live project is prerendered; anything else is a 404. */
 export async function generateStaticParams() {
@@ -41,10 +41,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const data = await getPageData(slug);
   if (!data) return {};
-  return {
-    title: `${data.project.name} · ${brand.name}`,
-    description: data.project.oneLiner,
-  };
+  const { project } = data;
+  return pageMetadata({
+    title: project.name,
+    description: project.oneLiner,
+    path: `/projects/${project.slug}`,
+    image: projectOgImage(project.slug),
+    imageAlt: project.mainImage.alt,
+  });
 }
 
 /** Project detail (Figma Project detail · Desktop · Design 186:12625, Mobile 186:13477). */

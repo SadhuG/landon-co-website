@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FeaturedGrid } from "@/components/sections/home/featured-grid";
 import { HeroSlides } from "@/components/sections/home/hero-slides";
 import { Intro } from "@/components/sections/home/intro";
@@ -6,6 +7,13 @@ import { RecentWork } from "@/components/sections/home/recent-work";
 import { Services } from "@/components/sections/home/services";
 import { ContactCta } from "@/components/site/contact-cta";
 import { content } from "@/content";
+import { metaCopy } from "@/copy/meta";
+import { pageMetadata } from "@/lib/site-meta";
+
+export const metadata: Metadata = pageMetadata({
+  description: metaCopy.home,
+  path: "/",
+});
 
 /** Homepage (Figma Homepage · Desktop · Design 175:7425, Mobile 186:13950). */
 export default async function Home() {

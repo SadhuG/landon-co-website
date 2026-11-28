@@ -6,14 +6,15 @@ import { Team } from "@/components/sections/studio/team";
 import { ContactCta } from "@/components/site/contact-cta";
 import { FactPageHeader } from "@/components/site/fact-page-header";
 import { content } from "@/content";
-import { brand } from "@/copy/shell";
 import { studioPage } from "@/copy/studio";
 import { studioFacts } from "@/lib/studio-contact";
+import { pageMetadata } from "@/lib/site-meta";
 
-export const metadata: Metadata = {
-  title: `${studioPage.title} · ${brand.name}`,
+export const metadata: Metadata = pageMetadata({
+  title: studioPage.title,
   description: studioPage.intro,
-};
+  path: "/studio",
+});
 
 /** Studio (Figma Studio · Desktop · Design 186:12536, Mobile 186:13382). */
 export default async function StudioPage() {

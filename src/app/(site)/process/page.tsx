@@ -6,12 +6,13 @@ import { ContactCta } from "@/components/site/contact-cta";
 import { IntroPageHeader } from "@/components/site/intro-page-header";
 import { content } from "@/content";
 import { processPage, processSteps } from "@/copy/process";
-import { brand } from "@/copy/shell";
+import { pageMetadata } from "@/lib/site-meta";
 
-export const metadata: Metadata = {
-  title: `${processPage.title} · ${brand.name}`,
+export const metadata: Metadata = pageMetadata({
+  title: processPage.title,
   description: processPage.intro,
-};
+  path: "/process",
+});
 
 /** Process (Figma Process · Desktop · Design 186:12749, Mobile 186:13592). */
 export default async function ProcessPage() {
