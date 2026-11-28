@@ -21,10 +21,11 @@ type Variant = "desktop" | "mobile";
  * Per tile: where the text sits, its colour and the fade behind it (Figma:
  * the Architecture drawing keeps Ink text with no fade on desktop and a
  * Limewash fade on mobile; the three photos get an Ink fade on the text side
- * and Paper text). Between the two designs (md–xl) the scaled tiles put
- * busier picture behind the text, so the Architecture tile keeps a
+ * and Paper text). Below xl (phones and the in-between widths) the smaller
+ * tiles put busier picture behind the text, so the Architecture tile has a
  * stronger Limewash fade with an Ink description and the Interior fade is
- * darker (AA contrast, measured in phase 09).
+ * darker (AA contrast, measured in phase 09 and build 12). 1440 is Figma's
+ * desktop design, unchanged.
  */
 const TILE_STYLE: Record<
   ServiceKey,
@@ -33,14 +34,14 @@ const TILE_STYLE: Record<
   architecture: {
     corner: "top-4 left-4 items-start text-left md:top-8 md:left-8",
     text: "text-ink",
-    desc: "text-stone md:max-xl:text-ink",
-    fade: "bg-linear-to-b from-limewash/90 via-limewash/65 via-30% to-limewash/0 to-50% md:max-xl:via-limewash/85 md:max-xl:via-45% md:max-xl:to-90% xl:hidden",
+    desc: "text-ink xl:text-stone",
+    fade: "bg-linear-to-b from-limewash/90 via-limewash/85 via-45% to-limewash/0 to-90% xl:hidden",
   },
   interior: {
     corner: "top-4 right-4 items-end text-right md:top-8 md:right-8",
     text: "text-paper",
     desc: "text-paper",
-    fade: "bg-linear-to-b from-ink/72 via-ink/45 via-30% to-ink/0 to-70% md:max-xl:from-ink/85 md:max-xl:via-ink/65",
+    fade: "bg-linear-to-b from-ink/85 via-ink/65 via-30% to-ink/0 to-70% xl:from-ink/72 xl:via-ink/45",
   },
   construction: {
     corner: "bottom-4 left-4 items-start text-left md:bottom-8 md:left-8",
