@@ -29,6 +29,7 @@ export function ProjectCard({
   crop,
   className,
   imageClassName,
+  preload = false,
 }: {
   project: Project;
   viewLabel: string;
@@ -37,6 +38,8 @@ export function ProjectCard({
   crop?: { desktop: Crop; mobile: Crop };
   className?: string;
   imageClassName?: string;
+  /** The page's first, above-the-fold card (its Largest Contentful Paint). */
+  preload?: boolean;
 }) {
   const href = `/projects/${project.slug}`;
   const zoom = crop ? 1 / Math.min(crop.desktop.w, crop.mobile.w) : 1;
@@ -71,6 +74,7 @@ export function ProjectCard({
             alt={project.mainImage.alt}
             fill
             sizes={`(min-width: 1024px) ${scaled(sizes.desktop)}, ${scaled(sizes.mobile)}`}
+            preload={preload}
             className="object-cover"
             style={{ objectPosition: objectPosition(project.mainImage) }}
           />

@@ -71,7 +71,7 @@ export function DetailHeader({ project }: { project: Project }) {
           src={project.mainImage.src}
           alt={project.mainImage.alt}
           fill
-          priority
+          preload
           sizes="100vw"
           className="object-cover"
           style={{ objectPosition: objectPosition(project.mainImage) }}

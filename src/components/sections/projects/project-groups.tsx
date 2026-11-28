@@ -21,7 +21,7 @@ export function ProjectGroups({
 }) {
   return (
     <div className="flex flex-col lg:gap-section lg:pt-12 lg:pb-section">
-      {groups.map(({ type, projects }) => {
+      {groups.map(({ type, projects }, g) => {
         const spans = cardSpans(projects.length);
         return (
           <Container
@@ -48,6 +48,7 @@ export function ProjectGroups({
                     sizes={{ desktop: SIZES[span], mobile: "90vw" }}
                     className={cn(SPAN[span])}
                     imageClassName="h-[260px] lg:h-[420px]"
+                    preload={g === 0 && i === 0}
                   />
                 );
               })}
