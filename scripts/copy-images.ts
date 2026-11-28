@@ -1,7 +1,7 @@
 /**
  * Copies the images the site uses from assets/design/ into public/images/ as
  * WebP (longest side ≤ 2400px), baking the Figma photo grade into photos
- * (scripts/photo-grade.ts), then records each file's size in
+ * (scripts/photo-grade.ts; drawings, portraits and 404 drawings stay ungraded), then records each file's size in
  * src/content/image-sizes.json. Run by hand with `pnpm images` whenever the
  * design images change; public/images/ is committed, assets/ is not.
  *
@@ -10,6 +10,7 @@
 import {
   existsSync,
   mkdirSync,
+  readFileSync,
   readdirSync,
   rmSync,
   writeFileSync,
@@ -17,9 +18,17 @@ import {
 import path from "node:path";
 import sharp from "sharp";
 import data from "../docs/content/projects.json";
-import { portraitSrc, projectImageSrc } from "../src/content/image-paths";
+import {
+  drawingSrc,
+  portraitSrc,
+  projectImageSrc,
+} from "../src/content/image-paths";
 import { toSlug } from "../src/lib/slug";
-import { PROJECT_IMAGES, TEAM_PORTRAITS } from "./import/images";
+import {
+  PROJECT_DRAWINGS,
+  PROJECT_IMAGES,
+  TEAM_PORTRAITS,
+} from "./import/images";
 import { gradePixels, isGraded } from "./photo-grade";
 
 const ROOT = path.resolve(__dirname, "..");
@@ -45,13 +54,23 @@ const imagesIn = (dir: string) =>
     .map((f) => `${dir}/${f}`);
 const stemOf = (file: string) => path.basename(file, path.extname(file));
 
-// Projects (live only) and team portraits, from the shared image map.
+// Projects (live only): photos and drawings, from the shared image map.
+const drawingCaptionChecks: [string, string[]][] = [];
 for (const p of data.projects) {
   const files = PROJECT_IMAGES[p.code];
   if (!files) throw new Error(`No images mapped for ${p.code}`);
+  const drawings = PROJECT_DRAWINGS[p.code];
+  if (!drawings) throw new Error(`No drawings mapped for ${p.code}`);
   const slug = toSlug(p.name);
   for (const file of [files.main, ...files.gallery])
     add(projectImageSrc(slug, file), file);
+  drawings.forEach((d, i) => add(drawingSrc(slug, i + 1), d.file));
+  const dir = path.posix.dirname(drawings[0].file);
+  if (dir.startsWith("generated/drawings/"))
+    drawingCaptionChecks.push([
+      `${dir}/captions.json`,
+      drawings.map((d) => d.caption),
+    ]);
 }
 for (const file of Object.values(TEAM_PORTRAITS)) add(portraitSrc(file), file);
 
@@ -69,9 +88,6 @@ for (const file of imagesIn("generated/studio")) {
 }
 for (const file of imagesIn("generated/site")) {
   add(`/images/deliverables/site/${stemOf(file)}.webp`, file);
-}
-for (const stem of ["site-plan", "ground-floor-plan", "section-court"]) {
-  add(`/images/drawings/${stem}.webp`, `generated/${stem}.png`);
 }
 add(
   "/images/studio/courtyard-dusk.webp",
@@ -92,6 +108,12 @@ async function main() {
       throw new Error(`Banned image: ${file}`);
     if (!existsSync(path.join(ASSETS, file)))
       throw new Error(`Missing asset: ${file}`);
+  }
+  // Drawing captions are copied into scripts/import/images.ts; keep them in step.
+  for (const [file, captions] of drawingCaptionChecks) {
+    const source = JSON.parse(readFileSync(path.join(ASSETS, file), "utf8"));
+    if (JSON.stringify(source) !== JSON.stringify(captions))
+      throw new Error(`Drawing captions differ from ${file}`);
   }
 
   rmSync(OUT, { recursive: true, force: true });

@@ -67,11 +67,65 @@ describe("local content source", () => {
     );
   });
 
-  it("gives a main-only project one gallery item: main image + first caption", async () => {
+  it("gives a project its main image first, then its shoot (02–04) in caption order", async () => {
     const p = await content.getProject("kiln-co-cafe");
     expect(p?.name).toBe("Kiln & Co. Café");
-    expect(p?.gallery).toHaveLength(1);
-    expect(p?.gallery[0].image.src).toBe(p?.mainImage.src);
+    expect(p?.gallery.map((g) => g.image.src)).toEqual([
+      p?.mainImage.src,
+      "/images/projects/kiln-co-cafe/02.webp",
+      "/images/projects/kiln-co-cafe/03.webp",
+      "/images/projects/kiln-co-cafe/04.webp",
+    ]);
+    expect(p?.gallery[1].caption).toBe("The pottery shop on the mezzanine.");
+  });
+
+  it("gives every live project four photos and three drawings, all captioned", async () => {
+    for (const p of await content.getProjects()) {
+      expect(p.gallery, p.slug).toHaveLength(4);
+      expect(p.drawings, p.slug).toHaveLength(3);
+      for (const item of [...p.gallery, ...p.drawings]) {
+        expect(item.caption.trim().length, item.image.src).toBeGreaterThan(0);
+      }
+      p.drawings.forEach((d, i) =>
+        expect(d.image.src).toBe(`/images/drawings/${p.slug}/${i + 1}.webp`),
+      );
+    }
+  });
+
+  it("writes gallery and drawing alt text as “<project name>, <caption>” without the full stop", async () => {
+    for (const p of await content.getProjects()) {
+      for (const item of [...p.gallery, ...p.drawings]) {
+        expect(item.image.alt).toBe(
+          `${p.name}, ${item.caption.replace(/\.$/, "")}`,
+        );
+        expect(item.image.alt.endsWith("."), item.image.alt).toBe(false);
+      }
+    }
+    const salt = (await content.getProject("salt-house"))!;
+    expect(salt.gallery[3].image.alt).toBe(
+      "Salt House, Teak doors that weather silver",
+    );
+    const villa = (await content.getProject("villa-aranya"))!;
+    expect(villa.drawings.map((d) => d.image.alt)).toEqual([
+      "Villa Aranya, Site plan",
+      "Villa Aranya, Ground floor plan",
+      "Villa Aranya, Section through the court",
+    ]);
+  });
+
+  it("never points a project picture at a jaali or retired-project file", async () => {
+    for (const p of await content.getProjects()) {
+      for (const img of [
+        p.mainImage,
+        ...p.gallery.map((g) => g.image),
+        ...p.drawings.map((d) => d.image),
+      ]) {
+        expect(img.src).not.toMatch(
+          /jaali|pepper-vine|courtyard-house|neem-row-house/i,
+        );
+        expect(existsSync(path.join(PUBLIC, img.src)), img.src).toBe(true);
+      }
+    }
   });
 
   it("returns null for retired or unknown projects", async () => {

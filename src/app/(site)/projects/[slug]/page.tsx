@@ -7,7 +7,6 @@ import { MoreProjects } from "@/components/sections/project-detail/more-projects
 import { Story } from "@/components/sections/project-detail/story";
 import { ContactCta } from "@/components/site/contact-cta";
 import { content } from "@/content";
-import { projectDrawings } from "@/content/site-images";
 import { moreProjects } from "@/lib/projects";
 import { pageMetadata, projectOgImage } from "@/lib/site-meta";
 
@@ -30,7 +29,6 @@ async function getPageData(slug: string) {
   return {
     project,
     more: moreProjects(projects, project, onHomepage),
-    drawings: projectDrawings[project.slug],
     contact,
   };
 }
@@ -58,14 +56,16 @@ export default async function ProjectPage({
   const { slug } = await params;
   const data = await getPageData(slug);
   if (!data) notFound();
-  const { project, more, drawings, contact } = data;
+  const { project, more, contact } = data;
 
   return (
     <>
       <DetailHeader project={project} />
       <Story project={project} />
       <Gallery project={project} />
-      {drawings ? <Drawings drawings={drawings} /> : null}
+      {project.drawings.length > 0 ? (
+        <Drawings drawings={project.drawings} />
+      ) : null}
       <MoreProjects type={project.type} projects={more} />
       <ContactCta contact={contact} variant="page" />
     </>

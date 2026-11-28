@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { content, type Project } from "@/content";
-import { projectDrawings } from "@/content/site-images";
 import {
   cardSpans,
   galleryRows,
@@ -124,27 +123,47 @@ describe("galleryRows", () => {
   });
 
   it("never repeats the hero photo", async () => {
-    const basalt = (await content.getProject("basalt-house"))!;
-    const rows = galleryRows(basalt);
-    const srcs = rows.flatMap((r) => r.items.map((i) => i.image.src));
-    expect(srcs).not.toContain(basalt.mainImage.src);
-    expect(rows.map((r) => r.kind)).toEqual(["full", "pair", "quote"]);
+    for (const p of await all()) {
+      const srcs = galleryRows(p).flatMap((r) =>
+        r.items.map((i) => i.image.src),
+      );
+      expect(srcs, p.slug).not.toContain(p.mainImage.src);
+    }
+  });
+
+  it("gives every other project Basalt House's layout: photos 2–4 as full, pair, then client words", async () => {
+    for (const p of await all()) {
+      if (p.slug === "villa-aranya") continue;
+      const rows = galleryRows(p);
+      expect(
+        rows.map((r) => r.kind),
+        p.slug,
+      ).toEqual(["full", "pair", "quote"]);
+      expect(rows.flatMap((r) => r.items.map((i) => i.caption))).toEqual(
+        p.gallery.slice(1).map((g) => g.caption),
+      );
+    }
   });
 
   it("gives a one-photo project only the client words, no empty slots", async () => {
     const salt = (await content.getProject("salt-house"))!;
-    expect(galleryRows(salt)).toEqual([{ kind: "quote", items: [] }]);
+    const onePhoto = { ...salt, gallery: salt.gallery.slice(0, 1) };
+    expect(galleryRows(onePhoto)).toEqual([{ kind: "quote", items: [] }]);
   });
 });
 
 describe("project drawings", () => {
-  it("only Villa Aranya has drawings (they are its plans)", async () => {
+  it("gives every project its own three drawings; Villa Aranya keeps its court plans", async () => {
+    const seen = new Set<string>();
     for (const p of await all()) {
-      expect(Boolean(projectDrawings[p.slug]), p.slug).toBe(
-        p.slug === "villa-aranya",
-      );
+      expect(p.drawings, p.slug).toHaveLength(3);
+      for (const d of p.drawings) {
+        expect(seen.has(d.image.src), d.image.src).toBe(false);
+        seen.add(d.image.src);
+      }
     }
-    expect(projectDrawings["villa-aranya"]!.map((d) => d.caption)).toEqual([
+    const villa = (await content.getProject("villa-aranya"))!;
+    expect(villa.drawings.map((d) => d.caption)).toEqual([
       "Site plan",
       "Ground floor plan",
       "Section through the court",

@@ -15,6 +15,10 @@ const fileStem = (file: string) =>
 export const projectImageSrc = (slug: string, file: string) =>
   `/images/projects/${slug}/${fileStem(file)}.webp`;
 
+/** "/images/drawings/salt-house/1.webp": drawing n (1–3) of a project. */
+export const drawingSrc = (slug: string, n: number) =>
+  `/images/drawings/${slug}/${n}.webp`;
+
 /** "/images/team/joseph-dsouza.webp" */
 export const portraitSrc = (file: string) =>
   `/images/team/${fileStem(file)}.webp`;

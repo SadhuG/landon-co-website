@@ -1,11 +1,11 @@
 /**
  * Images the pages use that don't belong to one project's case study:
- * service tiles, deliverables, drawings, the studio courtyard, the map,
+ * service tiles, deliverables, the studio courtyard, the map,
  * process photos and the 404 drawings. Pages import from here instead of
  * hard-coding file names. Files are copied by `pnpm images`.
  */
 import { siteImage } from "./image-paths";
-import type { GalleryItem, SiteImage } from "./types";
+import type { SiteImage } from "./types";
 
 const STUDIO_DELIVERABLES = [
   "d01-brief",
@@ -106,18 +106,6 @@ export const SITE_IMAGES = {
       (k) => `${label(k)} on the Basalt House site`,
     ),
   },
-  /** Project detail drawings band. */
-  drawings: {
-    sitePlan: siteImage("/images/drawings/site-plan.webp", "Site plan"),
-    groundFloorPlan: siteImage(
-      "/images/drawings/ground-floor-plan.webp",
-      "Ground floor plan",
-    ),
-    sectionCourt: siteImage(
-      "/images/drawings/section-court.webp",
-      "Section through the court",
-    ),
-  },
   process: set("process", PROCESS_PHOTOS, (k) => label(k)),
   /** Closing image that fades into the footer. */
   studioCourtyard: siteImage(
@@ -143,26 +131,6 @@ export const SITE_IMAGES = {
     ),
   },
 } as const;
-
-/**
- * Drawings band on Project detail, by project slug. The three drawings are
- * Villa Aranya's (its court plan and section), so only Villa Aranya shows the
- * band; other projects leave it out rather than borrow these. Not in the
- * Sanity model yet: add a "Drawings" list to Project if more projects get
- * drawings. Captions verbatim from Figma (186:12679, 12682, 12685).
- */
-const aranya = (image: SiteImage, caption: string): GalleryItem => ({
-  image: { ...image, alt: `Villa Aranya: ${caption.toLowerCase()}` },
-  caption,
-});
-
-export const projectDrawings: Record<string, GalleryItem[] | undefined> = {
-  "villa-aranya": [
-    aranya(SITE_IMAGES.drawings.sitePlan, "Site plan"),
-    aranya(SITE_IMAGES.drawings.groundFloorPlan, "Ground floor plan"),
-    aranya(SITE_IMAGES.drawings.sectionCourt, "Section through the court"),
-  ],
-};
 
 export function deliverableImage(ref: DeliverableRef): SiteImage {
   switch (ref.set) {

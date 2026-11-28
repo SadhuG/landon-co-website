@@ -32,7 +32,10 @@ export type Project = {
   brief: string;
   whatWeDid: string;
   mainImage: SiteImage;
+  /** Photos in caption order; the first is usually the main image. */
   gallery: GalleryItem[];
+  /** The three drawings in the Drawings band (plans, section). */
+  drawings: GalleryItem[];
   quote: string;
   client: string;
 };

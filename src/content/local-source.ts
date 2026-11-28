@@ -4,9 +4,18 @@
  * replaces this with a Sanity source of the same shape.
  */
 import data from "../../docs/content/projects.json";
-import { PROJECT_IMAGES, TEAM_PORTRAITS } from "../../scripts/import/images";
+import {
+  PROJECT_DRAWINGS,
+  PROJECT_IMAGES,
+  TEAM_PORTRAITS,
+} from "../../scripts/import/images";
 import { toSlug } from "../lib/slug";
-import { portraitSrc, projectImageSrc, siteImage } from "./image-paths";
+import {
+  drawingSrc,
+  portraitSrc,
+  projectImageSrc,
+  siteImage,
+} from "./image-paths";
 import type {
   ContactDetails,
   ContentSource,
@@ -17,10 +26,16 @@ import type {
 
 type SourceProject = (typeof data.projects)[number];
 
+/** Alt text for a captioned picture: "Salt House, The pool court". */
+export const captionAlt = (name: string, caption: string) =>
+  `${name}, ${caption.replace(/\.$/, "")}`;
+
 function toProject(p: SourceProject): Project {
   const slug = toSlug(p.name);
   const files = PROJECT_IMAGES[p.code];
   if (!files) throw new Error(`No images mapped for ${p.code}`);
+  const drawings = PROJECT_DRAWINGS[p.code];
+  if (!drawings) throw new Error(`No drawings mapped for ${p.code}`);
   const alt = `${p.name}, ${p.location}`;
   return {
     slug,
@@ -35,10 +50,21 @@ function toProject(p: SourceProject): Project {
     brief: p.brief,
     whatWeDid: p.whatWeDid,
     mainImage: siteImage(projectImageSrc(slug, files.main), alt),
-    // Captions pair with files in order; captions without a file wait for more images.
-    gallery: files.gallery.map((file, i) => ({
-      image: siteImage(projectImageSrc(slug, file), p.captions[i] ?? alt),
-      caption: p.captions[i] ?? "",
+    // Captions pair with files in order.
+    gallery: files.gallery.map((file, i) => {
+      const caption = p.captions[i];
+      if (!caption) throw new Error(`No caption ${i + 1} for ${p.code}`);
+      return {
+        image: siteImage(
+          projectImageSrc(slug, file),
+          captionAlt(p.name, caption),
+        ),
+        caption,
+      };
+    }),
+    drawings: drawings.map((d, i) => ({
+      image: siteImage(drawingSrc(slug, i + 1), captionAlt(p.name, d.caption)),
+      caption: d.caption,
     })),
     quote: p.quote,
     client: p.client,
