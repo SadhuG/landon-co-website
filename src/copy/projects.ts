@@ -40,7 +40,7 @@ export const projectDetail = {
   drawings: {
     title: "Drawings",
     summary:
-      "The plans the house was built from. Tap a drawing to see it full size.",
+      "The plans it was built from. Tap a drawing to see it full size.",
     /** Drawing viewer (not in Figma: the prototype has no target for "Tap"). */
     close: "Close",
   },
