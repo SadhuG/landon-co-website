@@ -6,6 +6,7 @@ import { content } from "@/content";
 import sizes from "@/content/image-sizes.json";
 import { localSource } from "@/content/local-source";
 import { SITE_IMAGES } from "@/content/site-images";
+import data from "../../docs/content/projects.json";
 import type { SiteImage } from "@/content/types";
 
 const PUBLIC = path.resolve(__dirname, "../../public");
@@ -67,16 +68,35 @@ describe("local content source", () => {
     );
   });
 
-  it("gives a project its main image first, then its shoot (02–04) in caption order", async () => {
+  it("gives a project its shoot (01–04) in caption order, without the main image", async () => {
     const p = await content.getProject("kiln-co-cafe");
     expect(p?.name).toBe("Kiln & Co. Café");
     expect(p?.gallery.map((g) => g.image.src)).toEqual([
-      p?.mainImage.src,
+      "/images/projects/kiln-co-cafe/01.webp",
       "/images/projects/kiln-co-cafe/02.webp",
       "/images/projects/kiln-co-cafe/03.webp",
       "/images/projects/kiln-co-cafe/04.webp",
     ]);
     expect(p?.gallery[1].caption).toBe("The pottery shop on the mezzanine.");
+  });
+
+  it("gives every live project four served gallery photos, none of them the hero, captioned as in projects.json", async () => {
+    const projects = await content.getProjects();
+    expect(projects).toHaveLength(data.projects.length);
+    for (const source of data.projects) {
+      const p = projects.find((x) => x.code === source.code)!;
+      expect(p, source.code).toBeDefined();
+      expect(p.gallery, p.slug).toHaveLength(4);
+      expect(
+        p.gallery.map((g) => g.caption),
+        p.slug,
+      ).toEqual(source.captions);
+      const srcs = p.gallery.map((g) => g.image.src);
+      expect(new Set(srcs).size, p.slug).toBe(4);
+      expect(srcs, p.slug).not.toContain(p.mainImage.src);
+      for (const src of srcs)
+        expect(existsSync(path.join(PUBLIC, src)), src).toBe(true);
+    }
   });
 
   it("gives every live project four photos and three drawings, all captioned", async () => {

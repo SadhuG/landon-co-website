@@ -4,8 +4,8 @@
  * Sanity import (phase 12). Paths are relative to `assets/design/`.
  *
  * `gallery` is in caption order: four photos per project, paired with the four
- * captions in projects.json. Most projects' first gallery photo is their main
- * image (the page never shows it twice); Villa Aranya has four of its own.
+ * captions in projects.json. The main image (hero) is separate and never in
+ * the gallery.
  *
  * `drawings` are the three drawings in the Drawings band on the project page,
  * with their captions. They are copied ungraded.
@@ -19,7 +19,7 @@ export const PROJECT_IMAGES: Record<
   "P—021": {
     main: "generated/basalt-house/set-a/a4-finished.png",
     gallery: [
-      "generated/basalt-house/set-a/a4-finished.png",
+      "generated/basalt-house/set-a/a1-garden.png",
       "generated/basalt-house/set-a/a2-interior.png",
       "generated/basalt-house/set-a/a3-construction.png",
       "generated/basalt-house/basalt-model.png",
@@ -153,12 +153,12 @@ export const TEAM_PORTRAITS: Record<string, string> = {
   "Farah Sheikh": "generated/team/farah-sheikh.png",
 };
 
-/** Main image + the project's shoot (02–04 show captions 2–4). */
+/** Main image + the project's shoot (01–04 show captions 1–4). */
 function withShoot(main: string, folder: string) {
-  const shoot = ["02", "03", "04"].map(
+  const gallery = ["01", "02", "03", "04"].map(
     (n) => `generated/projects/${folder}/${n}.png`,
   );
-  return { main, gallery: [main, ...shoot] };
+  return { main, gallery };
 }
 
 /**

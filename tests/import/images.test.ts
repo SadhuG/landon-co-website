@@ -28,7 +28,9 @@ describe("image map", () => {
     const live = data.projects.map((p) => p.code).sort();
     expect(Object.keys(PROJECT_DRAWINGS).sort()).toEqual(live);
     for (const p of data.projects) {
-      expect(PROJECT_IMAGES[p.code].gallery, p.code).toHaveLength(4);
+      const files = PROJECT_IMAGES[p.code];
+      expect(files.gallery, p.code).toHaveLength(4);
+      expect(files.gallery, p.code).not.toContain(files.main);
       expect(p.captions, p.code).toHaveLength(4);
       expect(PROJECT_DRAWINGS[p.code], p.code).toHaveLength(3);
       for (const d of PROJECT_DRAWINGS[p.code])

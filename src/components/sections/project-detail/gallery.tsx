@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Container } from "@/components/site/container";
 import type { GalleryItem, Project } from "@/content";
-import { galleryRows } from "@/lib/projects";
 import { objectPosition } from "@/lib/site-image";
 import { cn } from "@/lib/utils";
 
@@ -58,81 +57,47 @@ function ClientWords({
 }
 
 /**
- * Gallery (Figma 186:12654 / 186:13505) laid out by `galleryRows`: a full
- * 1280×720 photo, a pair of 628×780, then an 840×560 photo with the client's
- * words bottom-aligned beside it (360 wide). Mobile: one column, 40 apart.
- * Projects with fewer photos drop rows instead of leaving empty slots; when
- * no photo is left for the client's words, they sit alone under the story
- * text column.
+ * Gallery (Figma 186:12654 / 186:13505), the same for every project: photo 1
+ * full 1280×720, photos 2–3 a pair of 628×780, then photo 4 at 840×560 with
+ * the client's words bottom-aligned beside it (360 wide). Mobile: one column,
+ * 40 apart (350×220, 350×430 ×2, 350×234, then the words). Every project has
+ * four gallery photos (tested in the content layer); the hero is not one.
  */
 export function Gallery({ project }: { project: Project }) {
-  const rows = galleryRows(project);
-  const hasQuote = Boolean(project.quote);
-  if (!hasQuote && rows.every((r) => r.kind === "quote")) return null;
+  const [full, left, right, last] = project.gallery;
 
   return (
     <Container
       as="section"
       className="flex flex-col gap-10 pb-section-mobile lg:gap-12 lg:pb-section"
     >
-      {rows.map((row, r) => {
-        switch (row.kind) {
-          case "full":
-            return (
-              <Figure
-                key={r}
-                item={row.items[0]}
-                frame="aspect-[350/220] lg:aspect-[1280/720]"
-                sizes="(min-width: 1024px) 89vw, 90vw"
-              />
-            );
-          case "pair":
-            return (
-              <div
-                key={r}
-                className="flex flex-col gap-10 lg:flex-row lg:gap-6"
-              >
-                {row.items.map((item) => (
-                  <Figure
-                    key={item.image.src}
-                    item={item}
-                    frame="aspect-[350/430] lg:aspect-[628/780]"
-                    sizes="(min-width: 1024px) 44vw, 90vw"
-                    className="lg:flex-1"
-                  />
-                ))}
-              </div>
-            );
-          case "note":
-            return (
-              <div
-                key={r}
-                className="flex flex-col gap-10 lg:flex-row lg:items-end lg:gap-20"
-              >
-                <Figure
-                  item={row.items[0]}
-                  frame="aspect-[350/234] lg:aspect-[840/560]"
-                  sizes="(min-width: 1024px) 59vw, 90vw"
-                  className="lg:flex-1"
-                />
-                {hasQuote ? (
-                  <ClientWords
-                    project={project}
-                    className="lg:w-[360px] lg:shrink-0"
-                  />
-                ) : null}
-              </div>
-            );
-          case "quote":
-            return hasQuote ? (
-              <ClientWords
-                key={r}
-                project={project}
-                className="lg:ml-[480px] lg:w-[360px]"
-              />
-            ) : null;
-        }
-      })}
+      <Figure
+        item={full}
+        frame="aspect-[350/220] lg:aspect-[1280/720]"
+        sizes="(min-width: 1024px) 89vw, 90vw"
+      />
+      <div className="flex flex-col gap-10 lg:flex-row lg:gap-6">
+        {[left, right].map((item) => (
+          <Figure
+            key={item.image.src}
+            item={item}
+            frame="aspect-[350/430] lg:aspect-[628/780]"
+            sizes="(min-width: 1024px) 44vw, 90vw"
+            className="lg:flex-1"
+          />
+        ))}
+      </div>
+      <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:gap-20">
+        <Figure
+          item={last}
+          frame="aspect-[350/234] lg:aspect-[840/560]"
+          sizes="(min-width: 1024px) 59vw, 90vw"
+          className="lg:flex-1"
+        />
+        {project.quote ? (
+          <ClientWords project={project} className="lg:w-[360px] lg:shrink-0" />
+        ) : null}
+      </div>
     </Container>
   );
 }

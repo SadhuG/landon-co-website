@@ -1,4 +1,4 @@
-import type { GalleryItem, Project, ProjectType } from "@/content";
+import type { Project, ProjectType } from "@/content";
 
 export const PROJECT_TYPES: ProjectType[] = ["residential", "commercial"];
 
@@ -65,40 +65,4 @@ export function serviceLinks(services: string) {
       label,
       href: `/services#${label.toLowerCase().replace(/[^a-z]+/g, "-")}`,
     }));
-}
-
-export type GalleryRow =
-  /** 1280×720 photo (mobile 350×220). */
-  | { kind: "full"; items: [GalleryItem] }
-  /** Two 628×780 photos side by side (mobile stacked 350×430). */
-  | { kind: "pair"; items: [GalleryItem, GalleryItem] }
-  /** 840×560 photo with the client's words beside it. */
-  | { kind: "note"; items: [GalleryItem] }
-  /** The client's words alone, when there's no photo left to sit beside. */
-  | { kind: "quote"; items: [] };
-
-/**
- * Figma's gallery pattern (186:12654) for any number of photos: full, pair,
- * photo + client words, then pairs (a lone photo goes full width). The hero
- * photo is never repeated, so one-photo projects get only the client words.
- */
-export function galleryRows(project: Project): GalleryRow[] {
-  const items = project.gallery.filter(
-    (g) => g.image.src !== project.mainImage.src,
-  );
-  const rows: GalleryRow[] = [];
-  let i = 0;
-  const take = () => items[i++];
-  if (i < items.length) rows.push({ kind: "full", items: [take()] });
-  if (items.length - i >= 2)
-    rows.push({ kind: "pair", items: [take(), take()] });
-  if (items.length - i === 1 && rows.length === 2) {
-    rows.push({ kind: "note", items: [take()] });
-    return rows;
-  }
-  while (items.length - i >= 2)
-    rows.push({ kind: "pair", items: [take(), take()] });
-  if (i < items.length) rows.push({ kind: "full", items: [take()] });
-  rows.push({ kind: "quote", items: [] });
-  return rows;
 }

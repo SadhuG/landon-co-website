@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { content, type Project } from "@/content";
 import {
   cardSpans,
-  galleryRows,
   groupByType,
   moreProjects,
   serviceLinks,
@@ -109,46 +108,6 @@ describe("serviceLinks", () => {
       { label: "Architecture", href: "/services#architecture" },
       { label: "Interior", href: "/services#interior" },
     ]);
-  });
-});
-
-describe("galleryRows", () => {
-  it("lays Villa Aranya out as Figma: full, pair, image + client words", async () => {
-    const villa = (await content.getProject("villa-aranya"))!;
-    const rows = galleryRows(villa);
-    expect(rows.map((r) => r.kind)).toEqual(["full", "pair", "note"]);
-    expect(rows[0].items[0]?.caption).toBe(
-      "The central court, looking down the slope.",
-    );
-  });
-
-  it("never repeats the hero photo", async () => {
-    for (const p of await all()) {
-      const srcs = galleryRows(p).flatMap((r) =>
-        r.items.map((i) => i.image.src),
-      );
-      expect(srcs, p.slug).not.toContain(p.mainImage.src);
-    }
-  });
-
-  it("gives every other project Basalt House's layout: photos 2–4 as full, pair, then client words", async () => {
-    for (const p of await all()) {
-      if (p.slug === "villa-aranya") continue;
-      const rows = galleryRows(p);
-      expect(
-        rows.map((r) => r.kind),
-        p.slug,
-      ).toEqual(["full", "pair", "quote"]);
-      expect(rows.flatMap((r) => r.items.map((i) => i.caption))).toEqual(
-        p.gallery.slice(1).map((g) => g.caption),
-      );
-    }
-  });
-
-  it("gives a one-photo project only the client words, no empty slots", async () => {
-    const salt = (await content.getProject("salt-house"))!;
-    const onePhoto = { ...salt, gallery: salt.gallery.slice(0, 1) };
-    expect(galleryRows(onePhoto)).toEqual([{ kind: "quote", items: [] }]);
   });
 });
 
