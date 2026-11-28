@@ -21,7 +21,10 @@ type Variant = "desktop" | "mobile";
  * Per tile: where the text sits, its colour and the fade behind it (Figma:
  * the Architecture drawing keeps Ink text with no fade on desktop and a
  * Limewash fade on mobile; the three photos get an Ink fade on the text side
- * and Paper text).
+ * and Paper text). Between the two designs (md–xl) the scaled tiles put
+ * busier picture behind the text, so the Architecture tile keeps a
+ * stronger Limewash fade with an Ink description and the Interior fade is
+ * darker (AA contrast, measured in phase 09).
  */
 const TILE_STYLE: Record<
   ServiceKey,
@@ -30,14 +33,14 @@ const TILE_STYLE: Record<
   architecture: {
     corner: "top-4 left-4 items-start text-left md:top-8 md:left-8",
     text: "text-ink",
-    desc: "text-stone",
-    fade: "bg-linear-to-b from-limewash/90 via-limewash/65 via-30% to-limewash/0 to-50% md:hidden",
+    desc: "text-stone md:max-xl:text-ink",
+    fade: "bg-linear-to-b from-limewash/90 via-limewash/65 via-30% to-limewash/0 to-50% md:max-xl:via-limewash/85 md:max-xl:via-45% md:max-xl:to-90% xl:hidden",
   },
   interior: {
     corner: "top-4 right-4 items-end text-right md:top-8 md:right-8",
     text: "text-paper",
     desc: "text-paper",
-    fade: "bg-linear-to-b from-ink/72 via-ink/45 via-30% to-ink/0 to-70%",
+    fade: "bg-linear-to-b from-ink/72 via-ink/45 via-30% to-ink/0 to-70% md:max-xl:from-ink/85 md:max-xl:via-ink/65",
   },
   construction: {
     corner: "bottom-4 left-4 items-start text-left md:bottom-8 md:left-8",

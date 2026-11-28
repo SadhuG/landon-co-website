@@ -124,9 +124,11 @@ export function ServiceBlock({
         </ul>
       </div>
 
+      {/* Focusable so keyboard users can scroll the mobile swipe row. */}
       <ul
+        tabIndex={0}
         aria-label={service.title}
-        className="scrollbar-none flex snap-x snap-proximity scroll-px-page-x-mobile gap-3 overflow-x-auto px-page-x-mobile pt-10 pb-16 lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-16 lg:overflow-visible lg:px-0 lg:py-24"
+        className="scrollbar-none flex snap-x snap-proximity scroll-px-page-x-mobile gap-3 overflow-x-auto px-page-x-mobile pt-10 pb-16 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-laterite lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-16 lg:overflow-visible lg:px-0 lg:py-24"
       >
         {service.pictures.map((p, i) => {
           const image = deliverableImage(p.image);

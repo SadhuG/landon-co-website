@@ -65,7 +65,12 @@ export function ProcessStepSection({
         </div>
       </Container>
 
-      <ul className="mx-auto scrollbar-none flex w-full max-w-page snap-x snap-proximity scroll-px-page-x-mobile gap-3 overflow-x-auto px-page-x-mobile pt-6 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-page-x">
+      {/* Focusable so keyboard users can scroll the mobile swipe row. */}
+      <ul
+        tabIndex={0}
+        aria-label={`${processPage.youLeave}: ${step.title}`}
+        className="mx-auto scrollbar-none flex w-full max-w-page snap-x snap-proximity scroll-px-page-x-mobile gap-3 overflow-x-auto px-page-x-mobile pt-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-laterite lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-page-x"
+      >
         {step.deliverables.map((d) => {
           const image = deliverableImage(d.image);
           return (
