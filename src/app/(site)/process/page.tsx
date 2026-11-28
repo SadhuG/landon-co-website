@@ -28,7 +28,7 @@ export default async function ProcessPage() {
         ))}
       </div>
       <Faq />
-      <ContactCta contact={contact} variant="page" />
+      <ContactCta contact={contact} />
       <ProcessPanels />
     </>
   );

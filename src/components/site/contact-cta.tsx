@@ -4,7 +4,6 @@ import { SITE_IMAGES } from "@/content/site-images";
 import { contactCta } from "@/copy/contact-cta";
 import { mailHref, telHref, whatsappHref } from "@/lib/contact-links";
 import { objectPosition } from "@/lib/site-image";
-import { cn } from "@/lib/utils";
 import { ArrowLink } from "./arrow-link";
 import { Container } from "./container";
 import { EnquiryForm } from "./enquiry-form";
@@ -31,46 +30,20 @@ function Row({
 }
 
 /**
- * Contact block. Homepage (Figma CTA v3 · Contact + form + image below):
- * title, channels, address and the Studio hours link on the left; the enquiry
- * form on the right; then the studio courtyard photo fading into the Paper
- * footer (from 55% down). Mobile stacks everything.
- *
- * Site pages (`variant="page"`) follow Figma per breakpoint: desktop is CTA v1
- * "Contact + form" (title "Contact", 120 px padding, no photo); mobile is the
- * homepage's Mobile / CTA with 64 px padding.
+ * Contact block (Figma CTA v3 · Contact + form + image below, Mobile / CTA),
+ * the same on every page that has one: title, channels, address and the
+ * Studio hours link on the left; the enquiry form on the right; then the
+ * studio courtyard photo fading into the Paper footer (from 55% down).
+ * Mobile stacks everything.
  */
-export function ContactCta({
-  contact,
-  variant = "home",
-}: {
-  contact: ContactDetails;
-  variant?: "home" | "page";
-}) {
+export function ContactCta({ contact }: { contact: ContactDetails }) {
   const image = SITE_IMAGES.studioCourtyard;
-  const page = variant === "page";
   return (
     <section>
-      <Container
-        className={cn(
-          "flex flex-col gap-10 lg:flex-row lg:gap-20",
-          page
-            ? "py-section-mobile lg:py-section"
-            : "py-section-home-mobile lg:py-section-home",
-        )}
-      >
+      <Container className="flex flex-col gap-10 py-section-home-mobile lg:flex-row lg:gap-20 lg:py-section-home">
         <div className="flex min-w-0 flex-col gap-8 lg:w-[600px] lg:gap-10">
           <h2 className="text-m-h1 font-normal lg:text-h1">
-            {page ? (
-              <>
-                <span className="lg:hidden">
-                  <TitleText parts={contactCta.title} />
-                </span>
-                <span className="max-lg:hidden">{contactCta.pageTitle}</span>
-              </>
-            ) : (
-              <TitleText parts={contactCta.title} />
-            )}
+            <TitleText parts={contactCta.title} />
           </h2>
           <dl className="flex flex-col gap-3">
             <Row label={contactCta.call}>
@@ -114,9 +87,7 @@ export function ContactCta({
         <EnquiryForm className="min-w-0 lg:w-[600px]" />
       </Container>
 
-      <div
-        className={cn("relative h-[280px] lg:h-[560px]", page && "lg:hidden")}
-      >
+      <div className="relative h-[280px] lg:h-[560px]">
         <Image
           src={image.src}
           alt={image.alt}

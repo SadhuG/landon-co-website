@@ -67,7 +67,7 @@ export default async function ProjectPage({
         <Drawings drawings={project.drawings} />
       ) : null}
       <MoreProjects type={project.type} projects={more} />
-      <ContactCta contact={contact} variant="page" />
+      <ContactCta contact={contact} />
     </>
   );
 }

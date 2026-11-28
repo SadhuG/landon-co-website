@@ -28,7 +28,7 @@ export default async function ServicesPage() {
         <ServiceBlock key={s.id} service={s} first={i === 0} />
       ))}
       <Compare services={services} />
-      <ContactCta contact={contact} variant="page" />
+      <ContactCta contact={contact} />
     </>
   );
 }

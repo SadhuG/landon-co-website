@@ -26,7 +26,7 @@ export default async function ProjectsPage() {
     <>
       <ProjectsHeader groups={groups} />
       <ProjectGroups groups={groups} />
-      <ContactCta contact={contact} variant="page" />
+      <ContactCta contact={contact} />
     </>
   );
 }

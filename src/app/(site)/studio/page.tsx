@@ -35,7 +35,7 @@ export default async function StudioPage() {
       <HowWeWork />
       <Team people={studio.people} />
       <Careers email={contact.careers} />
-      <ContactCta contact={contact} variant="page" />
+      <ContactCta contact={contact} />
     </>
   );
 }

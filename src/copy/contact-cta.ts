@@ -1,12 +1,11 @@
 /**
- * Contact block copy (shared by the homepage and site pages), verbatim from
- * Figma "L&Co v4": CTA v3 on the homepage (175:7425), CTA v1 "Contact + form"
- * on site pages (e.g. 186:12743), Mobile / CTA on both.
+ * Contact block copy (the same on the homepage and site pages), verbatim from
+ * Figma "L&Co v4": CTA v3 · Contact + form + image below (desktop) and
+ * Mobile / CTA.
  */
 import { br, type TitlePart } from "./title";
 
 export const contactCta = {
-  /** Homepage title, and site pages on mobile (Mobile / CTA). */
   title: [
     "Tell us about",
     br("lg"),
@@ -14,8 +13,6 @@ export const contactCta = {
     br("lg"),
     "you’d like to start.",
   ] satisfies TitlePart[],
-  /** Site pages on desktop (CTA v1 · Contact + form). */
-  pageTitle: "Contact",
   call: "Call",
   whatsapp: "WhatsApp",
   mail: "Mail",
