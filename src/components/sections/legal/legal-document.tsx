@@ -40,14 +40,14 @@ function LegalTabs({ current }: { current: LegalPage["href"] }) {
   );
 }
 
-function Run({ run }: { run: LegalRun }) {
+function Run({ run, email }: { run: LegalRun; email: string }) {
   if (typeof run === "string") return run;
   return (
     <a
-      href={`mailto:${run.email}`}
+      href={`mailto:${email}`}
       className={cn("underline decoration-1 underline-offset-[3px]", focus)}
     >
-      {run.email}
+      {email}
     </a>
   );
 }
@@ -62,7 +62,14 @@ function Run({ run }: { run: LegalRun }) {
  * apart, Heading 3 + 16 + Body), 160 below; mobile contents list, 48, then the
  * text (sections 40 apart, Mobile/Heading 3 + 12 + Body), 64 below.
  */
-export function LegalDocument({ page }: { page: LegalPage }) {
+export function LegalDocument({
+  page,
+  email,
+}: {
+  page: LegalPage;
+  /** Studio email (contact details), linked in the Contact section. */
+  email: string;
+}) {
   return (
     <>
       <Container className="flex flex-col gap-6 pt-8 pb-12 lg:gap-10 lg:pt-24 lg:pb-16">
@@ -92,7 +99,7 @@ export function LegalDocument({ page }: { page: LegalPage }) {
               </h2>
               <p className="text-body">
                 {s.body.map((run, i) => (
-                  <Run key={i} run={run} />
+                  <Run key={i} run={run} email={email} />
                 ))}
               </p>
             </section>

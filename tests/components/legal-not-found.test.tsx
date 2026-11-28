@@ -46,7 +46,7 @@ describe("legal copy", () => {
 
 describe("LegalDocument", () => {
   it("marks the current tab and links to the other page", () => {
-    render(<LegalDocument page={termsPage} />);
+    render(<LegalDocument page={termsPage} email="hello@landon.co" />);
     const tabs = screen.getByRole("navigation", { name: "Legal" });
     const terms = within(tabs).getByRole("link", { name: "Terms" });
     const privacy = within(tabs).getByRole("link", { name: "Privacy" });
@@ -56,7 +56,9 @@ describe("LegalDocument", () => {
   });
 
   it("titles the page and links every contents entry to its section", () => {
-    const { container } = render(<LegalDocument page={privacyPage} />);
+    const { container } = render(
+      <LegalDocument page={privacyPage} email="hello@landon.co" />,
+    );
     expect(
       screen.getByRole("heading", { level: 1, name: "Privacy policy" }),
     ).toBeTruthy();
@@ -74,12 +76,18 @@ describe("LegalDocument", () => {
     }
   });
 
-  it("links the email address", () => {
-    render(<LegalDocument page={termsPage} />);
-    expect(
-      screen.getByRole("link", { name: "info@landon.co" }).getAttribute("href"),
-    ).toBe("mailto:info@landon.co");
-  });
+  it.each([termsPage, privacyPage])(
+    "$title links the studio email from the contact details",
+    async (page) => {
+      const { content } = await import("@/content");
+      const { email } = await content.getContact();
+      expect(email).toBe("hello@landon.co");
+      render(<LegalDocument page={page} email={email} />);
+      expect(
+        screen.getByRole("link", { name: email }).getAttribute("href"),
+      ).toBe(`mailto:${email}`);
+    },
+  );
 });
 
 describe("NotFoundMessage", () => {

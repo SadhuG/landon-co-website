@@ -5,8 +5,11 @@
  * page" labels, as in Figma.
  */
 
-/** A run of section text: plain, or an email address linked with mailto. */
-export type LegalRun = string | { email: string };
+/**
+ * A run of section text: plain, or the studio email (from the content layer's
+ * contact details), linked with mailto.
+ */
+export type LegalRun = string | { link: "studioEmail" };
 
 export type LegalSection = {
   /** In-page anchor, used by the "On this page" links. */
@@ -86,7 +89,7 @@ export const termsPage: LegalPage = {
       heading: "7. Contact",
       body: [
         "Questions about these terms go to ",
-        { email: "info@landon.co" },
+        { link: "studioEmail" },
         " or to the studio address below.",
       ],
     },
@@ -145,7 +148,7 @@ export const privacyPage: LegalPage = {
       heading: "7. Contact",
       body: [
         "Questions about this policy go to ",
-        { email: "info@landon.co" },
+        { link: "studioEmail" },
         " or to the studio address below.",
       ],
     },
