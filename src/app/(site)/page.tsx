@@ -6,8 +6,6 @@ import { RecentWork } from "@/components/sections/home/recent-work";
 import { Services } from "@/components/sections/home/services";
 import { ContactCta } from "@/components/site/contact-cta";
 import { content } from "@/content";
-import { SITE_IMAGES } from "@/content/site-images";
-import { process } from "@/copy/home";
 
 /** Homepage (Figma Homepage · Desktop · Design 175:7425, Mobile 186:13950). */
 export default async function Home() {
@@ -22,13 +20,6 @@ export default async function Home() {
     href: `/projects/${p.slug}`,
     image: p.mainImage,
   }));
-  const steps = process.steps.map((s) => ({
-    ...s,
-    photo:
-      s.image.set === "studio"
-        ? SITE_IMAGES.deliverables.studio[s.image.key]
-        : SITE_IMAGES.deliverables.site[s.image.key],
-  }));
 
   return (
     <>
@@ -36,7 +27,7 @@ export default async function Home() {
       <Intro />
       <FeaturedGrid projects={home.featured} />
       <Services />
-      <ProcessSteps steps={steps} />
+      <ProcessSteps />
       <RecentWork projects={home.recentWork} />
       <ContactCta contact={contact} />
     </>
