@@ -6,3 +6,5 @@ previews/
 .claude/
 .tmpshot/
 .playwright-mcp/
+sanity.types.ts
+schema.json

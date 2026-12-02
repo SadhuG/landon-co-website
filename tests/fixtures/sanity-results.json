@@ -1,0 +1,2122 @@
+{
+  "projects": [
+    {
+      "_id": "project-014",
+      "brief": "The site drops four metres from the road to the back of the plot. The family wanted every bedroom to open onto a garden, and a house that stays cool without air conditioning for most of the year.",
+      "client": "Sana and Nikhil Deshpande, owners",
+      "code": "P—014",
+      "drawings": [
+        {
+          "caption": "Site plan",
+          "image": {
+            "alt": "Villa Aranya, Site plan",
+            "asset": {
+              "_id": "image-63acbbeed6e085830a1e48aa8ab6fb49d86d92ac-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/63acbbeed6e085830a1e48aa8ab6fb49d86d92ac-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Ground floor plan",
+          "image": {
+            "alt": "Villa Aranya, Ground floor plan",
+            "asset": {
+              "_id": "image-f96ab738b89f8b74d4d0af1f369b95d1a56f1d35-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/f96ab738b89f8b74d4d0af1f369b95d1a56f1d35-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the court",
+          "image": {
+            "alt": "Villa Aranya, Section through the court",
+            "asset": {
+              "_id": "image-fee49a16259f3746978a9848f254a73a4c5707cd-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/fee49a16259f3746978a9848f254a73a4c5707cd-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "The central court, looking down the slope.",
+          "image": {
+            "alt": "Villa Aranya, The central court, looking down the slope",
+            "asset": {
+              "_id": "image-a00656c507a39fe0ab2e2229eb6b55c84d67ff9d-1672x941-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 941,
+                  "width": 1672
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/a00656c507a39fe0ab2e2229eb6b55c84d67ff9d-1672x941.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Deep verandas keep the walls in shade.",
+          "image": {
+            "alt": "Villa Aranya, Deep verandas keep the walls in shade",
+            "asset": {
+              "_id": "image-9631df466e94c4e05f5846714f3f86cf4dfe7bd6-1122x1402-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1402,
+                  "width": 1122
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/9631df466e94c4e05f5846714f3f86cf4dfe7bd6-1122x1402.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Every bedroom opens onto a garden.",
+          "image": {
+            "alt": "Villa Aranya, Every bedroom opens onto a garden",
+            "asset": {
+              "_id": "image-59ff982926b0a1e40465a5566eeb2ad70b67238a-1122x1402-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1402,
+                  "width": 1122
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/59ff982926b0a1e40465a5566eeb2ad70b67238a-1122x1402.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Kitchen joinery in teak, drawn and built by the studio.",
+          "image": {
+            "alt": "Villa Aranya, Kitchen joinery in teak, drawn and built by the studio",
+            "asset": {
+              "_id": "image-0c584742f6c18127862438bfd31f1b376f86f3f0-1536x1024-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1024,
+                  "width": 1536
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/0c584742f6c18127862438bfd31f1b376f86f3f0-1536x1024.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Alibag, Maharashtra",
+      "mainImage": {
+        "alt": "Villa Aranya, Alibag, Maharashtra",
+        "asset": {
+          "_id": "image-0b089e8d5709fc426238c4e7865855ed5770f2e1-2400x1599-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1599,
+              "width": 2400
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/0b089e8d5709fc426238c4e7865855ed5770f2e1-2400x1599.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Villa Aranya",
+      "oneLiner": "A four-bedroom courtyard home on a sloping site.",
+      "quote": "We open the court doors in the morning and the breeze does the rest. In two summers we’ve switched the air conditioning on twice.",
+      "services": "Turn-key",
+      "size": "4,200 sq ft",
+      "slug": "villa-aranya",
+      "type": "residential",
+      "whatWeDid": "We split the house into three blocks that step down the slope around a central court. Deep verandas shade the walls, and the court pulls breezes through every room. We designed the joinery and lighting, and our own site team built it.",
+      "year": "2024"
+    },
+    {
+      "_id": "project-012",
+      "brief": "A family on a narrow residential plot wanted a garden on every floor and rooms that stay cool without shutting out the street.",
+      "client": "Kavya and Arjun Reddy, owners",
+      "code": "P—012",
+      "drawings": [
+        {
+          "caption": "Site plan",
+          "image": {
+            "alt": "Terrace House, Site plan",
+            "asset": {
+              "_id": "image-18f4b18b2f40392f4b4fdab2e32abbc965f7f578-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/18f4b18b2f40392f4b4fdab2e32abbc965f7f578-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "First-floor plan",
+          "image": {
+            "alt": "Terrace House, First-floor plan",
+            "asset": {
+              "_id": "image-7c30490f147f6743a293336f0c7ab6703c91e2ad-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/7c30490f147f6743a293336f0c7ab6703c91e2ad-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the planted terraces",
+          "image": {
+            "alt": "Terrace House, Section through the planted terraces",
+            "asset": {
+              "_id": "image-01109a8d16cf268c3fd19c2e695609772bbc841d-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/01109a8d16cf268c3fd19c2e695609772bbc841d-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "The house from across the street.",
+          "image": {
+            "alt": "Terrace House, The house from across the street",
+            "asset": {
+              "_id": "image-56bd04f417855b748869d3045c75180d230e8c68-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/56bd04f417855b748869d3045c75180d230e8c68-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The first-floor terrace off the living room.",
+          "image": {
+            "alt": "Terrace House, The first-floor terrace off the living room",
+            "asset": {
+              "_id": "image-ff798527d36b766e790031c6555a6893c1913046-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/ff798527d36b766e790031c6555a6893c1913046-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Built-in planters along the slab edges.",
+          "image": {
+            "alt": "Terrace House, Built-in planters along the slab edges",
+            "asset": {
+              "_id": "image-539a91e2dbb12d073ef18190563fed93e0d75a28-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/539a91e2dbb12d073ef18190563fed93e0d75a28-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The stair, lit from the top terrace.",
+          "image": {
+            "alt": "Terrace House, The stair, lit from the top terrace",
+            "asset": {
+              "_id": "image-9c395d47dfbb764eedd0bb669c58dc1d0397e5bd-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/9c395d47dfbb764eedd0bb669c58dc1d0397e5bd-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Bengaluru, Karnataka",
+      "mainImage": {
+        "alt": "Terrace House, Bengaluru, Karnataka",
+        "asset": {
+          "_id": "image-ee90b5d4bcf9ce054cbe67632d278fe68872d2d0-1672x941-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 941,
+              "width": 1672
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/ee90b5d4bcf9ce054cbe67632d278fe68872d2d0-1672x941.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Terrace House",
+      "oneLiner": "A city house that steps back in planted terraces.",
+      "quote": "We have breakfast on a different terrace depending on where the sun is. The house feels twice its size.",
+      "services": "Turn-key",
+      "size": "5,200 sq ft",
+      "slug": "terrace-house",
+      "type": "residential",
+      "whatWeDid": "Each floor steps back from the one below, so every level gets a deep terrace planted from built-in concrete planters. Lime-plastered walls, exposed slab edges and steel-framed sliding doors keep it simple; the planting shades the glass.",
+      "year": "2023"
+    },
+    {
+      "_id": "project-008",
+      "brief": "A family wanted a home that stays cool through Ahmedabad’s summer and keeps the rainwater it collects.",
+      "client": "Hetal and Paresh Shah, owners",
+      "code": "P—008",
+      "drawings": [
+        {
+          "caption": "Site plan",
+          "image": {
+            "alt": "Stepwell Residence, Site plan",
+            "asset": {
+              "_id": "image-d1c0129613ee362e2e247b1d118b3841bd3baed4-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/d1c0129613ee362e2e247b1d118b3841bd3baed4-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Water court floor plan",
+          "image": {
+            "alt": "Stepwell Residence, Water court floor plan",
+            "asset": {
+              "_id": "image-b8ead4d781a0d9a460759b295cdaa8789c7afcbc-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/b8ead4d781a0d9a460759b295cdaa8789c7afcbc-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the sunken water court",
+          "image": {
+            "alt": "Stepwell Residence, Section through the sunken water court",
+            "asset": {
+              "_id": "image-7cb13f5aa81197a6849c8b438529df54ea5c95ca-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/7cb13f5aa81197a6849c8b438529df54ea5c95ca-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "The water court from the living room.",
+          "image": {
+            "alt": "Stepwell Residence, The water court from the living room",
+            "asset": {
+              "_id": "image-70e7dfc49a063734f437e9ec110696a452d3feb2-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/70e7dfc49a063734f437e9ec110696a452d3feb2-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Steps down to the water court.",
+          "image": {
+            "alt": "Stepwell Residence, Steps down to the water court",
+            "asset": {
+              "_id": "image-51df9fe9b46fbd68301d05deab9d01d877602230-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/51df9fe9b46fbd68301d05deab9d01d877602230-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The living room level with the water.",
+          "image": {
+            "alt": "Stepwell Residence, The living room level with the water",
+            "asset": {
+              "_id": "image-fe876b7b47852364882fe0ecd264a152294abf66-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/fe876b7b47852364882fe0ecd264a152294abf66-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Rainwater from the roof feeds the court.",
+          "image": {
+            "alt": "Stepwell Residence, Rainwater from the roof feeds the court",
+            "asset": {
+              "_id": "image-ce7526afbcb0b02f312f9dba8b952fe7f7551ed8-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/ce7526afbcb0b02f312f9dba8b952fe7f7551ed8-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Ahmedabad, Gujarat",
+      "mainImage": {
+        "alt": "Stepwell Residence, Ahmedabad, Gujarat",
+        "asset": {
+          "_id": "image-66b3b56a56f5da738cf8772b78a680a561e17da4-1536x1024-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1024,
+              "width": 1536
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/66b3b56a56f5da738cf8772b78a680a561e17da4-1536x1024.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Stepwell Residence",
+      "oneLiner": "A family home stepped down around a water court.",
+      "quote": "In May the court is the coolest place in the city.",
+      "services": "Turn-key",
+      "size": "6,500 sq ft",
+      "slug": "stepwell-residence",
+      "type": "residential",
+      "whatWeDid": "Living rooms step down around a sunken water court that stores roof rainwater and cools the air around it. Lighting at dusk turns the court into the centre of the house.",
+      "year": "2021"
+    },
+    {
+      "_id": "project-021",
+      "brief": "A family of five on a sloping plot at the edge of the city wanted a house open to the garden, a pool for the hot months and walls that would never need painting.",
+      "client": "Rohini and Sameer Gokhale, owners",
+      "code": "P—021",
+      "drawings": [
+        {
+          "caption": "Site plan",
+          "image": {
+            "alt": "Basalt House, Site plan",
+            "asset": {
+              "_id": "image-29d8c4fad12d46e31881eeb99143a4157482e744-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/29d8c4fad12d46e31881eeb99143a4157482e744-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Ground floor plan",
+          "image": {
+            "alt": "Basalt House, Ground floor plan",
+            "asset": {
+              "_id": "image-4b24f0551b9eda6b8b1e9ec836b96864ce1ccda5-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/4b24f0551b9eda6b8b1e9ec836b96864ce1ccda5-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the living room and pool",
+          "image": {
+            "alt": "Basalt House, Section through the living room and pool",
+            "asset": {
+              "_id": "image-b7862e4dc81d5d77e613c3a76a04b530b7ed93fc-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/b7862e4dc81d5d77e613c3a76a04b530b7ed93fc-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "The house from the garden, late afternoon.",
+          "image": {
+            "alt": "Basalt House, The house from the garden, late afternoon",
+            "asset": {
+              "_id": "image-ff8b4b64325497d3514c0de71effd70e54e7a39c-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/ff8b4b64325497d3514c0de71effd70e54e7a39c-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The double-height living room and basalt wall.",
+          "image": {
+            "alt": "Basalt House, The double-height living room and basalt wall",
+            "asset": {
+              "_id": "image-f15160e2ad61a91943add10c3854b7d1c7ff9bda-1672x941-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 941,
+                  "width": 1672
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/f15160e2ad61a91943add10c3854b7d1c7ff9bda-1672x941.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Formwork under the cantilever before the pour.",
+          "image": {
+            "alt": "Basalt House, Formwork under the cantilever before the pour",
+            "asset": {
+              "_id": "image-0fea48150f5bfc5f5fe0af07386a3c4266a0085a-1672x941-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 941,
+                  "width": 1672
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/0fea48150f5bfc5f5fe0af07386a3c4266a0085a-1672x941.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The 1:50 model we built for the first presentation.",
+          "image": {
+            "alt": "Basalt House, The 1:50 model we built for the first presentation",
+            "asset": {
+              "_id": "image-7cf3e72014cb95ce23c39c8844d41686d1b2c980-1774x887-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 887,
+                  "width": 1774
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/7cf3e72014cb95ce23c39c8844d41686d1b2c980-1774x887.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Pune, Maharashtra",
+      "mainImage": {
+        "alt": "Basalt House, Pune, Maharashtra",
+        "asset": {
+          "_id": "image-1c73d659991ba219226caf2ddffbcb20484d4611-1672x941-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 941,
+              "width": 1672
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/1c73d659991ba219226caf2ddffbcb20484d4611-1672x941.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Basalt House",
+      "oneLiner": "A two-storey family home under long concrete roofs.",
+      "quote": "We wanted something calm that would age well. Three monsoons in, the stone and concrete look better every year.",
+      "services": "Turn-key",
+      "size": "4,800 sq ft",
+      "slug": "basalt-house",
+      "type": "residential",
+      "whatWeDid": "Walls of basalt quarried on the plot itself, board-formed concrete roofs that cantilever over the terraces, and full-height glazing set deep in their shade. The upper floor is a teak-clad box for the bedrooms. Our site team cast the concrete and laid the stone.",
+      "year": "2025"
+    },
+    {
+      "_id": "project-006",
+      "brief": "A family haveli empty for thirty years, with failing lime plaster and a roof that leaked in four rooms.",
+      "client": "The Mehta family, owners",
+      "code": "P—006",
+      "drawings": [
+        {
+          "caption": "Site plan",
+          "image": {
+            "alt": "Haveli Restoration, Site plan",
+            "asset": {
+              "_id": "image-9ee65285a2beabb839aa0fb0b1fb595320d3c806-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/9ee65285a2beabb839aa0fb0b1fb595320d3c806-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Courtyard floor plan",
+          "image": {
+            "alt": "Haveli Restoration, Courtyard floor plan",
+            "asset": {
+              "_id": "image-c791c1b4aa47ec098d7245ab611afe86ea4b9cea-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/c791c1b4aa47ec098d7245ab611afe86ea4b9cea-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the forecourt",
+          "image": {
+            "alt": "Haveli Restoration, Section through the forecourt",
+            "asset": {
+              "_id": "image-b85aae8302a973042b0d9ea3e10d1d016b183981-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/b85aae8302a973042b0d9ea3e10d1d016b183981-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "The restored forecourt.",
+          "image": {
+            "alt": "Haveli Restoration, The restored forecourt",
+            "asset": {
+              "_id": "image-cb57c903325c37af3546b8eb4a2d34a9fcc21cdf-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/cb57c903325c37af3546b8eb4a2d34a9fcc21cdf-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Lime plaster, redone by hand.",
+          "image": {
+            "alt": "Haveli Restoration, Lime plaster, redone by hand",
+            "asset": {
+              "_id": "image-1e62d71d1071d7ede98c31da3cd9a9dde8094f61-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/1e62d71d1071d7ede98c31da3cd9a9dde8094f61-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Original doors, repaired.",
+          "image": {
+            "alt": "Haveli Restoration, Original doors, repaired",
+            "asset": {
+              "_id": "image-34a17cef491f5ce7b1822fbb8893c69b888e158f-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/34a17cef491f5ce7b1822fbb8893c69b888e158f-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "A new kitchen inside old walls.",
+          "image": {
+            "alt": "Haveli Restoration, A new kitchen inside old walls",
+            "asset": {
+              "_id": "image-0dee8790745ee71290f182d16b689a515e441170-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/0dee8790745ee71290f182d16b689a515e441170-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Udaipur, Rajasthan",
+      "mainImage": {
+        "alt": "Haveli Restoration, Udaipur, Rajasthan",
+        "asset": {
+          "_id": "image-f989f8cb088ee14403a787c8140858123c20aa25-1536x1024-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1024,
+              "width": 1536
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/f989f8cb088ee14403a787c8140858123c20aa25-1536x1024.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Haveli Restoration",
+      "oneLiner": "A 19th-century haveli restored as a family home.",
+      "quote": "It’s our grandparents’ house again, just with better plumbing.",
+      "services": "Architecture, Interior",
+      "size": "9,800 sq ft",
+      "slug": "haveli-restoration",
+      "type": "residential",
+      "whatWeDid": "We repaired the stone and lime by hand with local masons, added bathrooms and a kitchen inside the old walls, and replanted the forecourt.",
+      "year": "2019"
+    },
+    {
+      "_id": "project-018",
+      "brief": "A weekend home on a ridge that gets four metres of rain a year, for a family that comes up mostly in the monsoon.",
+      "client": "Karan and Neha Malhotra, owners",
+      "code": "P—018",
+      "drawings": [
+        {
+          "caption": "Site plan",
+          "image": {
+            "alt": "Monsoon Pavilion, Site plan",
+            "asset": {
+              "_id": "image-7f448561af0eca3f7e776728881df09304822dd1-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/7f448561af0eca3f7e776728881df09304822dd1-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Pavilion floor plan",
+          "image": {
+            "alt": "Monsoon Pavilion, Pavilion floor plan",
+            "asset": {
+              "_id": "image-8505fb92fd43a7a21ccd65f1db0b4201a8778dd0-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/8505fb92fd43a7a21ccd65f1db0b4201a8778dd0-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the deck and ridge",
+          "image": {
+            "alt": "Monsoon Pavilion, Section through the deck and ridge",
+            "asset": {
+              "_id": "image-5c415f2aa060884762239bb22623cb068ce56d37-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/5c415f2aa060884762239bb22623cb068ce56d37-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "The house in the monsoon forest.",
+          "image": {
+            "alt": "Monsoon Pavilion, The house in the monsoon forest",
+            "asset": {
+              "_id": "image-544eafdd2272637ad7aebed3b59c6ec48cff8cdc-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/544eafdd2272637ad7aebed3b59c6ec48cff8cdc-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Deep eaves over the deck.",
+          "image": {
+            "alt": "Monsoon Pavilion, Deep eaves over the deck",
+            "asset": {
+              "_id": "image-29528e27e3e6608b7dffa99a03790a9e23cc0597-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/29528e27e3e6608b7dffa99a03790a9e23cc0597-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Valley views from the living room.",
+          "image": {
+            "alt": "Monsoon Pavilion, Valley views from the living room",
+            "asset": {
+              "_id": "image-c680285a172aaf1b75c481035417775c9109b0f5-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/c680285a172aaf1b75c481035417775c9109b0f5-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Stone plinths keep floors dry.",
+          "image": {
+            "alt": "Monsoon Pavilion, Stone plinths keep floors dry",
+            "asset": {
+              "_id": "image-58ccfc721933c085bac1606b8fb36149a6160f48-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/58ccfc721933c085bac1606b8fb36149a6160f48-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Lonavala, Maharashtra",
+      "mainImage": {
+        "alt": "Monsoon Pavilion, Lonavala, Maharashtra",
+        "asset": {
+          "_id": "image-71db2129e03d772c9585d822620f33e1cd34744a-1536x1024-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1024,
+              "width": 1536
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/71db2129e03d772c9585d822620f33e1cd34744a-1536x1024.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Monsoon Pavilion",
+      "oneLiner": "A weekend house built for heavy rain and long views.",
+      "quote": "We come up for the rain now, not in spite of it.",
+      "services": "Turn-key",
+      "size": "3,100 sq ft",
+      "slug": "monsoon-pavilion",
+      "type": "residential",
+      "whatWeDid": "A wide roof with deep eaves, raised floors and stone plinths. The living room opens on three sides to the valley.",
+      "year": "2025"
+    },
+    {
+      "_id": "project-016",
+      "brief": "A two-bedroom flat with too little storage and harsh west light.",
+      "client": "Rhea Kapoor, owner",
+      "code": "P—016",
+      "drawings": [
+        {
+          "caption": "Bedroom and reading corner plan",
+          "image": {
+            "alt": "The Linen Room, Bedroom and reading corner plan",
+            "asset": {
+              "_id": "image-5e2eec878001b569fe1f5163a20a8ab832e4be5e-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/5e2eec878001b569fe1f5163a20a8ab832e4be5e-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Apartment floor plan",
+          "image": {
+            "alt": "The Linen Room, Apartment floor plan",
+            "asset": {
+              "_id": "image-f41bbfe8a508a67873e5471dddcb7492ba0ab695-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/f41bbfe8a508a67873e5471dddcb7492ba0ab695-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Interior elevation of the oak joinery",
+          "image": {
+            "alt": "The Linen Room, Interior elevation of the oak joinery",
+            "asset": {
+              "_id": "image-90fa19cdf7c31423e36dde1dbdf5dc7cb143c9af-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/90fa19cdf7c31423e36dde1dbdf5dc7cb143c9af-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Morning light in the bedroom.",
+          "image": {
+            "alt": "The Linen Room, Morning light in the bedroom",
+            "asset": {
+              "_id": "image-80a4796ccd31d95740c126df6159adece0692db1-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/80a4796ccd31d95740c126df6159adece0692db1-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Oak joinery along the hall.",
+          "image": {
+            "alt": "The Linen Room, Oak joinery along the hall",
+            "asset": {
+              "_id": "image-7409eb6cf8377e35506ee010c387b8b852cb82e8-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/7409eb6cf8377e35506ee010c387b8b852cb82e8-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Linen blinds on the west side.",
+          "image": {
+            "alt": "The Linen Room, Linen blinds on the west side",
+            "asset": {
+              "_id": "image-1cebda65a9f8ccf6ef3782158dbfe72b99796724-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/1cebda65a9f8ccf6ef3782158dbfe72b99796724-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "A reading corner by the window.",
+          "image": {
+            "alt": "The Linen Room, A reading corner by the window",
+            "asset": {
+              "_id": "image-6663fdada2030c124cd927401b21eb9b178f0094-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/6663fdada2030c124cd927401b21eb9b178f0094-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "New Delhi, Delhi",
+      "mainImage": {
+        "alt": "The Linen Room, New Delhi, Delhi",
+        "asset": {
+          "_id": "image-51cb4682ca435580e6abf27c59f5d2d48725dc1b-1536x1024-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1024,
+              "width": 1536
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/51cb4682ca435580e6abf27c59f5d2d48725dc1b-1536x1024.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "The Linen Room",
+      "oneLiner": "A flat refitted with built-in joinery and soft light.",
+      "quote": "Everything has a place, and the afternoon light is lovely now instead of harsh.",
+      "services": "Interior",
+      "size": "1,850 sq ft",
+      "slug": "the-linen-room",
+      "type": "residential",
+      "whatWeDid": "Built-in oak joinery along every wall, linen blinds and lime-washed walls that soften the afternoon sun.",
+      "year": "2024"
+    },
+    {
+      "_id": "project-011",
+      "brief": "A jewellery exporter needed offices, a design room and a secure vault on a narrow plot, with daylight good enough to judge stones by.",
+      "client": "Aditi Kasliwal, director, Kanak Jewels",
+      "code": "P—011",
+      "drawings": [
+        {
+          "caption": "Site plan",
+          "image": {
+            "alt": "Kanak Offices, Site plan",
+            "asset": {
+              "_id": "image-21d10dc6f3f054f8dac7369cd7b59e27bedaa5e0-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/21d10dc6f3f054f8dac7369cd7b59e27bedaa5e0-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Top-floor plan",
+          "image": {
+            "alt": "Kanak Offices, Top-floor plan",
+            "asset": {
+              "_id": "image-8f1586415598bc5e86b41b1196c4fd5af0bb2a09-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/8f1586415598bc5e86b41b1196c4fd5af0bb2a09-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the shaded façade",
+          "image": {
+            "alt": "Kanak Offices, Section through the shaded façade",
+            "asset": {
+              "_id": "image-448ce0bbf59bb7a80c141938f37cfcea4695f17b-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/448ce0bbf59bb7a80c141938f37cfcea4695f17b-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "The sandstone fins facing the street.",
+          "image": {
+            "alt": "Kanak Offices, The sandstone fins facing the street",
+            "asset": {
+              "_id": "image-2b974d3e8c4dead05ace74d99c773b8d8089c053-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/2b974d3e8c4dead05ace74d99c773b8d8089c053-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Desks along the shaded facade.",
+          "image": {
+            "alt": "Kanak Offices, Desks along the shaded facade",
+            "asset": {
+              "_id": "image-4a03c3071911af2080bb5f4a2ad99b9be7813c86-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/4a03c3071911af2080bb5f4a2ad99b9be7813c86-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "North light over the design room.",
+          "image": {
+            "alt": "Kanak Offices, North light over the design room",
+            "asset": {
+              "_id": "image-8d51a05662c5a38e1af56fc49229e9100a434730-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/8d51a05662c5a38e1af56fc49229e9100a434730-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The facade at dusk, lit from inside.",
+          "image": {
+            "alt": "Kanak Offices, The facade at dusk, lit from inside",
+            "asset": {
+              "_id": "image-4682cdc5a5a30b9c53a9ddb4dfb31173a3678573-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/4682cdc5a5a30b9c53a9ddb4dfb31173a3678573-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Jaipur, Rajasthan",
+      "mainImage": {
+        "alt": "Kanak Offices, Jaipur, Rajasthan",
+        "asset": {
+          "_id": "image-3899ee553c3bd58f02f13890391bb5d9647aeb73-1672x941-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 941,
+              "width": 1672
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/3899ee553c3bd58f02f13890391bb5d9647aeb73-1672x941.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Kanak Offices",
+      "oneLiner": "A three-floor workplace with daylight at every desk.",
+      "quote": "Our designers stopped carrying stones to the window. The light is right at every desk.",
+      "services": "Turn-key",
+      "size": "18,000 sq ft",
+      "slug": "kanak-offices",
+      "type": "commercial",
+      "whatWeDid": "Deep sandstone fins and shading ledges wrap the building, so every desk gets soft, even daylight without glare or heat. The design room sits on the top floor under north light.",
+      "year": "2023"
+    },
+    {
+      "_id": "project-009",
+      "brief": "A product design firm wanted an open studio for forty people on a plot with a protected banyan tree.",
+      "client": "Vikram Iyer, founder, Fieldwork Design",
+      "code": "P—009",
+      "drawings": [
+        {
+          "caption": "Site plan",
+          "image": {
+            "alt": "Banyan Studio, Site plan",
+            "asset": {
+              "_id": "image-af6ebcbd813b78487ebd26b74f2e6fe0b6f3d301-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/af6ebcbd813b78487ebd26b74f2e6fe0b6f3d301-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Upper-floor plan",
+          "image": {
+            "alt": "Banyan Studio, Upper-floor plan",
+            "asset": {
+              "_id": "image-70968e8ad5bcec0eb2faeb11d22b04543d3fa053-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/70968e8ad5bcec0eb2faeb11d22b04543d3fa053-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the banyan court",
+          "image": {
+            "alt": "Banyan Studio, Section through the banyan court",
+            "asset": {
+              "_id": "image-c39a141a6ac9f63771daa3e96a3bda9c59068c4b-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/c39a141a6ac9f63771daa3e96a3bda9c59068c4b-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Open desks around the tree.",
+          "image": {
+            "alt": "Banyan Studio, Open desks around the tree",
+            "asset": {
+              "_id": "image-596722862d975453984811379414c7651e5c194c-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/596722862d975453984811379414c7651e5c194c-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The canopy from the upper floor.",
+          "image": {
+            "alt": "Banyan Studio, The canopy from the upper floor",
+            "asset": {
+              "_id": "image-7e421a48c72083665e915cbd39aa5bbb9163f2f7-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/7e421a48c72083665e915cbd39aa5bbb9163f2f7-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Meeting rooms on the street side.",
+          "image": {
+            "alt": "Banyan Studio, Meeting rooms on the street side",
+            "asset": {
+              "_id": "image-662b91177f83e515091c2b919d1dca8c533d4258-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/662b91177f83e515091c2b919d1dca8c533d4258-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The model shop.",
+          "image": {
+            "alt": "Banyan Studio, The model shop",
+            "asset": {
+              "_id": "image-07ad53c7c2b9d09dd576c82ccde633fae162285e-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/07ad53c7c2b9d09dd576c82ccde633fae162285e-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Bengaluru, Karnataka",
+      "mainImage": {
+        "alt": "Banyan Studio, Bengaluru, Karnataka",
+        "asset": {
+          "_id": "image-ade959a99f380a14310a8228776c6e278792a25e-1536x1024-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1024,
+              "width": 1536
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/ade959a99f380a14310a8228776c6e278792a25e-1536x1024.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Banyan Studio",
+      "oneLiner": "A design office arranged around an old banyan tree.",
+      "quote": "The tree is in every conversation. Clients ask for meetings here on purpose.",
+      "services": "Architecture, Interior",
+      "size": "7,200 sq ft",
+      "slug": "banyan-studio",
+      "type": "commercial",
+      "whatWeDid": "Two open floors wrap the tree. Desks face the canopy, and meeting rooms sit on the quieter street side.",
+      "year": "2021"
+    },
+    {
+      "_id": "project-017",
+      "brief": "A ceramicist wanted one place to make, fire and sell her work, on a walled garden plot in Fort Kochi that floods ankle-deep most monsoons.",
+      "client": "Leela Varghese, ceramicist",
+      "code": "P—017",
+      "drawings": [
+        {
+          "caption": "Site plan",
+          "image": {
+            "alt": "Studio Pavilion, Site plan",
+            "asset": {
+              "_id": "image-9decd9c9592807a7d51c0700d24b0de81822dd88-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/9decd9c9592807a7d51c0700d24b0de81822dd88-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Pavilion floor plan",
+          "image": {
+            "alt": "Studio Pavilion, Pavilion floor plan",
+            "asset": {
+              "_id": "image-440fd623e48bd962cea3cba34901387f728d8de3-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/440fd623e48bd962cea3cba34901387f728d8de3-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the workshop and plinth",
+          "image": {
+            "alt": "Studio Pavilion, Section through the workshop and plinth",
+            "asset": {
+              "_id": "image-96652e98f58f79fcf3407f117d978d7c68d3fe26-1774x1774-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1774,
+                  "width": 1774
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/96652e98f58f79fcf3407f117d978d7c68d3fe26-1774x1774.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "The pavilion from the street gate.",
+          "image": {
+            "alt": "Studio Pavilion, The pavilion from the street gate",
+            "asset": {
+              "_id": "image-1509c528fbbfe369640d1e1cae1c7e81d89f95b1-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/1509c528fbbfe369640d1e1cae1c7e81d89f95b1-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The open workshop under the roof.",
+          "image": {
+            "alt": "Studio Pavilion, The open workshop under the roof",
+            "asset": {
+              "_id": "image-82cc783fe0da38d4c1edc2aca8c096c146468dc5-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/82cc783fe0da38d4c1edc2aca8c096c146468dc5-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The gallery room at the street end.",
+          "image": {
+            "alt": "Studio Pavilion, The gallery room at the street end",
+            "asset": {
+              "_id": "image-62334a21b4a7dab0ecc8ee0702978ca01b833252-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/62334a21b4a7dab0ecc8ee0702978ca01b833252-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The kiln shed and clay yard.",
+          "image": {
+            "alt": "Studio Pavilion, The kiln shed and clay yard",
+            "asset": {
+              "_id": "image-13c6536335c5a7d4631f1ab898880f65c42fc10a-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/13c6536335c5a7d4631f1ab898880f65c42fc10a-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Kochi, Kerala",
+      "mainImage": {
+        "alt": "Studio Pavilion, Kochi, Kerala",
+        "asset": {
+          "_id": "image-1c85e43e8d6ad93b8daa99fdae3cf64b5697a344-1672x941-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 941,
+              "width": 1672
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/1c85e43e8d6ad93b8daa99fdae3cf64b5697a344-1672x941.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Studio Pavilion",
+      "oneLiner": "A garden pavilion for a ceramics studio and gallery.",
+      "quote": "Customers walk past the wheels to reach the gallery. Half of them buy something because they've just watched it being made.",
+      "services": "Architecture, Construction",
+      "size": "1,400 sq ft",
+      "slug": "studio-pavilion",
+      "type": "commercial",
+      "whatWeDid": "One thin concrete roof on steel columns covers an open workshop and a glazed gallery at the street end. The floor sits on a raised plinth above the flood line, the open sides let sea breezes carry the kiln heat away, and the kiln shed and clay yard sit at the back under the mango tree.",
+      "year": "2025"
+    },
+    {
+      "_id": "project-015",
+      "brief": "A twelve-room guesthouse among coconut palms that had to stand up to salt air and be built in one dry season.",
+      "client": "Marisa and Joel Fernandes, owners",
+      "code": "P—015",
+      "drawings": [
+        {
+          "caption": "Site plan",
+          "image": {
+            "alt": "Salt House, Site plan",
+            "asset": {
+              "_id": "image-4960b76486dacdccf039d246cdcc169474b042fd-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/4960b76486dacdccf039d246cdcc169474b042fd-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Ground floor plan",
+          "image": {
+            "alt": "Salt House, Ground floor plan",
+            "asset": {
+              "_id": "image-af51398a9a0ea80edc7603a8be0f8ce6f348b6ec-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/af51398a9a0ea80edc7603a8be0f8ce6f348b6ec-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the pool court",
+          "image": {
+            "alt": "Salt House, Section through the pool court",
+            "asset": {
+              "_id": "image-a02a9e4c01d58e5805056a0770807162733bc707-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/a02a9e4c01d58e5805056a0770807162733bc707-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "The guesthouse under the palms.",
+          "image": {
+            "alt": "Salt House, The guesthouse under the palms",
+            "asset": {
+              "_id": "image-7b8624d37c3baa02e7b9c0c8a2c890c0c2776cc2-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/7b8624d37c3baa02e7b9c0c8a2c890c0c2776cc2-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Shaded terraces outside each room.",
+          "image": {
+            "alt": "Salt House, Shaded terraces outside each room",
+            "asset": {
+              "_id": "image-3743a09c77cc354e9ab1b41c581dafb8dd83f65f-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/3743a09c77cc354e9ab1b41c581dafb8dd83f65f-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The pool court.",
+          "image": {
+            "alt": "Salt House, The pool court",
+            "asset": {
+              "_id": "image-4a69b632adee6db94b5d6c6b097ff7da39214c40-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/4a69b632adee6db94b5d6c6b097ff7da39214c40-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Teak doors that weather silver.",
+          "image": {
+            "alt": "Salt House, Teak doors that weather silver",
+            "asset": {
+              "_id": "image-50f87c8ebcc098b050b0dcd4b8b4e14c10d0024a-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/50f87c8ebcc098b050b0dcd4b8b4e14c10d0024a-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Goa",
+      "mainImage": {
+        "alt": "Salt House, Goa",
+        "asset": {
+          "_id": "image-acfe55769efd216ac343d20cc0b7ba460cbc4348-1536x1024-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1024,
+              "width": 1536
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/acfe55769efd216ac343d20cc0b7ba460cbc4348-1536x1024.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Salt House",
+      "oneLiner": "A twelve-room guesthouse a short walk from the beach.",
+      "quote": "Guests write about the quiet. That was the whole idea.",
+      "services": "Turn-key",
+      "size": "11,500 sq ft",
+      "slug": "salt-house",
+      "type": "commercial",
+      "whatWeDid": "Fair-faced concrete, lime and teak that weather well by the sea. Rooms open onto shaded terraces under the palms.",
+      "year": "2024"
+    },
+    {
+      "_id": "project-010",
+      "brief": "A café owner and a potter sharing one old warehouse in Byculla, with a budget for the fit-out only.",
+      "client": "Zoya Merchant, owner",
+      "code": "P—010",
+      "drawings": [
+        {
+          "caption": "Warehouse site plan",
+          "image": {
+            "alt": "Kiln & Co. Café, Warehouse site plan",
+            "asset": {
+              "_id": "image-3c7af66570ebdf98fee5faa9190aaf073a6f51e6-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/3c7af66570ebdf98fee5faa9190aaf073a6f51e6-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Café ground floor plan",
+          "image": {
+            "alt": "Kiln & Co. Café, Café ground floor plan",
+            "asset": {
+              "_id": "image-f99224e8beec40c2fe0cca334319a491ae82d8b4-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/f99224e8beec40c2fe0cca334319a491ae82d8b4-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Section through the trusses and mezzanine",
+          "image": {
+            "alt": "Kiln & Co. Café, Section through the trusses and mezzanine",
+            "asset": {
+              "_id": "image-7e3b04d929162cd514929445b9438838d35f6b84-1600x1600-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1600,
+                  "width": 1600
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/7e3b04d929162cd514929445b9438838d35f6b84-1600x1600.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "The café floor.",
+          "image": {
+            "alt": "Kiln & Co. Café, The café floor",
+            "asset": {
+              "_id": "image-356f02a7a120c5b68aa34c0c119ce068c60f52da-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/356f02a7a120c5b68aa34c0c119ce068c60f52da-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The pottery shop on the mezzanine.",
+          "image": {
+            "alt": "Kiln & Co. Café, The pottery shop on the mezzanine",
+            "asset": {
+              "_id": "image-1d3b26a10f6728ed4f199d7b582656d4510e1d09-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/1d3b26a10f6728ed4f199d7b582656d4510e1d09-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "Counters built in our workshop.",
+          "image": {
+            "alt": "Kiln & Co. Café, Counters built in our workshop",
+            "asset": {
+              "_id": "image-724ea429a189cd6d4278b63de80bc48b0bd13851-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/724ea429a189cd6d4278b63de80bc48b0bd13851-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        },
+        {
+          "caption": "The original warehouse trusses.",
+          "image": {
+            "alt": "Kiln & Co. Café, The original warehouse trusses",
+            "asset": {
+              "_id": "image-a8ef7a370b4b8a57bdef86e940399f2688bc1259-2040x1360-webp",
+              "metadata": {
+                "dimensions": {
+                  "height": 1360,
+                  "width": 2040
+                }
+              },
+              "url": "https://cdn.sanity.io/images/6632agx5/production/a8ef7a370b4b8a57bdef86e940399f2688bc1259-2040x1360.webp"
+            },
+            "crop": null,
+            "hotspot": null
+          }
+        }
+      ],
+      "location": "Mumbai, Maharashtra",
+      "mainImage": {
+        "alt": "Kiln & Co. Café, Mumbai, Maharashtra",
+        "asset": {
+          "_id": "image-c7c7ca21033af5bbd1f7448243af1d5e84c837b2-1536x1024-webp",
+          "metadata": {
+            "dimensions": {
+              "height": 1024,
+              "width": 1536
+            }
+          },
+          "url": "https://cdn.sanity.io/images/6632agx5/production/c7c7ca21033af5bbd1f7448243af1d5e84c837b2-1536x1024.webp"
+        },
+        "crop": null,
+        "hotspot": null
+      },
+      "name": "Kiln & Co. Café",
+      "oneLiner": "A café and pottery shop in a converted warehouse.",
+      "quote": "People come for coffee and leave with a bowl.",
+      "services": "Interior, Construction",
+      "size": "2,600 sq ft",
+      "slug": "kiln-co-cafe",
+      "type": "commercial",
+      "whatWeDid": "We kept the warehouse shell, added a mezzanine for the pottery shop and built every counter and shelf in the studio’s workshop.",
+      "year": "2022"
+    }
+  ],
+  "studio": {
+    "city": "Pune, Maharashtra",
+    "founded": "2011",
+    "handedOver": "60+ projects",
+    "people": [
+      {
+        "name": "Meera Landon",
+        "portrait": {
+          "alt": "Portrait of Meera Landon, Founder, principal architect",
+          "asset": {
+            "_id": "image-113acb5cba4ea925d5de672fa7cae9f5d4f8d4a6-1122x1402-webp",
+            "metadata": {
+              "dimensions": {
+                "height": 1402,
+                "width": 1122
+              }
+            },
+            "url": "https://cdn.sanity.io/images/6632agx5/production/113acb5cba4ea925d5de672fa7cae9f5d4f8d4a6-1122x1402.webp"
+          },
+          "crop": null,
+          "hotspot": null
+        },
+        "role": "Founder, principal architect"
+      },
+      {
+        "name": "Kabir Sethi",
+        "portrait": {
+          "alt": "Portrait of Kabir Sethi, Interior lead",
+          "asset": {
+            "_id": "image-21050e778a320844eb0fc21cbaa2eab123daeadf-1122x1402-webp",
+            "metadata": {
+              "dimensions": {
+                "height": 1402,
+                "width": 1122
+              }
+            },
+            "url": "https://cdn.sanity.io/images/6632agx5/production/21050e778a320844eb0fc21cbaa2eab123daeadf-1122x1402.webp"
+          },
+          "crop": null,
+          "hotspot": null
+        },
+        "role": "Interior lead"
+      },
+      {
+        "name": "Joseph D’Souza",
+        "portrait": {
+          "alt": "Portrait of Joseph D’Souza, Site lead",
+          "asset": {
+            "_id": "image-f474706da205f90eefc0b7ce97a7b3158beb8ffb-1122x1402-webp",
+            "metadata": {
+              "dimensions": {
+                "height": 1402,
+                "width": 1122
+              }
+            },
+            "url": "https://cdn.sanity.io/images/6632agx5/production/f474706da205f90eefc0b7ce97a7b3158beb8ffb-1122x1402.webp"
+          },
+          "crop": null,
+          "hotspot": null
+        },
+        "role": "Site lead"
+      },
+      {
+        "name": "Ishita Rao",
+        "portrait": {
+          "alt": "Portrait of Ishita Rao, Project architect",
+          "asset": {
+            "_id": "image-71f7b01fe916e22762a03df9832dc7554e9abb9e-1122x1402-webp",
+            "metadata": {
+              "dimensions": {
+                "height": 1402,
+                "width": 1122
+              }
+            },
+            "url": "https://cdn.sanity.io/images/6632agx5/production/71f7b01fe916e22762a03df9832dc7554e9abb9e-1122x1402.webp"
+          },
+          "crop": null,
+          "hotspot": null
+        },
+        "role": "Project architect"
+      },
+      {
+        "name": "Arjun Menon",
+        "portrait": {
+          "alt": "Portrait of Arjun Menon, Project architect",
+          "asset": {
+            "_id": "image-fd06da3282e1d293756e6f9393601e68407bc5d8-1122x1402-webp",
+            "metadata": {
+              "dimensions": {
+                "height": 1402,
+                "width": 1122
+              }
+            },
+            "url": "https://cdn.sanity.io/images/6632agx5/production/fd06da3282e1d293756e6f9393601e68407bc5d8-1122x1402.webp"
+          },
+          "crop": null,
+          "hotspot": null
+        },
+        "role": "Project architect"
+      },
+      {
+        "name": "Tanvi Kulkarni",
+        "portrait": {
+          "alt": "Portrait of Tanvi Kulkarni, Interior designer",
+          "asset": {
+            "_id": "image-8d4175c1a9e9775a384b7eb138829446c33e6484-1122x1402-webp",
+            "metadata": {
+              "dimensions": {
+                "height": 1402,
+                "width": 1122
+              }
+            },
+            "url": "https://cdn.sanity.io/images/6632agx5/production/8d4175c1a9e9775a384b7eb138829446c33e6484-1122x1402.webp"
+          },
+          "crop": null,
+          "hotspot": null
+        },
+        "role": "Interior designer"
+      },
+      {
+        "name": "Rohan Patil",
+        "portrait": {
+          "alt": "Portrait of Rohan Patil, Site engineer",
+          "asset": {
+            "_id": "image-5d384664c5fd41dd455cffcfa7cd0b39dcd1874e-1122x1402-webp",
+            "metadata": {
+              "dimensions": {
+                "height": 1402,
+                "width": 1122
+              }
+            },
+            "url": "https://cdn.sanity.io/images/6632agx5/production/5d384664c5fd41dd455cffcfa7cd0b39dcd1874e-1122x1402.webp"
+          },
+          "crop": null,
+          "hotspot": null
+        },
+        "role": "Site engineer"
+      },
+      {
+        "name": "Farah Sheikh",
+        "portrait": {
+          "alt": "Portrait of Farah Sheikh, Studio manager",
+          "asset": {
+            "_id": "image-39819613f8381ce7e4aced91706324be57b8211e-1122x1402-webp",
+            "metadata": {
+              "dimensions": {
+                "height": 1402,
+                "width": 1122
+              }
+            },
+            "url": "https://cdn.sanity.io/images/6632agx5/production/39819613f8381ce7e4aced91706324be57b8211e-1122x1402.webp"
+          },
+          "crop": null,
+          "hotspot": null
+        },
+        "role": "Studio manager"
+      }
+    ],
+    "teamSize": "18 people"
+  },
+  "contact": {
+    "address": ["12 Neem Lane, Koregaon Park", "Pune, Maharashtra 411001"],
+    "careers": "careers@landon.co",
+    "email": "hello@landon.co",
+    "hours": "Mon–Sat, 10am–6pm",
+    "phone": "+91 20 4120 7700",
+    "whatsapp": "+91 98220 77001"
+  },
+  "homepage": {
+    "featured": [
+      "villa-aranya",
+      "terrace-house",
+      "kanak-offices",
+      "studio-pavilion"
+    ],
+    "recentWork": [
+      "basalt-house",
+      "stepwell-residence",
+      "haveli-restoration",
+      "monsoon-pavilion",
+      "the-linen-room",
+      "banyan-studio",
+      "salt-house",
+      "kiln-co-cafe"
+    ]
+  }
+}

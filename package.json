@@ -11,7 +11,8 @@
     "test": "vitest run --passWithNoTests",
     "images": "tsx scripts/copy-images.ts && tsx scripts/og-images.ts",
     "og": "tsx scripts/og-images.ts",
-    "import:content": "tsx scripts/import/run.ts"
+    "import:content": "tsx scripts/import/run.ts",
+    "typegen": "sanity schema extract --path=schema.json && sanity typegen generate"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
