@@ -1,3 +1,4 @@
+import { addButtonLabel } from "../components/addButtonLabel";
 import { UsersIcon } from "@sanity/icons/Users";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
@@ -50,6 +51,7 @@ export const studio = defineType({
       description:
         "The team grid on the Studio page, in this order. Drag to reorder.",
       of: [defineArrayMember({ type: "person" })],
+      components: { input: addButtonLabel("Add team member") },
       validation: (rule) => rule.min(1).error("Add at least one person"),
     }),
   ],

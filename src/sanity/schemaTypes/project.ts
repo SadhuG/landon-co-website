@@ -1,3 +1,4 @@
+import { addButtonLabel } from "../components/addButtonLabel";
 import { orderRankField } from "@sanity/orderable-document-list";
 import { ProjectsIcon } from "@sanity/icons/Projects";
 import { defineArrayMember, defineField, defineType } from "sanity";
@@ -129,6 +130,7 @@ export const project = defineType({
         "Shown in the gallery on the project page, in this order. Drag to reorder.",
       of: [defineArrayMember({ type: "galleryItem" })],
       options: { layout: "grid" },
+      components: { input: addButtonLabel("Add photo") },
       validation: (rule) => rule.min(1).error("Add at least one picture"),
     }),
     defineField({
@@ -139,6 +141,12 @@ export const project = defineType({
       description: "Shown in the Drawings band on the project page",
       of: [defineArrayMember({ type: "galleryItem" })],
       options: { layout: "grid" },
+      components: {
+        input: addButtonLabel("Add drawing", {
+          max: 3,
+          fullMessage: "The Drawings band holds 3",
+        }),
+      },
       validation: (rule) => rule.max(3).error("The Drawings band holds 3"),
     }),
     defineField({

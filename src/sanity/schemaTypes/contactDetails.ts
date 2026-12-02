@@ -1,3 +1,4 @@
+import { addButtonLabel } from "../components/addButtonLabel";
 import { EnvelopeIcon } from "@sanity/icons/Envelope";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
@@ -17,6 +18,7 @@ export const contactDetails = defineType({
       description:
         "One line per row, as it should be printed. Shown in the contact block at the foot of every page and on the Contact page.",
       of: [defineArrayMember({ type: "string" })],
+      components: { input: addButtonLabel("Add line") },
       validation: (rule) => rule.min(1).error("Add the studio's address"),
     }),
     defineField({

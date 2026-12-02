@@ -1,3 +1,4 @@
+import { addButtonLabel } from "../components/addButtonLabel";
 import { HomeIcon } from "@sanity/icons/Home";
 import {
   defineArrayMember,
@@ -59,6 +60,12 @@ export const homepageProjects = defineType({
       description:
         "Exactly 4. They are the slides at the top of the homepage and the four projects in the grid below, in this order. Drag to reorder.",
       of: [projectPick],
+      components: {
+        input: addButtonLabel("Add project", {
+          max: 4,
+          fullMessage: "The homepage shows 4 featured projects",
+        }),
+      },
       validation: (rule) =>
         rule.custom((refs: Pick[] | undefined) => {
           const count = checkPickCount(refs, 4, 4);
@@ -72,6 +79,12 @@ export const homepageProjects = defineType({
       description:
         "Between 3 and 8. Shown in the Recent work carousel near the end of the homepage, in this order. Drag to reorder.",
       of: [projectPick],
+      components: {
+        input: addButtonLabel("Add project", {
+          max: 8,
+          fullMessage: "The carousel holds up to 8 projects",
+        }),
+      },
       validation: (rule) =>
         rule.custom((refs: Pick[] | undefined) => {
           const count = checkPickCount(refs, 3, 8);

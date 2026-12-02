@@ -178,6 +178,9 @@ importers:
       '@sanity/orderable-document-list':
         specifier: ^2.0.31
         version: 2.0.31(7692575c6a292de0c104b4f60ad64572)
+      '@sanity/ui':
+        specifier: 4.4.14
+        version: 4.4.14(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(styled-components@6.7.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))
       '@sanity/vision':
         specifier: ^6.25.0
         version: 6.25.0(318527ec5be3a09a625bcd8a2bd5a89d)

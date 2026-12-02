@@ -17,6 +17,12 @@ import { SINGLETONS, structure } from "./src/sanity/structure";
    them from being deleted or taken off the site too. */
 const SINGLETON_HIDDEN_ACTIONS = new Set(["delete", "unpublish", "duplicate"]);
 
+/* The query playground is a developer tool: only while building locally. */
+const devTools =
+  process.env.NODE_ENV === "development"
+    ? [visionTool({ defaultApiVersion: apiVersion })]
+    : [];
+
 export default defineConfig({
   name: "default",
   title: "Landon & Co.",
@@ -26,6 +32,9 @@ export default defineConfig({
   projectId,
   dataset,
   schema: { types: schemaTypes },
+  // Editors publish straight away: no Releases or Scheduled Drafts tools.
+  releases: { enabled: false },
+  scheduledDrafts: { enabled: false },
   document: {
     singletons: Object.entries(SINGLETONS).map(([id, title]) =>
       defineSingleton({ documentId: id, schemaType: id, title }),
@@ -36,9 +45,9 @@ export default defineConfig({
             ({ action }) => !action || !SINGLETON_HIDDEN_ACTIONS.has(action),
           )
         : prev,
+    // Drop the "Singleton" tag Sanity prints beside "Edited" in the footer.
+    badges: (prev) =>
+      prev.filter((badge) => badge.displayName !== "SingletonBadge"),
   },
-  plugins: [
-    structureTool({ structure }),
-    visionTool({ defaultApiVersion: apiVersion }),
-  ],
+  plugins: [structureTool({ structure }), ...devTools],
 });
