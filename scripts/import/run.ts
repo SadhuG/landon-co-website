@@ -49,6 +49,8 @@ async function main() {
     apiVersion,
     token: env("SANITY_API_WRITE_TOKEN"),
     useCdn: false,
+    // See drafts too, so leftover unpublished edits can be removed.
+    perspective: "raw",
   });
 
   // 1. Every file must be there before anything is written.
@@ -117,12 +119,15 @@ async function main() {
     toHomepageDoc(data.projects),
   ];
 
-  // 4. One transaction: replace each published document, drop its draft.
+  // 4. One transaction: replace each published document and drop any
+  //    unpublished edits to it (only drafts that exist, so the dashboard's
+  //    history doesn't show a "Discarded draft" on every run).
+  const drafts = await client.fetch<string[]>(`*[_id in $ids]._id`, {
+    ids: docs.map((doc) => `drafts.${doc._id}`),
+  });
   const tx = client.transaction();
-  for (const doc of docs) {
-    tx.createOrReplace(doc);
-    tx.delete(`drafts.${doc._id}`);
-  }
+  for (const doc of docs) tx.createOrReplace(doc);
+  for (const id of drafts) tx.delete(id);
   await tx.commit({ visibility: "sync" });
 
   console.log(
