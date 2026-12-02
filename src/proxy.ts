@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { content } from "@/content";
+import { getProjectSlugs } from "@/content";
 import { isUnknownProject } from "@/lib/not-found";
 
 /**
@@ -15,16 +15,10 @@ export const NOT_FOUND_PATH = "/_not-found";
  * the static shell has been sent, so browsers would see the 404 page with
  * status 200 (Next docs, loading.md "Status codes"). The docs' answer is to
  * check the slug here, before rendering starts, and rewrite to a not-found
- * route. The check reads only the list of live slugs.
+ * route. The check reads only the list of live slugs (`getProjectSlugs`).
  */
 export async function proxy(request: NextRequest) {
-  const projects = await content.getProjects();
-  if (
-    isUnknownProject(
-      request.nextUrl.pathname,
-      projects.map((p) => p.slug),
-    )
-  ) {
+  if (isUnknownProject(request.nextUrl.pathname, await getProjectSlugs())) {
     return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
   }
   return NextResponse.next();

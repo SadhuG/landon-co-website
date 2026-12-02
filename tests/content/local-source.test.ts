@@ -32,8 +32,9 @@ function expectServed(img: SiteImage) {
 }
 
 describe("local content source", () => {
-  it("is the source pages use", () => {
-    expect(content).toBe(localSource);
+  it("is what pages read in tests (tests/setup.ts)", async () => {
+    expect(await content.getProjects()).toBe(await localSource.getProjects());
+    expect(await content.getHomepage()).toBe(await localSource.getHomepage());
   });
 
   it("lists the 12 live projects, residential first, in the Projects page order", async () => {

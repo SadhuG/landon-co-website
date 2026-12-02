@@ -79,6 +79,18 @@ describe("site metadata", () => {
     );
   });
 
+  it("a project from Sanity shares its main image cropped on Sanity's CDN", () => {
+    const src =
+      "https://cdn.sanity.io/images/p/d/abc-2000x1000.webp?rect=500,0,1000,500";
+    const image = { src, alt: "", width: 1000, height: 500 };
+    expect(projectOgImage("x", image)).toBe(
+      `${src}&w=1200&h=630&fit=crop&fm=jpg`,
+    );
+    expect(projectOgImage("x", { ...image, hotspot: { x: 0.3, y: 0.6 } })).toBe(
+      `${src}&w=1200&h=630&fit=crop&fm=jpg&crop=focalpoint&fp-x=0.3&fp-y=0.6`,
+    );
+  });
+
   it("every share image exists in public/og", async () => {
     expect(existsSync(path.join(PUBLIC, DEFAULT_OG_IMAGE))).toBe(true);
     for (const p of await content.getProjects())

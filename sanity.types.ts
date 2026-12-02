@@ -622,6 +622,11 @@ export type HOMEPAGE_QUERY_RESULT =
     }
   | null;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: PROJECT_SLUGS_QUERY
+// Query: *[_type == "project" && defined(slug.current)].slug.current
+export type PROJECT_SLUGS_QUERY_RESULT = Array<string>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -630,6 +635,7 @@ declare global {
     '*[_id == "studio"][0]{\n    founded,\n    teamSize,\n    handedOver,\n    city,\n    people[]{ name, role, portrait {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, url, metadata { dimensions { width, height } } }\n} }\n  }': STUDIO_QUERY_RESULT;
     '*[_id == "contactDetails"][0]{ address, phone, whatsapp, email, careers, hours }': CONTACT_QUERY_RESULT;
     '*[_id == "homepageProjects"][0]{\n    "featured": featured[defined(@->_id)]->{\n  _id,\n  "slug": slug.current,\n  code,\n  name,\n  type,\n  location,\n  year,\n  size,\n  services,\n  oneLiner,\n  brief,\n  whatWeDid,\n  mainImage {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, url, metadata { dimensions { width, height } } }\n},\n  gallery[] { caption, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, url, metadata { dimensions { width, height } } }\n} },\n  drawings[] { caption, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, url, metadata { dimensions { width, height } } }\n} },\n  quote,\n  client\n},\n    "recentWork": recentWork[defined(@->_id)]->{\n  _id,\n  "slug": slug.current,\n  code,\n  name,\n  type,\n  location,\n  year,\n  size,\n  services,\n  oneLiner,\n  brief,\n  whatWeDid,\n  mainImage {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, url, metadata { dimensions { width, height } } }\n},\n  gallery[] { caption, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, url, metadata { dimensions { width, height } } }\n} },\n  drawings[] { caption, image {\n  alt,\n  crop,\n  hotspot,\n  asset->{ _id, url, metadata { dimensions { width, height } } }\n} },\n  quote,\n  client\n}\n  }': HOMEPAGE_QUERY_RESULT;
+    '*[_type == "project" && defined(slug.current)].slug.current': PROJECT_SLUGS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

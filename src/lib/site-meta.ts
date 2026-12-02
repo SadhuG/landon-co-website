@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { SiteImage } from "@/content";
 import { metaCopy } from "@/copy/meta";
 import { brand } from "@/copy/shell";
 
@@ -11,10 +12,33 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://landon.co"
 ).replace(/\/+$/, "");
 
-/** Open Graph images are 1200 × 630 JPEGs in public/og (made by `pnpm og`). */
+/**
+ * Open Graph images are 1200 × 630 JPEGs. A project shares its main image:
+ * from Sanity, cropped to size on Sanity's CDN around the editor's focus
+ * point; from the local files, the copy in public/og made by `pnpm og`. Other
+ * pages share the site default in public/og.
+ */
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const DEFAULT_OG_IMAGE = "/og/default.jpg";
-export const projectOgImage = (slug: string) => `/og/projects/${slug}.jpg`;
+const SANITY_CDN = "https://cdn.sanity.io/";
+
+export function projectOgImage(slug: string, image?: SiteImage): string {
+  if (!image?.src.startsWith(SANITY_CDN)) return `/og/projects/${slug}.jpg`;
+  const params = [
+    `w=${OG_SIZE.width}`,
+    `h=${OG_SIZE.height}`,
+    "fit=crop",
+    "fm=jpg",
+    ...(image.hotspot
+      ? [
+          "crop=focalpoint",
+          `fp-x=${image.hotspot.x}`,
+          `fp-y=${image.hotspot.y}`,
+        ]
+      : []),
+  ].join("&");
+  return `${image.src}${image.src.includes("?") ? "&" : "?"}${params}`;
+}
 
 /**
  * Title, description, canonical address and the Open Graph / X card for one

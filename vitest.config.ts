@@ -9,6 +9,7 @@ export default defineConfig({
   },
   test: {
     include: ["tests/**/*.test.{ts,tsx}"],
+    setupFiles: ["tests/setup.ts"],
     // Placeholder Sanity settings, so tests never depend on .env.local.
     env: {
       NEXT_PUBLIC_SANITY_PROJECT_ID: "test-project",

@@ -44,7 +44,7 @@ export async function generateMetadata({
     title: project.name,
     description: project.oneLiner,
     path: `/projects/${project.slug}`,
-    image: projectOgImage(project.slug),
+    image: projectOgImage(project.slug, project.mainImage),
     imageAlt: project.mainImage.alt,
   });
 }

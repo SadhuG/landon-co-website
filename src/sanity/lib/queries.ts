@@ -66,3 +66,8 @@ export const HOMEPAGE_QUERY = defineQuery(
     "recentWork": recentWork[defined(@->_id)]->${PROJECT}
   }`,
 );
+
+/** The web addresses of every published project (for the 404 check). */
+export const PROJECT_SLUGS_QUERY = defineQuery(
+  `*[_type == "project" && defined(slug.current)].slug.current`,
+);
