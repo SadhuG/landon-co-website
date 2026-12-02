@@ -1,5 +1,5 @@
 import { orderRankField } from "@sanity/orderable-document-list";
-import { ProjectsIcon } from "@sanity/icons";
+import { ProjectsIcon } from "@sanity/icons/Projects";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { checkProjectCode, toSlug } from "../validation";
 
@@ -70,12 +70,12 @@ export const project = defineType({
       description:
         "The year the project was handed over. Shown in the facts on the project page.",
       placeholder: "2025",
-      validation: (rule) =>
+      validation: (rule) => [
+        rule.required().error("Add the year"),
         rule
-          .required()
-          .error("Add the year")
           .regex(/^\d{4}$/, { name: "year" })
           .error("Write the year as four digits, like 2025"),
+      ],
     }),
     defineField({
       name: "oneLiner",

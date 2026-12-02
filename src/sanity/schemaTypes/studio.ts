@@ -1,4 +1,4 @@
-import { UsersIcon } from "@sanity/icons";
+import { UsersIcon } from "@sanity/icons/Users";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
 /** The studio's facts and team, shown on the Studio page. */
@@ -20,10 +20,10 @@ export const studio = defineType({
     }),
     defineField({
       name: "teamSize",
-      title: "Team",
+      title: "Team size",
       type: "string",
       description:
-        "How many people work at the studio, like “18 people”. Shown in the facts at the top of the Studio page.",
+        "How many people work at the studio, like “18 people”. Shown as “Team” in the facts at the top of the Studio page.",
       validation: (rule) => rule.required().error("Add the team size"),
     }),
     defineField({
@@ -45,7 +45,7 @@ export const studio = defineType({
     }),
     defineField({
       name: "people",
-      title: "Team",
+      title: "Team members",
       type: "array",
       description:
         "The team grid on the Studio page, in this order. Drag to reorder.",

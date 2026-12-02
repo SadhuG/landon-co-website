@@ -1,4 +1,4 @@
-import { EnvelopeIcon } from "@sanity/icons";
+import { EnvelopeIcon } from "@sanity/icons/Envelope";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
 const emailRule = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -41,12 +41,12 @@ export const contactDetails = defineType({
       type: "string",
       description:
         "Where enquiries go. Shown in the footer, the contact block, and the Terms and Privacy pages.",
-      validation: (rule) =>
+      validation: (rule) => [
+        rule.required().error("Add the studio email"),
         rule
-          .required()
-          .error("Add the studio email")
           .regex(emailRule, { name: "email" })
           .error("This doesn't look like an email address"),
+      ],
     }),
     defineField({
       name: "careers",
@@ -54,12 +54,12 @@ export const contactDetails = defineType({
       type: "string",
       description:
         "Where job applications go. Shown in the Careers block on the Studio page.",
-      validation: (rule) =>
+      validation: (rule) => [
+        rule.required().error("Add the careers email"),
         rule
-          .required()
-          .error("Add the careers email")
           .regex(emailRule, { name: "email" })
           .error("This doesn't look like an email address"),
+      ],
     }),
     defineField({
       name: "hours",
