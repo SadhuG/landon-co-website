@@ -14,7 +14,9 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@sanity/icons": "^5.4.0",
     "@sanity/image-url": "^2.2.0",
+    "@sanity/orderable-document-list": "^2.0.31",
     "@sanity/vision": "^6.25.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
