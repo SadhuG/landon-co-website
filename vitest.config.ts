@@ -9,5 +9,10 @@ export default defineConfig({
   },
   test: {
     include: ["tests/**/*.test.{ts,tsx}"],
+    // Placeholder Sanity settings, so tests never depend on .env.local.
+    env: {
+      NEXT_PUBLIC_SANITY_PROJECT_ID: "test-project",
+      NEXT_PUBLIC_SANITY_DATASET: "test",
+    },
   },
 });
