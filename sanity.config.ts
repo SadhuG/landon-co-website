@@ -4,11 +4,14 @@
  * The L&Co dashboard (Sanity Studio), served by Next.js at /admin
  * (`src/app/admin/[[...tool]]/page.tsx`).
  */
+import { DesktopIcon } from "@sanity/icons/Desktop";
 import { visionTool } from "@sanity/vision";
 import { defineConfig, defineSingleton } from "sanity";
+import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 import { Mark } from "./src/sanity/branding/Mark";
 import { theme } from "./src/sanity/branding/theme";
+import { locations, mainDocuments } from "./src/sanity/presentation";
 import { apiVersion, dataset, projectId } from "./src/sanity/env";
 import { schemaTypes } from "./src/sanity/schemaTypes";
 import { SINGLETONS, structure } from "./src/sanity/structure";
@@ -49,5 +52,22 @@ export default defineConfig({
     badges: (prev) =>
       prev.filter((badge) => badge.displayName !== "SingletonBadge"),
   },
-  plugins: [structureTool({ structure }), ...devTools],
+  plugins: [
+    structureTool({ structure }),
+    // The site beside the form, with click-to-edit (src/sanity/presentation.ts).
+    presentationTool({
+      name: "preview",
+      title: "Preview",
+      icon: DesktopIcon,
+      previewUrl: {
+        initial: "/",
+        previewMode: {
+          enable: "/api/draft-mode/enable",
+          disable: "/api/draft-mode/disable",
+        },
+      },
+      resolve: { mainDocuments, locations },
+    }),
+    ...devTools,
+  ],
 });

@@ -7,6 +7,7 @@
  * Set SANITY_LIVE_TEST=1 to run the same comparison against the live
  * dataset (needs the network; reads .env.local).
  */
+import { stegaClean } from "next-sanity";
 import { describe, expect, it } from "vitest";
 import { localSource } from "@/content/local-source";
 import {
@@ -23,6 +24,7 @@ import {
   STUDIO_QUERY,
 } from "@/sanity/lib/queries";
 import recorded from "../fixtures/sanity-results.json";
+import stega from "../fixtures/sanity-stega.json";
 
 type Recorded = typeof recorded;
 type RecordedProject = Recorded["projects"][number];
@@ -260,4 +262,44 @@ describe.runIf(process.env.SANITY_LIVE_TEST === "1")("live dataset", () => {
     );
     expect(picks).toEqual([{ slug: "basalt-house" }]);
   }, 30000);
+});
+
+describe("dashboard preview markers (stega)", () => {
+  // Recorded with stega on (tests/fixtures/sanity-stega.json): every text
+  // value carries invisible click-to-edit markers.
+  const fetch: SanityFetch = async <T>(query: string) =>
+    (query === CONTACT_QUERY
+      ? stega.contact
+      : query === PROJECT_BY_SLUG_QUERY
+        ? stega.project
+        : null) as T;
+  const source = createSanitySource(fetch);
+  const marked = (s: string) => stegaClean(s) !== s;
+
+  it("keeps markers on text editors click (names, one-liners)", async () => {
+    const project = (await source.getProject("basalt-house")) as Project;
+    expect(marked(project.name)).toBe(true);
+    expect(stegaClean(project.name)).toBe("Basalt House");
+    expect(marked(project.oneLiner)).toBe(true);
+  });
+
+  it("strips them where text drives links or decisions", async () => {
+    const project = (await source.getProject("basalt-house")) as Project;
+    for (const value of [
+      project.slug,
+      project.code,
+      project.type,
+      project.services,
+      project.mainImage.alt,
+    ])
+      expect(marked(value), value).toBe(false);
+    expect(project.code).toBe("P—021");
+    const contact = await source.getContact();
+    expect(await localSource.getContact()).toMatchObject({
+      phone: contact.phone,
+      whatsapp: contact.whatsapp,
+      email: contact.email,
+      careers: contact.careers,
+    });
+  });
 });

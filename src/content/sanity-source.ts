@@ -4,6 +4,7 @@
  * `src/sanity/lib/queries.ts`; how they are fetched and cached is passed in
  * (`src/content/sanity.ts` for the site, a stub in tests).
  */
+import { stegaClean } from "next-sanity";
 import {
   CONTACT_QUERY,
   HOMEPAGE_QUERY,
@@ -38,6 +39,11 @@ type SanityImage = SanityProject["mainImage"];
 type SanityPicture = NonNullable<SanityProject["gallery"]>[number];
 
 const text = (v: string | null | undefined) => v ?? "";
+/**
+ * Text the site uses for links or decisions (addresses, codes, types,
+ * phone numbers), without the preview's invisible click-to-edit markers.
+ */
+const plain = (v: string | null | undefined) => stegaClean(v ?? "");
 
 /**
  * A Sanity image as the site draws it. `src` is the file on Sanity's CDN with
@@ -67,7 +73,7 @@ export function toSiteImage(image: SanityImage): SiteImage | null {
       : undefined;
   return {
     src: urlFor({ asset: { _ref: asset._id }, crop }).url(),
-    alt: text(image.alt),
+    alt: plain(image.alt),
     width: Math.round(size.width * keepX),
     height: Math.round(size.height * keepY),
     ...(hotspot ? { hotspot } : {}),
@@ -83,16 +89,17 @@ const toPictures = (items: SanityPicture[] | null): GalleryItem[] =>
 /** A project, or null when it can't be shown (no address or main image). */
 export function toProject(p: SanityProject | null): Project | null {
   const mainImage = toSiteImage(p?.mainImage ?? null);
-  if (!p?.slug || !mainImage) return null;
+  const slug = plain(p?.slug);
+  if (!p || !slug || !mainImage) return null;
   return {
-    slug: p.slug,
-    code: text(p.code),
+    slug,
+    code: plain(p.code),
     name: text(p.name),
-    type: p.type === "commercial" ? "commercial" : "residential",
+    type: plain(p.type) === "commercial" ? "commercial" : "residential",
     location: text(p.location),
     year: text(p.year),
     size: text(p.size),
-    services: text(p.services),
+    services: plain(p.services),
     oneLiner: text(p.oneLiner),
     brief: text(p.brief),
     whatWeDid: text(p.whatWeDid),
@@ -149,10 +156,10 @@ export function createSanitySource(fetch: SanityFetch): ContentSource {
       const c = await fetch<CONTACT_QUERY_RESULT>(CONTACT_QUERY);
       return {
         address: c?.address ?? [],
-        phone: text(c?.phone),
-        whatsapp: text(c?.whatsapp),
-        email: text(c?.email),
-        careers: text(c?.careers),
+        phone: plain(c?.phone),
+        whatsapp: plain(c?.whatsapp),
+        email: plain(c?.email),
+        careers: plain(c?.careers),
         hours: text(c?.hours),
       };
     },

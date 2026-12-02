@@ -15,7 +15,14 @@ const geistMono = GeistMono;
  * (site) root layout and by `global-not-found.tsx`, which renders outside
  * any layout.
  */
-export function SiteDocument({ children }: { children: ReactNode }) {
+export function SiteDocument({
+  children,
+  after,
+}: {
+  children: ReactNode;
+  /** Invisible extras at the end of <body> (live content, preview overlays). */
+  after?: ReactNode;
+}) {
   return (
     <html
       lang="en"
@@ -27,6 +34,7 @@ export function SiteDocument({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        {after}
       </body>
     </html>
   );
