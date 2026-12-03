@@ -67,14 +67,14 @@
           "image": {
             "alt": "Villa Aranya, The central court, looking down the slope",
             "asset": {
-              "_id": "image-4970c58f9e0aa9ce2eaa11201c13d8669a30b33a-2560x1442-webp",
+              "_id": "image-45b1176757ac8785bb0c1b7fe160dbf3f98c31dd-3840x2163-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1442,
-                  "width": 2560
+                  "height": 2163,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/4970c58f9e0aa9ce2eaa11201c13d8669a30b33a-2560x1442.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/45b1176757ac8785bb0c1b7fe160dbf3f98c31dd-3840x2163.webp"
             },
             "crop": null,
             "hotspot": null
@@ -228,14 +228,14 @@
           "image": {
             "alt": "Terrace House, The house from across the street",
             "asset": {
-              "_id": "image-56bd04f417855b748869d3045c75180d230e8c68-2040x1360-webp",
+              "_id": "image-bb487fc550a0172438904e2e9d2488d639e4e57f-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/56bd04f417855b748869d3045c75180d230e8c68-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/bb487fc550a0172438904e2e9d2488d639e4e57f-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -246,14 +246,14 @@
           "image": {
             "alt": "Terrace House, The first-floor terrace off the living room",
             "asset": {
-              "_id": "image-ff798527d36b766e790031c6555a6893c1913046-2040x1360-webp",
+              "_id": "image-6fb702808cac625e1ed4c415a61eb78305a1df66-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/ff798527d36b766e790031c6555a6893c1913046-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/6fb702808cac625e1ed4c415a61eb78305a1df66-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -264,14 +264,14 @@
           "image": {
             "alt": "Terrace House, Built-in planters along the slab edges",
             "asset": {
-              "_id": "image-539a91e2dbb12d073ef18190563fed93e0d75a28-2040x1360-webp",
+              "_id": "image-cf7d6f3976cf81636cf74818acdd9951c4fda1b5-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/539a91e2dbb12d073ef18190563fed93e0d75a28-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/cf7d6f3976cf81636cf74818acdd9951c4fda1b5-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -389,14 +389,14 @@
           "image": {
             "alt": "Stepwell Residence, The water court from the living room",
             "asset": {
-              "_id": "image-70e7dfc49a063734f437e9ec110696a452d3feb2-2040x1360-webp",
+              "_id": "image-2af782774a91e8e6d8e50250ad26a76e06e2b271-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/70e7dfc49a063734f437e9ec110696a452d3feb2-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/2af782774a91e8e6d8e50250ad26a76e06e2b271-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -407,14 +407,14 @@
           "image": {
             "alt": "Stepwell Residence, Steps down to the water court",
             "asset": {
-              "_id": "image-51df9fe9b46fbd68301d05deab9d01d877602230-2040x1360-webp",
+              "_id": "image-bdaa06627ad1c0222cd807b39845282ecf5c5c28-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/51df9fe9b46fbd68301d05deab9d01d877602230-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/bdaa06627ad1c0222cd807b39845282ecf5c5c28-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -425,14 +425,14 @@
           "image": {
             "alt": "Stepwell Residence, The living room level with the water",
             "asset": {
-              "_id": "image-fe876b7b47852364882fe0ecd264a152294abf66-2040x1360-webp",
+              "_id": "image-dc1a9aec1120a8decfaa87b1f4f7eefad2ee22f0-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/fe876b7b47852364882fe0ecd264a152294abf66-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/dc1a9aec1120a8decfaa87b1f4f7eefad2ee22f0-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -443,14 +443,14 @@
           "image": {
             "alt": "Stepwell Residence, Rainwater from the roof feeds the court",
             "asset": {
-              "_id": "image-ce7526afbcb0b02f312f9dba8b952fe7f7551ed8-2040x1360-webp",
+              "_id": "image-ffe68fc64c960afe6d94383235817f9c8c4be330-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/ce7526afbcb0b02f312f9dba8b952fe7f7551ed8-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/ffe68fc64c960afe6d94383235817f9c8c4be330-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -461,14 +461,14 @@
       "mainImage": {
         "alt": "Stepwell Residence, Ahmedabad, Gujarat",
         "asset": {
-          "_id": "image-66b3b56a56f5da738cf8772b78a680a561e17da4-1536x1024-webp",
+          "_id": "image-ba603f6eae73888b91b91c13ddec54152c0d4561-3072x2048-webp",
           "metadata": {
             "dimensions": {
-              "height": 1024,
-              "width": 1536
+              "height": 2048,
+              "width": 3072
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/66b3b56a56f5da738cf8772b78a680a561e17da4-1536x1024.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/ba603f6eae73888b91b91c13ddec54152c0d4561-3072x2048.webp"
         },
         "crop": null,
         "hotspot": null
@@ -550,14 +550,14 @@
           "image": {
             "alt": "Basalt House, The house from the garden, late afternoon",
             "asset": {
-              "_id": "image-ff8b4b64325497d3514c0de71effd70e54e7a39c-2040x1360-webp",
+              "_id": "image-8aacaae4233a69a7445d3a51196eb6ce6d5fdceb-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/ff8b4b64325497d3514c0de71effd70e54e7a39c-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/8aacaae4233a69a7445d3a51196eb6ce6d5fdceb-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -568,14 +568,14 @@
           "image": {
             "alt": "Basalt House, The double-height living room and basalt wall",
             "asset": {
-              "_id": "image-f15160e2ad61a91943add10c3854b7d1c7ff9bda-1672x941-webp",
+              "_id": "image-8a9179f10e7f9e652787c451799e272eaee53bb7-3344x1882-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 941,
-                  "width": 1672
+                  "height": 1882,
+                  "width": 3344
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/f15160e2ad61a91943add10c3854b7d1c7ff9bda-1672x941.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/8a9179f10e7f9e652787c451799e272eaee53bb7-3344x1882.webp"
             },
             "crop": null,
             "hotspot": null
@@ -586,14 +586,14 @@
           "image": {
             "alt": "Basalt House, Formwork under the cantilever before the pour",
             "asset": {
-              "_id": "image-0fea48150f5bfc5f5fe0af07386a3c4266a0085a-1672x941-webp",
+              "_id": "image-09643023ce5bf7927e6fe9eca2cb5423216bc1e1-3344x1882-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 941,
-                  "width": 1672
+                  "height": 1882,
+                  "width": 3344
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/0fea48150f5bfc5f5fe0af07386a3c4266a0085a-1672x941.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/09643023ce5bf7927e6fe9eca2cb5423216bc1e1-3344x1882.webp"
             },
             "crop": null,
             "hotspot": null
@@ -604,14 +604,14 @@
           "image": {
             "alt": "Basalt House, The 1:50 model we built for the first presentation",
             "asset": {
-              "_id": "image-7cf3e72014cb95ce23c39c8844d41686d1b2c980-1774x887-webp",
+              "_id": "image-77c772be1b28beabb41cd8a6eb8dc3e8774f04aa-3548x1774-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 887,
-                  "width": 1774
+                  "height": 1774,
+                  "width": 3548
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/7cf3e72014cb95ce23c39c8844d41686d1b2c980-1774x887.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/77c772be1b28beabb41cd8a6eb8dc3e8774f04aa-3548x1774.webp"
             },
             "crop": null,
             "hotspot": null
@@ -622,14 +622,14 @@
       "mainImage": {
         "alt": "Basalt House, Pune, Maharashtra",
         "asset": {
-          "_id": "image-1c73d659991ba219226caf2ddffbcb20484d4611-1672x941-webp",
+          "_id": "image-2ad15ba5b70a653b97700e0f82730b1fc07eec7c-3344x1882-webp",
           "metadata": {
             "dimensions": {
-              "height": 941,
-              "width": 1672
+              "height": 1882,
+              "width": 3344
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/1c73d659991ba219226caf2ddffbcb20484d4611-1672x941.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/2ad15ba5b70a653b97700e0f82730b1fc07eec7c-3344x1882.webp"
         },
         "crop": null,
         "hotspot": null
@@ -711,14 +711,14 @@
           "image": {
             "alt": "Haveli Restoration, The restored forecourt",
             "asset": {
-              "_id": "image-cb57c903325c37af3546b8eb4a2d34a9fcc21cdf-2040x1360-webp",
+              "_id": "image-f586634c8f216ee23b70f6ccd49a1da7462eb46a-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/cb57c903325c37af3546b8eb4a2d34a9fcc21cdf-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/f586634c8f216ee23b70f6ccd49a1da7462eb46a-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -729,14 +729,14 @@
           "image": {
             "alt": "Haveli Restoration, Lime plaster, redone by hand",
             "asset": {
-              "_id": "image-1e62d71d1071d7ede98c31da3cd9a9dde8094f61-2040x1360-webp",
+              "_id": "image-d808b1e5729dfad4f37ffd6935730ee967717b7d-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/1e62d71d1071d7ede98c31da3cd9a9dde8094f61-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/d808b1e5729dfad4f37ffd6935730ee967717b7d-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -747,14 +747,14 @@
           "image": {
             "alt": "Haveli Restoration, Original doors, repaired",
             "asset": {
-              "_id": "image-34a17cef491f5ce7b1822fbb8893c69b888e158f-2040x1360-webp",
+              "_id": "image-2fa0d64d22cc4de19ed7c5dae1f693b7d1c9ba48-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/34a17cef491f5ce7b1822fbb8893c69b888e158f-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/2fa0d64d22cc4de19ed7c5dae1f693b7d1c9ba48-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -765,14 +765,14 @@
           "image": {
             "alt": "Haveli Restoration, A new kitchen inside old walls",
             "asset": {
-              "_id": "image-0dee8790745ee71290f182d16b689a515e441170-2040x1360-webp",
+              "_id": "image-2185c75972317e0b2ff216a7ebec9ccf4c17a466-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/0dee8790745ee71290f182d16b689a515e441170-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/2185c75972317e0b2ff216a7ebec9ccf4c17a466-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -783,14 +783,14 @@
       "mainImage": {
         "alt": "Haveli Restoration, Udaipur, Rajasthan",
         "asset": {
-          "_id": "image-f989f8cb088ee14403a787c8140858123c20aa25-1536x1024-webp",
+          "_id": "image-efee0efe28a7ee5803a48131811f6e8cf1311939-3072x2048-webp",
           "metadata": {
             "dimensions": {
-              "height": 1024,
-              "width": 1536
+              "height": 2048,
+              "width": 3072
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/f989f8cb088ee14403a787c8140858123c20aa25-1536x1024.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/efee0efe28a7ee5803a48131811f6e8cf1311939-3072x2048.webp"
         },
         "crop": null,
         "hotspot": null
@@ -872,14 +872,14 @@
           "image": {
             "alt": "Monsoon Pavilion, The house in the monsoon forest",
             "asset": {
-              "_id": "image-544eafdd2272637ad7aebed3b59c6ec48cff8cdc-2040x1360-webp",
+              "_id": "image-dc2e6cafcb2901a2bd1f07cd69ebe7496c1f2743-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/544eafdd2272637ad7aebed3b59c6ec48cff8cdc-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/dc2e6cafcb2901a2bd1f07cd69ebe7496c1f2743-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -890,14 +890,14 @@
           "image": {
             "alt": "Monsoon Pavilion, Deep eaves over the deck",
             "asset": {
-              "_id": "image-29528e27e3e6608b7dffa99a03790a9e23cc0597-2040x1360-webp",
+              "_id": "image-cc2ac1198ec33190c3ccc3b10e4ba1c99ff8686f-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/29528e27e3e6608b7dffa99a03790a9e23cc0597-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/cc2ac1198ec33190c3ccc3b10e4ba1c99ff8686f-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -908,14 +908,14 @@
           "image": {
             "alt": "Monsoon Pavilion, Valley views from the living room",
             "asset": {
-              "_id": "image-c680285a172aaf1b75c481035417775c9109b0f5-2040x1360-webp",
+              "_id": "image-1eb0c88db08e0732d1178b42c1233c93d320c030-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/c680285a172aaf1b75c481035417775c9109b0f5-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/1eb0c88db08e0732d1178b42c1233c93d320c030-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -926,14 +926,14 @@
           "image": {
             "alt": "Monsoon Pavilion, Stone plinths keep floors dry",
             "asset": {
-              "_id": "image-58ccfc721933c085bac1606b8fb36149a6160f48-2040x1360-webp",
+              "_id": "image-45e202e626d19b3c006e388f6097c37edf722c68-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/58ccfc721933c085bac1606b8fb36149a6160f48-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/45e202e626d19b3c006e388f6097c37edf722c68-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -944,14 +944,14 @@
       "mainImage": {
         "alt": "Monsoon Pavilion, Lonavala, Maharashtra",
         "asset": {
-          "_id": "image-71db2129e03d772c9585d822620f33e1cd34744a-1536x1024-webp",
+          "_id": "image-558e627893f93a6e19b33721664a1abf7e2f133c-3072x2048-webp",
           "metadata": {
             "dimensions": {
-              "height": 1024,
-              "width": 1536
+              "height": 2048,
+              "width": 3072
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/71db2129e03d772c9585d822620f33e1cd34744a-1536x1024.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/558e627893f93a6e19b33721664a1abf7e2f133c-3072x2048.webp"
         },
         "crop": null,
         "hotspot": null
@@ -1033,14 +1033,14 @@
           "image": {
             "alt": "The Linen Room, Morning light in the bedroom",
             "asset": {
-              "_id": "image-80a4796ccd31d95740c126df6159adece0692db1-2040x1360-webp",
+              "_id": "image-8d7591ddce4f239f07eabbd0d1e2420a55c02f20-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/80a4796ccd31d95740c126df6159adece0692db1-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/8d7591ddce4f239f07eabbd0d1e2420a55c02f20-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1051,14 +1051,14 @@
           "image": {
             "alt": "The Linen Room, Oak joinery along the hall",
             "asset": {
-              "_id": "image-7409eb6cf8377e35506ee010c387b8b852cb82e8-2040x1360-webp",
+              "_id": "image-ddfee6867f0a094aff4c0250fc45dc400af536ee-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/7409eb6cf8377e35506ee010c387b8b852cb82e8-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/ddfee6867f0a094aff4c0250fc45dc400af536ee-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1069,14 +1069,14 @@
           "image": {
             "alt": "The Linen Room, Linen blinds on the west side",
             "asset": {
-              "_id": "image-1cebda65a9f8ccf6ef3782158dbfe72b99796724-2040x1360-webp",
+              "_id": "image-f8674aad821d4d8d9750c6b3cab4e6d7151422f4-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/1cebda65a9f8ccf6ef3782158dbfe72b99796724-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/f8674aad821d4d8d9750c6b3cab4e6d7151422f4-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1087,14 +1087,14 @@
           "image": {
             "alt": "The Linen Room, A reading corner by the window",
             "asset": {
-              "_id": "image-6663fdada2030c124cd927401b21eb9b178f0094-2040x1360-webp",
+              "_id": "image-1a0edae9c75ca92f8a8bf96ae533ec56ffc33184-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/6663fdada2030c124cd927401b21eb9b178f0094-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/1a0edae9c75ca92f8a8bf96ae533ec56ffc33184-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1105,14 +1105,14 @@
       "mainImage": {
         "alt": "The Linen Room, New Delhi, Delhi",
         "asset": {
-          "_id": "image-51cb4682ca435580e6abf27c59f5d2d48725dc1b-1536x1024-webp",
+          "_id": "image-ec30ef8bc2c00b33fa02a0abaffc635b7ab37818-3072x2048-webp",
           "metadata": {
             "dimensions": {
-              "height": 1024,
-              "width": 1536
+              "height": 2048,
+              "width": 3072
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/51cb4682ca435580e6abf27c59f5d2d48725dc1b-1536x1024.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/ec30ef8bc2c00b33fa02a0abaffc635b7ab37818-3072x2048.webp"
         },
         "crop": null,
         "hotspot": null
@@ -1194,14 +1194,14 @@
           "image": {
             "alt": "Kanak Offices, The sandstone fins facing the street",
             "asset": {
-              "_id": "image-2b974d3e8c4dead05ace74d99c773b8d8089c053-2040x1360-webp",
+              "_id": "image-7a5d537bb44110d43c62550e2d89e6c715067e37-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/2b974d3e8c4dead05ace74d99c773b8d8089c053-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/7a5d537bb44110d43c62550e2d89e6c715067e37-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1212,14 +1212,14 @@
           "image": {
             "alt": "Kanak Offices, Desks along the shaded facade",
             "asset": {
-              "_id": "image-4a03c3071911af2080bb5f4a2ad99b9be7813c86-2040x1360-webp",
+              "_id": "image-f1f4ca28e44aabccce6f05fbd564be70d3b8a290-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/4a03c3071911af2080bb5f4a2ad99b9be7813c86-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/f1f4ca28e44aabccce6f05fbd564be70d3b8a290-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1230,14 +1230,14 @@
           "image": {
             "alt": "Kanak Offices, North light over the design room",
             "asset": {
-              "_id": "image-8d51a05662c5a38e1af56fc49229e9100a434730-2040x1360-webp",
+              "_id": "image-bd497c221c81c1df5cba49421ae180de55074854-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/8d51a05662c5a38e1af56fc49229e9100a434730-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/bd497c221c81c1df5cba49421ae180de55074854-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1248,14 +1248,14 @@
           "image": {
             "alt": "Kanak Offices, The facade at dusk, lit from inside",
             "asset": {
-              "_id": "image-4682cdc5a5a30b9c53a9ddb4dfb31173a3678573-2040x1360-webp",
+              "_id": "image-7b592ba4a3511e5d51c58380b208fb26c31ffd07-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/4682cdc5a5a30b9c53a9ddb4dfb31173a3678573-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/7b592ba4a3511e5d51c58380b208fb26c31ffd07-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1355,14 +1355,14 @@
           "image": {
             "alt": "Banyan Studio, Open desks around the tree",
             "asset": {
-              "_id": "image-596722862d975453984811379414c7651e5c194c-2040x1360-webp",
+              "_id": "image-8a03c61e25147e4ce0b5dfe70a60a67e6108f612-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/596722862d975453984811379414c7651e5c194c-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/8a03c61e25147e4ce0b5dfe70a60a67e6108f612-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1373,14 +1373,14 @@
           "image": {
             "alt": "Banyan Studio, The canopy from the upper floor",
             "asset": {
-              "_id": "image-7e421a48c72083665e915cbd39aa5bbb9163f2f7-2040x1360-webp",
+              "_id": "image-8a61e571b1900424bbceb6dd02b0eb64a96cc4c1-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/7e421a48c72083665e915cbd39aa5bbb9163f2f7-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/8a61e571b1900424bbceb6dd02b0eb64a96cc4c1-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1391,14 +1391,14 @@
           "image": {
             "alt": "Banyan Studio, Meeting rooms on the street side",
             "asset": {
-              "_id": "image-662b91177f83e515091c2b919d1dca8c533d4258-2040x1360-webp",
+              "_id": "image-f9e937495901b90ddeab0a6189c1d25027eec59f-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/662b91177f83e515091c2b919d1dca8c533d4258-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/f9e937495901b90ddeab0a6189c1d25027eec59f-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1409,14 +1409,14 @@
           "image": {
             "alt": "Banyan Studio, The model shop",
             "asset": {
-              "_id": "image-07ad53c7c2b9d09dd576c82ccde633fae162285e-2040x1360-webp",
+              "_id": "image-2b00b25e86baf5e0f7536847089857be66397cf0-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/07ad53c7c2b9d09dd576c82ccde633fae162285e-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/2b00b25e86baf5e0f7536847089857be66397cf0-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1427,14 +1427,14 @@
       "mainImage": {
         "alt": "Banyan Studio, Bengaluru, Karnataka",
         "asset": {
-          "_id": "image-ade959a99f380a14310a8228776c6e278792a25e-1536x1024-webp",
+          "_id": "image-027b0e9383c626e87263ef067e6c944e4e4276e7-3072x2048-webp",
           "metadata": {
             "dimensions": {
-              "height": 1024,
-              "width": 1536
+              "height": 2048,
+              "width": 3072
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/ade959a99f380a14310a8228776c6e278792a25e-1536x1024.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/027b0e9383c626e87263ef067e6c944e4e4276e7-3072x2048.webp"
         },
         "crop": null,
         "hotspot": null
@@ -1516,14 +1516,14 @@
           "image": {
             "alt": "Studio Pavilion, The pavilion from the street gate",
             "asset": {
-              "_id": "image-1509c528fbbfe369640d1e1cae1c7e81d89f95b1-2040x1360-webp",
+              "_id": "image-d50f8b0c3c566f3ca2876a251671906f7cbc2cb8-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/1509c528fbbfe369640d1e1cae1c7e81d89f95b1-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/d50f8b0c3c566f3ca2876a251671906f7cbc2cb8-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1534,14 +1534,14 @@
           "image": {
             "alt": "Studio Pavilion, The open workshop under the roof",
             "asset": {
-              "_id": "image-82cc783fe0da38d4c1edc2aca8c096c146468dc5-2040x1360-webp",
+              "_id": "image-32aaffcf3bb090fb271665f57fd2b225617b67d7-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/82cc783fe0da38d4c1edc2aca8c096c146468dc5-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/32aaffcf3bb090fb271665f57fd2b225617b67d7-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1552,14 +1552,14 @@
           "image": {
             "alt": "Studio Pavilion, The gallery room at the street end",
             "asset": {
-              "_id": "image-62334a21b4a7dab0ecc8ee0702978ca01b833252-2040x1360-webp",
+              "_id": "image-5589d0caa4b825058550798fe1397af431b6c609-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/62334a21b4a7dab0ecc8ee0702978ca01b833252-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/5589d0caa4b825058550798fe1397af431b6c609-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1570,14 +1570,14 @@
           "image": {
             "alt": "Studio Pavilion, The kiln shed and clay yard",
             "asset": {
-              "_id": "image-13c6536335c5a7d4631f1ab898880f65c42fc10a-2040x1360-webp",
+              "_id": "image-6e348bf14b14834ea6ff3f73635b58096fd55a57-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/13c6536335c5a7d4631f1ab898880f65c42fc10a-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/6e348bf14b14834ea6ff3f73635b58096fd55a57-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1677,14 +1677,14 @@
           "image": {
             "alt": "Salt House, The guesthouse under the palms",
             "asset": {
-              "_id": "image-7b8624d37c3baa02e7b9c0c8a2c890c0c2776cc2-2040x1360-webp",
+              "_id": "image-03c1184146a8530c4506e07ef955c44e9ab903cf-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/7b8624d37c3baa02e7b9c0c8a2c890c0c2776cc2-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/03c1184146a8530c4506e07ef955c44e9ab903cf-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1695,14 +1695,14 @@
           "image": {
             "alt": "Salt House, Shaded terraces outside each room",
             "asset": {
-              "_id": "image-3743a09c77cc354e9ab1b41c581dafb8dd83f65f-2040x1360-webp",
+              "_id": "image-ac8d770274858d342219ab0cc2136f2b80021984-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/3743a09c77cc354e9ab1b41c581dafb8dd83f65f-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/ac8d770274858d342219ab0cc2136f2b80021984-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1713,14 +1713,14 @@
           "image": {
             "alt": "Salt House, The pool court",
             "asset": {
-              "_id": "image-4a69b632adee6db94b5d6c6b097ff7da39214c40-2040x1360-webp",
+              "_id": "image-f7fe08c4a040f0b3b6447e6f1e2d03ad421c0449-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/4a69b632adee6db94b5d6c6b097ff7da39214c40-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/f7fe08c4a040f0b3b6447e6f1e2d03ad421c0449-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1731,14 +1731,14 @@
           "image": {
             "alt": "Salt House, Teak doors that weather silver",
             "asset": {
-              "_id": "image-50f87c8ebcc098b050b0dcd4b8b4e14c10d0024a-2040x1360-webp",
+              "_id": "image-c1f551e4f9794a6923c3d4dcfa0e23f2db953d43-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/50f87c8ebcc098b050b0dcd4b8b4e14c10d0024a-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/c1f551e4f9794a6923c3d4dcfa0e23f2db953d43-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1749,14 +1749,14 @@
       "mainImage": {
         "alt": "Salt House, Goa",
         "asset": {
-          "_id": "image-acfe55769efd216ac343d20cc0b7ba460cbc4348-1536x1024-webp",
+          "_id": "image-0c114e9b37217c8b3cccae3316e58aee0c930c15-3072x2048-webp",
           "metadata": {
             "dimensions": {
-              "height": 1024,
-              "width": 1536
+              "height": 2048,
+              "width": 3072
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/acfe55769efd216ac343d20cc0b7ba460cbc4348-1536x1024.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/0c114e9b37217c8b3cccae3316e58aee0c930c15-3072x2048.webp"
         },
         "crop": null,
         "hotspot": null
@@ -1838,14 +1838,14 @@
           "image": {
             "alt": "Kiln & Co. Café, The café floor",
             "asset": {
-              "_id": "image-356f02a7a120c5b68aa34c0c119ce068c60f52da-2040x1360-webp",
+              "_id": "image-9455ad8fc745a303bd5e3fc0d782d2f4221f7ea6-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/356f02a7a120c5b68aa34c0c119ce068c60f52da-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/9455ad8fc745a303bd5e3fc0d782d2f4221f7ea6-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1856,14 +1856,14 @@
           "image": {
             "alt": "Kiln & Co. Café, The pottery shop on the mezzanine",
             "asset": {
-              "_id": "image-1d3b26a10f6728ed4f199d7b582656d4510e1d09-2040x1360-webp",
+              "_id": "image-ac47b7a770a2de3f472628ce1329f54138f692d0-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/1d3b26a10f6728ed4f199d7b582656d4510e1d09-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/ac47b7a770a2de3f472628ce1329f54138f692d0-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1874,14 +1874,14 @@
           "image": {
             "alt": "Kiln & Co. Café, Counters built in our workshop",
             "asset": {
-              "_id": "image-724ea429a189cd6d4278b63de80bc48b0bd13851-2040x1360-webp",
+              "_id": "image-e0381276000b164bafea98dd3a13f28a22b060ee-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/724ea429a189cd6d4278b63de80bc48b0bd13851-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/e0381276000b164bafea98dd3a13f28a22b060ee-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1892,14 +1892,14 @@
           "image": {
             "alt": "Kiln & Co. Café, The original warehouse trusses",
             "asset": {
-              "_id": "image-a8ef7a370b4b8a57bdef86e940399f2688bc1259-2040x1360-webp",
+              "_id": "image-9f7aecf11b8b62a021ae4d6f5f57fc594c0f63b3-3840x2560-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1360,
-                  "width": 2040
+                  "height": 2560,
+                  "width": 3840
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/a8ef7a370b4b8a57bdef86e940399f2688bc1259-2040x1360.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/9f7aecf11b8b62a021ae4d6f5f57fc594c0f63b3-3840x2560.webp"
             },
             "crop": null,
             "hotspot": null
@@ -1910,14 +1910,14 @@
       "mainImage": {
         "alt": "Kiln & Co. Café, Mumbai, Maharashtra",
         "asset": {
-          "_id": "image-c7c7ca21033af5bbd1f7448243af1d5e84c837b2-1536x1024-webp",
+          "_id": "image-26058eddadd1311b51a069f34946440966a07ec3-3072x2048-webp",
           "metadata": {
             "dimensions": {
-              "height": 1024,
-              "width": 1536
+              "height": 2048,
+              "width": 3072
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/c7c7ca21033af5bbd1f7448243af1d5e84c837b2-1536x1024.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/26058eddadd1311b51a069f34946440966a07ec3-3072x2048.webp"
         },
         "crop": null,
         "hotspot": null
