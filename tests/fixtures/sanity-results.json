@@ -67,14 +67,14 @@
           "image": {
             "alt": "Villa Aranya, The central court, looking down the slope",
             "asset": {
-              "_id": "image-48f1060aa6ba2d7478580cf1b98e284b86e65dad-2400x1352-webp",
+              "_id": "image-4970c58f9e0aa9ce2eaa11201c13d8669a30b33a-2560x1442-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 1352,
-                  "width": 2400
+                  "height": 1442,
+                  "width": 2560
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/48f1060aa6ba2d7478580cf1b98e284b86e65dad-2400x1352.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/4970c58f9e0aa9ce2eaa11201c13d8669a30b33a-2560x1442.webp"
             },
             "crop": null,
             "hotspot": null
@@ -139,14 +139,14 @@
       "mainImage": {
         "alt": "Villa Aranya, Alibag, Maharashtra",
         "asset": {
-          "_id": "image-2a5f0c7c3fc331d6610d44aabf476f92f12fe4e4-2400x1600-webp",
+          "_id": "image-112fe942db0abe082ad931f5c73262c14cae0560-3840x2560-webp",
           "metadata": {
             "dimensions": {
-              "height": 1600,
-              "width": 2400
+              "height": 2560,
+              "width": 3840
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/2a5f0c7c3fc331d6610d44aabf476f92f12fe4e4-2400x1600.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/112fe942db0abe082ad931f5c73262c14cae0560-3840x2560.webp"
         },
         "crop": null,
         "hotspot": null
@@ -300,14 +300,14 @@
       "mainImage": {
         "alt": "Terrace House, Bengaluru, Karnataka",
         "asset": {
-          "_id": "image-ee90b5d4bcf9ce054cbe67632d278fe68872d2d0-1672x941-webp",
+          "_id": "image-49fa5f9b5ca4a19aa2ee6e070af76a6f7ec98a8a-3840x2161-webp",
           "metadata": {
             "dimensions": {
-              "height": 941,
-              "width": 1672
+              "height": 2161,
+              "width": 3840
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/ee90b5d4bcf9ce054cbe67632d278fe68872d2d0-1672x941.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/49fa5f9b5ca4a19aa2ee6e070af76a6f7ec98a8a-3840x2161.webp"
         },
         "crop": null,
         "hotspot": null
@@ -1266,14 +1266,14 @@
       "mainImage": {
         "alt": "Kanak Offices, Jaipur, Rajasthan",
         "asset": {
-          "_id": "image-3899ee553c3bd58f02f13890391bb5d9647aeb73-1672x941-webp",
+          "_id": "image-3eb41fd0382f3f8caf212009c5958324419b5fb8-3840x2161-webp",
           "metadata": {
             "dimensions": {
-              "height": 941,
-              "width": 1672
+              "height": 2161,
+              "width": 3840
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/3899ee553c3bd58f02f13890391bb5d9647aeb73-1672x941.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/3eb41fd0382f3f8caf212009c5958324419b5fb8-3840x2161.webp"
         },
         "crop": null,
         "hotspot": null
@@ -1588,14 +1588,14 @@
       "mainImage": {
         "alt": "Studio Pavilion, Kochi, Kerala",
         "asset": {
-          "_id": "image-1c85e43e8d6ad93b8daa99fdae3cf64b5697a344-1672x941-webp",
+          "_id": "image-a48642450ee10872a6e42530061d8ed94672abcc-3840x2161-webp",
           "metadata": {
             "dimensions": {
-              "height": 941,
-              "width": 1672
+              "height": 2161,
+              "width": 3840
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/1c85e43e8d6ad93b8daa99fdae3cf64b5697a344-1672x941.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/a48642450ee10872a6e42530061d8ed94672abcc-3840x2161.webp"
         },
         "crop": null,
         "hotspot": null
@@ -2094,7 +2094,10 @@
     "teamSize": "18 people"
   },
   "contact": {
-    "address": ["12 Neem Lane, Koregaon Park", "Pune, Maharashtra 411001"],
+    "address": [
+      "12 Neem Lane, Koregaon Park",
+      "Pune, Maharashtra 411001"
+    ],
     "careers": "careers@landon.co",
     "email": "hello@landon.co",
     "hours": "Mon–Sat, 10am–6pm",

@@ -1,6 +1,6 @@
 /**
  * Copies the images the site uses from assets/design/ into public/images/ as
- * WebP (longest side ≤ 2400px), baking the Figma photo grade into photos
+ * WebP (longest side ≤ 3840px; detailed versions in generated/detail are used when present), baking the Figma photo grade into photos
  * (scripts/photo-grade.ts; drawings, portraits and 404 drawings stay ungraded), then records each file's size in
  * src/content/image-sizes.json. Run by hand with `pnpm images` whenever the
  * design images change; public/images/ is committed, assets/ is not.
@@ -36,7 +36,19 @@ const ASSETS = path.join(ROOT, "assets/design");
 const PUBLIC = path.join(ROOT, "public");
 const OUT = path.join(PUBLIC, "images");
 const SIZES = path.join(ROOT, "src/content/image-sizes.json");
-const MAX_SIDE = 2400;
+/* 3840 so full-bleed photos stay sharp on wide and high-density screens;
+   Next's image optimiser serves smaller files to smaller screens. */
+const MAX_SIDE = 3840;
+const DETAIL = "generated/detail";
+
+/**
+ * The detailed version of a design file, when there is one: Codex re-rendered
+ * photos with finer detail (2026-12-03) into generated/detail/<same path>.png.
+ */
+const sourceOf = (file: string) => {
+  const detailed = `${DETAIL}/${file.replace(/\.(png|jpe?g)$/i, ".png")}`;
+  return existsSync(path.join(ASSETS, detailed)) ? detailed : file;
+};
 const BANNED = /jaali|pepper-vine|courtyard-house|neem-row-house/i;
 
 /** public src → asset path (relative to assets/design) */
@@ -125,7 +137,8 @@ async function main() {
       const [src, file] = jobs[next++];
       const dest = path.join(PUBLIC, src);
       mkdirSync(path.dirname(dest), { recursive: true });
-      const resized = sharp(path.join(ASSETS, file))
+      const used = sourceOf(file);
+      const resized = sharp(path.join(ASSETS, used))
         .rotate()
         .resize({
           width: MAX_SIDE,
@@ -148,7 +161,7 @@ async function main() {
       const info = await out.webp({ quality: 82, effort: 5 }).toFile(dest);
       sizes[src] = [info.width, info.height];
       console.log(
-        `${file} → ${src} (${info.width}×${info.height}, ${Math.round(info.size / 1024)} KB${graded ? ", graded" : ""})`,
+        `${used} → ${src} (${info.width}×${info.height}, ${Math.round(info.size / 1024)} KB${graded ? ", graded" : ""})`,
       );
     }
   };

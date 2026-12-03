@@ -12,6 +12,7 @@
     "images": "tsx scripts/copy-images.ts && tsx scripts/og-images.ts",
     "og": "tsx scripts/og-images.ts",
     "import:content": "tsx scripts/import/run.ts",
+    "sync:images": "tsx scripts/import/sync-images.ts",
     "typegen": "sanity schema extract --path=schema.json && sanity typegen generate"
   },
   "dependencies": {

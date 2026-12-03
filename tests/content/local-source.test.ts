@@ -219,7 +219,7 @@ describe("local content source", () => {
       );
       expect(f.endsWith(".webp"), f).toBe(true);
       const { width = 0, height = 0 } = imageSize(readFileSync(f));
-      expect(Math.max(width, height), f).toBeLessThanOrEqual(2400);
+      expect(Math.max(width, height), f).toBeLessThanOrEqual(3840);
     }
   });
 });
