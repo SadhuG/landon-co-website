@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
+import { DragCursor } from "@/components/site/drag-cursor";
 import { LinkedSectionTitle } from "@/components/site/linked-title";
 import { ProcessPanel, useStepPanel } from "@/components/site/process-panel";
 import { deliverableImage } from "@/content/site-images";
@@ -19,12 +20,38 @@ const arrowButton =
  * an Ink 15% line on the left of each step. ← → scroll to the first and last
  * step (Figma prototype); Learn more → opens that step's side panel
  * (Overlay · Process 0X, shared with /process). The open panel is in the URL
- * (`/#step-03`).
+ * (`/#step-03`). With a mouse the row can also be dragged sideways, shown by
+ * the Drag cursor (Figma "Cursor / Drag").
  */
 export function ProcessSteps() {
   const row = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useStepPanel(processSteps);
   const reduced = usePrefersReducedMotion();
+
+  /* Mouse drag-to-scroll (touch and trackpads scroll natively). */
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const onPointerDown = (e: React.PointerEvent<HTMLUListElement>) => {
+    const el = row.current;
+    if (!el || e.pointerType !== "mouse" || e.button !== 0) return;
+    if ((e.target as Element).closest("a, button")) return;
+    drag.current = { x: e.clientX, left: el.scrollLeft, moved: false };
+    el.setPointerCapture(e.pointerId);
+    el.style.scrollSnapType = "none";
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLUListElement>) => {
+    const d = drag.current;
+    const el = row.current;
+    if (!d || !el) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 4) d.moved = true;
+    el.scrollLeft = d.left - dx;
+  };
+  const endDrag = () => {
+    const el = row.current;
+    if (el) el.style.scrollSnapType = "";
+    // Keep `moved` until the click that follows the drag has been swallowed.
+    window.setTimeout(() => (drag.current = null), 0);
+  };
 
   const scrollTo = (end: "first" | "last") => {
     const el = row.current;
@@ -63,7 +90,17 @@ export function ProcessSteps() {
         ref={row}
         tabIndex={0}
         aria-label={process.stepsLabel}
-        className="scrollbar-none flex snap-x snap-proximity scroll-pl-page-x-mobile overflow-x-auto pl-page-x-mobile focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-laterite lg:scroll-pl-page-x lg:pl-page-x"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onClickCapture={(e) => {
+          if (drag.current?.moved) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }}
+        className="scrollbar-none flex snap-x snap-proximity scroll-pl-page-x-mobile overflow-x-auto pl-page-x-mobile select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-laterite lg:scroll-pl-page-x lg:pl-page-x"
       >
         {processSteps.map((s, i) => {
           const photo = deliverableImage(s.image);
@@ -97,6 +134,7 @@ export function ProcessSteps() {
                   alt={photo.alt}
                   fill
                   sizes="(min-width: 1024px) 416px, 260px"
+                  draggable={false}
                   className="object-cover"
                   style={{ objectPosition: objectPosition(photo) }}
                 />
@@ -106,6 +144,7 @@ export function ProcessSteps() {
         })}
       </ul>
 
+      <DragCursor target={row} />
       <ProcessPanel steps={processSteps} open={open} onOpenChange={setOpen} />
     </section>
   );

@@ -67,14 +67,14 @@
           "image": {
             "alt": "Villa Aranya, The central court, looking down the slope",
             "asset": {
-              "_id": "image-a00656c507a39fe0ab2e2229eb6b55c84d67ff9d-1672x941-webp",
+              "_id": "image-48f1060aa6ba2d7478580cf1b98e284b86e65dad-2400x1352-webp",
               "metadata": {
                 "dimensions": {
-                  "height": 941,
-                  "width": 1672
+                  "height": 1352,
+                  "width": 2400
                 }
               },
-              "url": "https://cdn.sanity.io/images/6632agx5/production/a00656c507a39fe0ab2e2229eb6b55c84d67ff9d-1672x941.webp"
+              "url": "https://cdn.sanity.io/images/6632agx5/production/48f1060aa6ba2d7478580cf1b98e284b86e65dad-2400x1352.webp"
             },
             "crop": null,
             "hotspot": null
@@ -139,14 +139,14 @@
       "mainImage": {
         "alt": "Villa Aranya, Alibag, Maharashtra",
         "asset": {
-          "_id": "image-0b089e8d5709fc426238c4e7865855ed5770f2e1-2400x1599-webp",
+          "_id": "image-2a5f0c7c3fc331d6610d44aabf476f92f12fe4e4-2400x1600-webp",
           "metadata": {
             "dimensions": {
-              "height": 1599,
+              "height": 1600,
               "width": 2400
             }
           },
-          "url": "https://cdn.sanity.io/images/6632agx5/production/0b089e8d5709fc426238c4e7865855ed5770f2e1-2400x1599.webp"
+          "url": "https://cdn.sanity.io/images/6632agx5/production/2a5f0c7c3fc331d6610d44aabf476f92f12fe4e4-2400x1600.webp"
         },
         "crop": null,
         "hotspot": null

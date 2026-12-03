@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { SiteImage } from "@/content";
 import { hero } from "@/copy/home";
 import { wrapIndex } from "@/lib/carousel";
@@ -12,7 +12,7 @@ import { usePrefersReducedMotion } from "./use-reduced-motion";
 
 export type HeroSlide = { name: string; href: string; image: SiteImage };
 
-const AUTO_ADVANCE_MS = 6000; // Figma: After delay 6 s → next slide
+const SLIDE_MS = 3000; // Figma: After delay 3 s → next slide
 const SWIPE_PX = 40;
 
 const number = (i: number) => String(i + 1).padStart(2, "0");
@@ -23,9 +23,13 @@ const activeLink =
 /**
  * Hero (Figma Hero v1 · Image + featured card, Slide=1–4; Mobile / Hero).
  * Full-bleed photo, no gradient or overlay; picker card bottom-left.
- * Tabs/bars pick a slide, the photo swipes, slides advance every 6 s
- * (paused on hover or focus, and off with reduced motion). Wider than
- * 1440 the headline and picker line up with the 1280 content column.
+ * Desktop: the hero fills the screen under the 64 px nav. The headline and
+ * tabs sit 80 px from the left edge at every width, and 8% of the hero's
+ * height from its top and bottom (40–96 px), so they follow the picture's
+ * corners as the screen grows. Headline 72 px when the hero is under 700 px.
+ * Each slide shows for 3 s: the active tab's bar fills as the timer and the
+ * next slide comes when it is full. Hover or focus pauses it (the bar stops);
+ * reduced motion turns it off and shows the bar full.
  */
 export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
   const [active, setActive] = useState(0);
@@ -33,12 +37,24 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
   const reduced = usePrefersReducedMotion();
   const n = slides.length;
   const go = useCallback((i: number) => setActive(wrapIndex(i, n)), [n]);
+  const timed = !reduced && n > 1;
 
-  useEffect(() => {
-    if (reduced || paused || n < 2) return;
-    const t = window.setTimeout(() => go(active + 1), AUTO_ADVANCE_MS);
-    return () => window.clearTimeout(t);
-  }, [active, paused, reduced, go, n]);
+  /* The active tab's bar: fills over SLIDE_MS, then moves to the next slide. */
+  const timer = (className: string) =>
+    timed ? (
+      <span
+        key={active}
+        aria-hidden="true"
+        onAnimationEnd={() => go(active + 1)}
+        className={cn("block origin-left animate-timer bg-ink", className)}
+        style={{
+          animationDuration: `${SLIDE_MS}ms`,
+          animationPlayState: paused ? "paused" : "running",
+        }}
+      />
+    ) : (
+      <span aria-hidden="true" className={cn("block bg-ink", className)} />
+    );
 
   const startX = useRef<number | null>(null);
   const onPointerDown = (e: React.PointerEvent) => {
@@ -57,7 +73,7 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label={hero.pickerLabel}
-      className="relative flex h-[600px] flex-col justify-between overflow-hidden px-page-x-mobile pt-10 pb-5 lg:h-[800px] lg:p-20 lg:px-[max(5rem,calc((100%-80rem)/2))]"
+      className="relative flex h-[600px] flex-col justify-between overflow-hidden px-page-x-mobile pt-10 pb-5 lg:h-[calc(100svh-var(--spacing-nav))] lg:min-h-[560px] lg:px-page-x lg:py-[clamp(40px,calc((100svh-var(--spacing-nav))*0.08),96px)]"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -91,7 +107,7 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
         ))}
       </div>
 
-      <h1 className="relative max-w-[900px] text-m-display font-normal lg:text-display">
+      <h1 className="relative max-w-[900px] text-m-display font-normal lg:text-display lg:[@media(max-height:763px)]:text-[72px]/[72px]">
         {hero.headline}
       </h1>
 
@@ -105,11 +121,10 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
               aria-label={`Show ${number(i)}: ${slide.name}`}
               aria-current={i === active ? "true" : undefined}
               onClick={() => go(i)}
-              className={cn(
-                "relative h-0.5 flex-1 cursor-pointer after:absolute after:inset-x-0 after:-inset-y-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-laterite",
-                i === active ? "bg-ink" : "bg-ink-15",
-              )}
-            />
+              className="relative h-0.5 flex-1 cursor-pointer bg-ink-15 after:absolute after:inset-x-0 after:-inset-y-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-laterite"
+            >
+              {i === active && timer("absolute inset-0")}
+            </button>
           ))}
         </div>
         <p className="flex items-center gap-3">
@@ -127,11 +142,9 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
         {slides.map((slide, i) => (
           <li
             key={slide.href}
-            className={cn(
-              "relative flex w-40 flex-col gap-1 border-t-2 pt-3",
-              i === active ? "border-ink" : "border-ink-15",
-            )}
+            className="relative flex w-40 flex-col gap-1 border-t-2 border-ink-15 pt-3"
           >
+            {i === active && timer("absolute inset-x-0 -top-0.5 h-0.5")}
             <span className="font-mono text-label text-stone">{number(i)}</span>
             {i === active ? (
               <Link

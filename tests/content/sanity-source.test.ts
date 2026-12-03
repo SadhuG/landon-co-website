@@ -1,6 +1,7 @@
 /**
  * The Sanity source, fed with query results recorded from the live dataset
- * (tests/fixtures/sanity-results.json, `production`, 2026-12-02), must give
+ * (tests/fixtures/sanity-results.json, `production`, 2026-12-02; Villa Aranya
+ * main and court images updated 2026-12-03), must give
  * the pages exactly what the local source gives them, apart from where the
  * image files are served from.
  *

@@ -26,9 +26,9 @@ export const PROJECT_IMAGES: Record<
     ],
   },
   "P—014": {
-    main: "photos/villa-aranya.jpg",
+    main: "generated/aranya/v2/villa-aranya-hero.png",
     gallery: [
-      "generated/aranya/court.png",
+      "generated/aranya/v2/court.png",
       "generated/aranya/veranda.png",
       "generated/aranya/bedroom.png",
       "generated/aranya/kitchen.png",

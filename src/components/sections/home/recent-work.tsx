@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { DragCursor } from "@/components/site/drag-cursor";
 import { LinkedSectionTitle } from "@/components/site/linked-title";
 import type { Project } from "@/content";
 import { recentWork } from "@/copy/home";
@@ -9,8 +10,10 @@ import { relativeSlot, wrapIndex } from "@/lib/carousel";
 import { projectCodeLine } from "@/lib/project-code";
 import { objectPosition } from "@/lib/site-image";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "./use-reduced-motion";
 
 const SWIPE_PX = 40;
+const AUTOPLAY_MS = 3000;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
@@ -41,11 +44,40 @@ const DESKTOP_IMAGE: Record<number, string> = {
  * Circular: ← → step one project, the counter follows, a click on a
  * neighbour brings it to the middle, and a drag or swipe moves one step.
  * Moves use Figma's smart-animate curve (0.7 s), instant with reduced motion.
+ * Plays on its own, one project every 3 s, looping; it pauses while a mouse
+ * is over the cards, while it has keyboard focus and while it is off screen, and
+ * not at all with reduced motion. A mouse sees the Drag cursor on the cards.
  */
 export function RecentWork({ projects }: { projects: Project[] }) {
   const n = projects.length;
   const [active, setActive] = useState(0);
   const go = (i: number) => setActive(wrapIndex(i, n));
+
+  const section = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+
+  useEffect(() => {
+    const el = section.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) =>
+      setOnScreen(entry.isIntersecting),
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reduced || hovered || focused || !onScreen || n < 2) return;
+    const t = window.setTimeout(
+      () => setActive((a) => wrapIndex(a + 1, n)),
+      AUTOPLAY_MS,
+    );
+    return () => window.clearTimeout(t);
+  }, [active, reduced, hovered, focused, onScreen, n]);
 
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
   const onPointerDown = (e: React.PointerEvent) => {
@@ -95,9 +127,14 @@ export function RecentWork({ projects }: { projects: Project[] }) {
 
   return (
     <section
+      ref={section}
       aria-roledescription="carousel"
       aria-label={recentWork.label}
       onKeyDown={onKeyDown}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
+      }}
       className="mx-auto flex w-full max-w-page flex-col gap-title-gap-home-mobile py-section-home-mobile lg:gap-title-gap-home lg:py-section-home"
     >
       <div className="flex flex-col gap-4 px-page-x-mobile lg:flex-row lg:items-end lg:justify-between lg:px-page-x">
@@ -106,6 +143,9 @@ export function RecentWork({ projects }: { projects: Project[] }) {
       </div>
 
       <div
+        ref={stage}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
         className="relative h-[426px] touch-pan-y overflow-hidden select-none lg:h-[610px]"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -131,7 +171,6 @@ export function RecentWork({ projects }: { projects: Project[] }) {
                   "absolute top-0 left-[calc(50%-140px+var(--slot)*296px)] w-[280px] transition-[left,top,width,opacity] duration-700 ease-carousel motion-reduce:transition-none",
                   DESKTOP_SLOT[Math.max(-3, Math.min(3, slot))],
                   far ? "opacity-0" : "opacity-100",
-                  !isActive && "cursor-pointer",
                 )}
               >
                 <div
@@ -169,6 +208,7 @@ export function RecentWork({ projects }: { projects: Project[] }) {
           })}
         </ul>
       </div>
+      <DragCursor target={stage} />
     </section>
   );
 }

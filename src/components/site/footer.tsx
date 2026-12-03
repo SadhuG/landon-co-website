@@ -69,17 +69,21 @@ export async function Footer() {
             <FooterColumn title={footerContact.title} links={contactLinks} />
           </div>
         </div>
+      </div>
 
-        {/* Sized from Figma: 204 px in 1440 (55.8 in 390), 61.9 px left inset.
-            Tracking is -4.18% instead of Figma's -4%: browser Geist sets these
-            glyphs 4 px wider, and this puts the full stop back on the 80 px margin. */}
-        <p
-          aria-hidden="true"
-          className="pl-[3.8119vw] text-[14.3077vw] leading-none tracking-[-0.0418em] whitespace-nowrap select-none lg:pl-[min(4.2986vw,61.9px)] lg:text-[min(14.1667vw,204px)]"
-        >
+      {/* Figma Footer v2 (2026-12-03): the letters' ink spans the footer with
+          2.5% margins (36 px at 1440). Sized in cqw (% of the footer, which
+          excludes the scrollbar, unlike vw) and tuned in the browser, where
+          Geist sets these glyphs ~0.4% wider than Figma. The margin subtracts
+          the L's left side bearing so the ink, not the text box, starts on
+          the 2.5% line. */}
+      <div aria-hidden="true" className="@container overflow-hidden">
+        <p className="ml-[calc(2.5cqw-0.087em)] text-[15.093cqw] leading-none tracking-[-0.04em] whitespace-nowrap select-none">
           {brand.bigName}
         </p>
+      </div>
 
+      <div className="mx-auto w-full max-w-page">
         <div className="flex items-start justify-between px-page-x-mobile pt-4 pb-6 text-small text-stone lg:px-page-x lg:py-5">
           <p>{brand.copyright}</p>
           <ul className="flex gap-6 text-small">

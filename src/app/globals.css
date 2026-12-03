@@ -68,9 +68,20 @@
 
   /* Figma prototype "Smart animate" curve on the homepage carousels. */
   --ease-carousel: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-timer: timer 3s linear forwards; /* duration set per use */
+
+  /* Hero tab timer: the active tab's bar fills over one slide. */
+  @keyframes timer {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
 
   /* Layout, measured from Figma auto-layout (Design page 175:7395). */
-  --spacing-nav: 99px; /* desktop nav: 24 + 50 + 24 + 1 px ink-15 line */
+  --spacing-nav: 64px; /* desktop nav: 64 px incl. the 1 px ink-15 line (40 px button) */
   --spacing-nav-mobile: 65px; /* mobile nav: 10 + 44 + 10 + 1 px line */
   --spacing-page-x: 80px; /* desktop page margin (1280 content in 1440) */
   --spacing-page-x-mobile: 20px; /* mobile page margin (350 content in 390) */

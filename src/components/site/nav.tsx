@@ -7,7 +7,7 @@ import { MenuOverlay } from "./menu-overlay";
 
 /**
  * Fixed nav on every page (Figma Nav 15:945, Mobile / Nav 52:4949).
- * Desktop 99 px: 24/80 padding, links gap 40, Secondary "Start a project".
+ * Desktop 64 px: 80 px sides, links gap 40, Accent (Laterite) "Start a project ↗".
  * Mobile 65 px: logo 24 px tall, 44 px menu button. 1 px ink-15 line below.
  */
 export async function Nav() {
@@ -22,7 +22,7 @@ export async function Nav() {
           aria-label={`${brand.name} home`}
           className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-laterite"
         >
-          <Logo className="h-6 lg:h-[30px]" />
+          <Logo className="h-6" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
@@ -38,8 +38,9 @@ export async function Nav() {
               </li>
             ))}
           </ul>
-          <ButtonLink href={startProject.href} variant="secondary">
+          <ButtonLink href={startProject.href} variant="accent">
             {startProject.label}
+            <span aria-hidden="true">↗</span>
           </ButtonLink>
         </nav>
 
