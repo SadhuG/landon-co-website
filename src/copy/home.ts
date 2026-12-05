@@ -100,7 +100,8 @@ export const services = {
 export const process = {
   title: {
     link: ["How a project moves"],
-    after: [br(), "from the first call to the day you get the keys."],
+    // Mobile runs on after the link, no break (user request 2026-12-05).
+    after: [br("lg"), "from the first call to the day you get the keys."],
     href: "/process",
   } satisfies LinkedTitle,
   learnMore: "Learn more",
