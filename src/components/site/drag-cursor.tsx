@@ -62,25 +62,41 @@ export function DragCursor({
       if (c)
         c.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
     };
+    let last: { x: number; y: number } | null = null;
+    const show = (hit: Element | null) => {
+      const overControl = hit?.closest(INTERACTIVE);
+      const on = !overControl || !el.contains(overControl);
+      setVisible(on);
+      el.style.cursor = on ? "none" : "";
+    };
     const update = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || !mouse.matches) return;
+      last = { x: e.clientX, y: e.clientY };
       place(e);
-      const overControl = (e.target as Element | null)?.closest(INTERACTIVE);
-      const show = !overControl || !el.contains(overControl);
-      setVisible(show);
-      el.style.cursor = show ? "none" : "";
+      show(e.target as Element | null);
     };
     const leave = () => {
+      last = null;
       setVisible(false);
       el.style.cursor = "";
+    };
+    // Scrolling moves the row out from under a still mouse without any
+    // pointerleave, so check what is under the last pointer position.
+    const recheck = () => {
+      if (!last) return;
+      const hit = document.elementFromPoint(last.x, last.y);
+      if (hit && el.contains(hit)) show(hit);
+      else leave();
     };
     el.addEventListener("pointerenter", update);
     el.addEventListener("pointermove", update);
     el.addEventListener("pointerleave", leave);
+    window.addEventListener("scroll", recheck, { capture: true, passive: true });
     return () => {
       el.removeEventListener("pointerenter", update);
       el.removeEventListener("pointermove", update);
       el.removeEventListener("pointerleave", leave);
+      window.removeEventListener("scroll", recheck, { capture: true });
       el.style.cursor = "";
     };
   }, [target]);
