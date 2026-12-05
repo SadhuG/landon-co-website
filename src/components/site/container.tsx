@@ -5,7 +5,7 @@ type ContainerProps<T extends ElementType> = {
   as?: T;
 } & Omit<ComponentPropsWithoutRef<T>, "as">;
 
-/** Page-width wrapper: 1440 max, 20 px margins on mobile, 80 px from 1024 up. */
+/** Page-width wrapper: 1920 max, 20 px margins on mobile, 80 px from 1024 up. */
 export function Container<T extends ElementType = "div">({
   as,
   className,

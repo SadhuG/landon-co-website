@@ -54,7 +54,7 @@ export function Drawings({ drawings }: { drawings: GalleryItem[] }) {
                 type="button"
                 aria-haspopup="dialog"
                 onClick={() => setOpen(i)}
-                className="relative block h-[286px] w-full cursor-zoom-in bg-limewash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-laterite lg:aspect-[410.67/420] lg:h-auto"
+                className="relative block h-[286px] w-full cursor-zoom-in bg-limewash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-laterite lg:aspect-[410.67/420] lg:h-auto lg:max-h-[420px]"
               >
                 <Image
                   src={d.image.src}

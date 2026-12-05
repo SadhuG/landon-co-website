@@ -83,7 +83,7 @@ export function ProcessStepSection({
                   src={image.src}
                   alt={image.alt}
                   fill
-                  sizes="(min-width: 1024px) 411px, 280px"
+                  sizes="(min-width: 1920px) 571px, (min-width: 1024px) 29vw, 280px"
                   className="object-cover"
                   style={{ objectPosition: objectPosition(image) }}
                 />

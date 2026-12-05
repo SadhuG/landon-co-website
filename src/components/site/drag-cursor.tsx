@@ -35,7 +35,7 @@ function Chevron({ flip }: { flip?: boolean }) {
 /**
  * Figma "Cursor / Drag": over a sideways-moving row, a mouse pointer becomes
  * a Laterite "Drag" pill with a chevron circle either side, centred on the
- * pointer. While the button is held it turns Ink and the circles move apart.
+ * pointer. It looks the same while the button is held.
  * Over a link or button the normal pointer comes back. Only for a fine,
  * hover-capable pointer (a mouse); touch keeps native swiping.
  *
@@ -51,7 +51,6 @@ export function DragCursor({
   const cursor = useRef<HTMLDivElement>(null);
   const mounted = useIsClient();
   const [visible, setVisible] = useState(false);
-  const [pressed, setPressed] = useState(false);
 
   useEffect(() => {
     const el = target.current;
@@ -73,54 +72,37 @@ export function DragCursor({
     };
     const leave = () => {
       setVisible(false);
-      setPressed(false);
       el.style.cursor = "";
     };
-    const down = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") setPressed(true);
-    };
-    const up = () => setPressed(false);
-
     el.addEventListener("pointerenter", update);
     el.addEventListener("pointermove", update);
     el.addEventListener("pointerleave", leave);
-    el.addEventListener("pointerdown", down);
-    window.addEventListener("pointerup", up);
     return () => {
       el.removeEventListener("pointerenter", update);
       el.removeEventListener("pointermove", update);
       el.removeEventListener("pointerleave", leave);
-      el.removeEventListener("pointerdown", down);
-      window.removeEventListener("pointerup", up);
       el.style.cursor = "";
     };
   }, [target]);
 
   if (!mounted) return null;
 
-  const fill = pressed ? "bg-ink" : "bg-laterite";
   return createPortal(
     <div
       ref={cursor}
       aria-hidden="true"
       className={cn(
-        "pointer-events-none fixed top-0 left-0 z-50 flex items-center text-paper transition-[gap,opacity] duration-150 ease-out motion-reduce:transition-none",
-        pressed ? "gap-3" : "gap-1.5",
+        "pointer-events-none fixed top-0 left-0 z-50 flex items-center gap-1.5 text-paper transition-opacity duration-150 ease-out motion-reduce:transition-none",
         visible ? "opacity-100" : "opacity-0",
       )}
     >
-      <span className={cn("grid size-8 place-items-center rounded-full", fill)}>
+      <span className="grid size-8 place-items-center rounded-full bg-laterite">
         <Chevron />
       </span>
-      <span
-        className={cn(
-          "flex h-12 items-center rounded-full px-5 text-[15px]",
-          fill,
-        )}
-      >
+      <span className="flex h-12 items-center rounded-full bg-laterite px-5 text-[15px]">
         {label}
       </span>
-      <span className={cn("grid size-8 place-items-center rounded-full", fill)}>
+      <span className="grid size-8 place-items-center rounded-full bg-laterite">
         <Chevron flip />
       </span>
     </div>,

@@ -28,7 +28,7 @@ export function Team({ people }: { people: Person[] }) {
       <ul className="grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-14">
         {people.map((person) => (
           <li key={person.name} className="flex flex-col gap-3">
-            <div className="relative aspect-[169/212] w-full lg:aspect-[302/380]">
+            <div className="relative aspect-[169/212] w-full lg:aspect-[302/380] lg:max-h-[380px]">
               <Image
                 src={person.portrait.src}
                 alt={person.portrait.alt}

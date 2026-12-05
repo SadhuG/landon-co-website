@@ -115,3 +115,51 @@ export const pct = (b: Box, grid: { w: number; h: number }) => ({
   width: `${(b.w / grid.w) * 100}%`,
   height: `${(b.h / grid.h) * 100}%`,
 });
+
+/**
+ * The desktop grid wider than its 1280 design (homepage column above 1440,
+ * Figma "Homepage · Desktop · 1920"): the height stays put and the tiles only
+ * get wider. The outer edges move out (left tiles' left edge stays at 0,
+ * right tiles' right edge moves to the new width) while everything around the
+ * mark moves over by half the extra width, so the cut lines keep their shape
+ * and the mark stays its size, centred. At or below the design width the
+ * layout is returned as is (it scales evenly with the grid).
+ */
+export function stretchLayout(
+  base: ServiceLayout,
+  width: number,
+): ServiceLayout {
+  const extra = width - base.grid.w;
+  if (extra <= 0.5) return base;
+  // Points within 60 px of the grid's outer edges belong to the edge (the
+  // tiles' rounded outer corners); every other point sits by the mark.
+  const edge = 60;
+  const map = (x: number) =>
+    x <= edge ? x : x >= base.grid.w - edge ? x + extra : x + extra / 2;
+
+  const tiles = Object.fromEntries(
+    Object.entries(base.tiles).map(([key, t]) => {
+      const x = map(t.x);
+      const w = map(t.x + t.w) - x;
+      let axis = 0;
+      const path = t.path.replace(
+        /[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g,
+        (token) => {
+          if (/[A-Za-z]/.test(token)) {
+            axis = 0;
+            return token;
+          }
+          const v = Number(token);
+          return String(axis++ % 2 === 0 ? map(t.x + v) - x : v);
+        },
+      );
+      return [key, { ...t, x, w, path }];
+    }),
+  ) as Record<ServiceKey, TileShape>;
+
+  return {
+    grid: { w: width, h: base.grid.h },
+    tiles,
+    mark: { ...base.mark, x: base.mark.x + extra / 2 },
+  };
+}

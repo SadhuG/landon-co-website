@@ -141,12 +141,12 @@ export function ServiceBlock({
               }}
               className="w-[300px] shrink-0 snap-start lg:w-auto lg:scroll-mt-[calc(var(--spacing-nav)+96px)]"
             >
-              <div className="relative aspect-[3/2] lg:aspect-[800/480]">
+              <div className="relative aspect-[3/2] lg:aspect-[800/480] lg:max-h-[480px]">
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
-                  sizes="(min-width: 1024px) 800px, 300px"
+                  sizes="(min-width: 1920px) 1280px, (min-width: 1024px) 56vw, 300px"
                   className="object-cover"
                   style={{ objectPosition: objectPosition(image) }}
                 />

@@ -92,7 +92,10 @@
   --spacing-title-gap: 64px; /* section title to content, site pages */
   --spacing-title-gap-home: 72px;
   --spacing-title-gap-home-mobile: 40px;
-  --container-page: 1440px;
+  /* Page column: grows with the screen up to 1920 (80 px margins, so 1760
+     of content; 1280 at 1440). Only widths grow; heights stay at the 1440
+     design (Figma "Design · Desktop · 1920"). */
+  --container-page: 1920px;
   --container-summary: 440px; /* section header summary width */
 }
 

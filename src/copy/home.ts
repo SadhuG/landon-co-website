@@ -36,7 +36,7 @@ export const intro = {
 export const featured = {
   title: {
     link: ["Homes, offices", br("sm"), "and cafés"],
-    after: [br(), "we drew, built", br("lg"), "and handed over."],
+    after: [br(), "we drew, built and handed over."],
     href: "/projects",
   } satisfies LinkedTitle,
   viewProject: "View project",
@@ -61,7 +61,7 @@ export const services = {
   title: {
     before: ["Four ways to", br("sm")],
     link: ["work with us"],
-    after: [br(), "from one set of drawings", br("lg"), "to the whole build."],
+    after: [br(), "from one set of drawings to the whole build."],
     href: "/services",
   } satisfies LinkedTitle,
   tiles: [
@@ -100,12 +100,7 @@ export const services = {
 export const process = {
   title: {
     link: ["How a project moves"],
-    after: [
-      br(),
-      "from the first call",
-      br("lg"),
-      "to the day you get the keys.",
-    ],
+    after: [br(), "from the first call to the day you get the keys."],
     href: "/process",
   } satisfies LinkedTitle,
   learnMore: "Learn more",
@@ -117,7 +112,7 @@ export const process = {
 export const recentWork = {
   title: {
     link: ["Recent work"],
-    after: [br(), "from family homes", br("lg"), "to a beach guesthouse."],
+    after: [br(), "from family homes to a beach guesthouse."],
     href: "/projects",
   } satisfies LinkedTitle,
   previous: "Previous project",

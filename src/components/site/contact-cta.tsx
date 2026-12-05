@@ -41,7 +41,8 @@ export function ContactCta({ contact }: { contact: ContactDetails }) {
   return (
     <section>
       <Container className="flex flex-col gap-10 py-section-home-mobile lg:flex-row lg:gap-20 lg:py-section-home">
-        <div className="flex min-w-0 flex-col gap-8 lg:w-[600px] lg:gap-10">
+        {/* The two halves share the column: 600 each at 1440, 840 at 1920. */}
+        <div className="flex min-w-0 flex-col gap-8 lg:flex-1 lg:gap-10">
           <h2 className="text-m-h1 font-normal lg:text-h1">
             <TitleText parts={contactCta.title} />
           </h2>
@@ -84,10 +85,13 @@ export function ContactCta({ contact }: { contact: ContactDetails }) {
             </ArrowLink>
           </div>
         </div>
-        <EnquiryForm className="min-w-0 lg:w-[600px]" />
+        <EnquiryForm className="min-w-0 lg:flex-1" />
       </Container>
 
-      <div className="relative h-[280px] lg:h-[560px]">
+      {/* The photo itself fades out (a mask), rather than a paper gradient
+          laid over it: at fractional display scaling the two layers' bottom
+          edges round differently and a 1 px row of photo showed as a line. */}
+      <div className="relative h-[280px] [mask-image:linear-gradient(to_bottom,black_55%,transparent)] lg:h-[560px]">
         <Image
           src={image.src}
           alt={image.alt}
@@ -96,7 +100,6 @@ export function ContactCta({ contact }: { contact: ContactDetails }) {
           className="object-cover"
           style={{ objectPosition: objectPosition(image) }}
         />
-        <div className="absolute inset-0 bg-linear-to-b from-paper/0 from-55% to-paper" />
       </div>
     </section>
   );

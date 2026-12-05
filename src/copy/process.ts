@@ -183,7 +183,6 @@ export const processPanel = {
 
 export const processPage = {
   title: "Process",
-  /* Figma's desktop text starts "Hoé", a typo; the mobile frame has "How". */
   intro:
     "How a project moves from the first call to the day you get the keys, and what you get at each step. Homes, offices, cafés, restaurants and other commercial spaces all go through the same five steps.",
   /** Step labels read "Step 01" (no "of 05"). */

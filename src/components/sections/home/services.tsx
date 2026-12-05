@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/site/container";
 import { LinkedSectionTitle } from "@/components/site/linked-title";
 import { SITE_IMAGES } from "@/content/site-images";
@@ -11,6 +14,7 @@ import {
   MARK,
   MOBILE,
   pct,
+  stretchLayout,
   toUnitPath,
   type ServiceLayout,
 } from "./service-shapes";
@@ -64,7 +68,9 @@ const clipId = (variant: Variant, key: ServiceKey) =>
  * Services (Figma Services · Image per card · Tight · Traced): four Basalt
  * House tiles cut around a Laterite L&Co mark. Positions and cut lines are
  * Figma's own vectors, scaled with the grid; each whole tile links to
- * Services. Mobile uses Figma's 2×2 "Grid with mark" layout.
+ * Services. Mobile uses Figma's 2×2 "Grid with mark" layout. Wider than the
+ * 1280 design (homepage column above 1440) the desktop grid keeps its 700 px
+ * height and only gets wider (`stretchLayout`).
  */
 export function Services() {
   return (
@@ -73,7 +79,6 @@ export function Services() {
       className="flex flex-col gap-title-gap-home-mobile py-section-home-mobile lg:gap-title-gap-home lg:py-section-home"
     >
       <LinkedSectionTitle title={services.title} />
-      <ClipPaths />
       <ServiceGrid variant="mobile" layout={MOBILE} className="md:hidden" />
       <ServiceGrid
         variant="desktop"
@@ -85,17 +90,18 @@ export function Services() {
 }
 
 /** The tile outlines as 0–1 clip paths, referenced by CSS clip-path. */
-function ClipPaths() {
+function ClipPaths({
+  variant,
+  layout,
+}: {
+  variant: Variant;
+  layout: ServiceLayout;
+}) {
   return (
-    <svg aria-hidden="true" className="absolute size-0">
-      <defs>
-        {(
-          [
-            ["desktop", DESKTOP],
-            ["mobile", MOBILE],
-          ] as const
-        ).flatMap(([variant, layout]) =>
-          services.tiles.map(({ key }) => {
+    <li aria-hidden="true" className="absolute size-0">
+      <svg className="size-0">
+        <defs>
+          {services.tiles.map(({ key }) => {
             const t = layout.tiles[key];
             return (
               <clipPath
@@ -106,16 +112,32 @@ function ClipPaths() {
                 <path d={toUnitPath(t.path, t.w, t.h)} />
               </clipPath>
             );
-          }),
-        )}
-      </defs>
-    </svg>
+          })}
+        </defs>
+      </svg>
+    </li>
   );
+}
+
+/** The grid's rendered width, once known (desktop only, for stretching). */
+function useWidth(enabled: boolean) {
+  const ref = useRef<HTMLUListElement>(null);
+  const [width, setWidth] = useState<number | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!enabled || !el) return;
+    const ro = new ResizeObserver(([entry]) =>
+      setWidth(entry.contentRect.width),
+    );
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [enabled]);
+  return [ref, width] as const;
 }
 
 function ServiceGrid({
   variant,
-  layout,
+  layout: base,
   className,
 }: {
   variant: Variant;
@@ -123,11 +145,15 @@ function ServiceGrid({
   className?: string;
 }) {
   const desktop = variant === "desktop";
+  const [ref, width] = useWidth(desktop);
+  const layout = desktop && width ? stretchLayout(base, width) : base;
   return (
     <ul
+      ref={ref}
       className={cn("relative w-full", className)}
       style={{ aspectRatio: `${layout.grid.w} / ${layout.grid.h}` }}
     >
+      <ClipPaths variant={variant} layout={layout} />
       {services.tiles.map((tile) => {
         const shape = layout.tiles[tile.key];
         const style = TILE_STYLE[tile.key];
@@ -150,7 +176,7 @@ function ServiceGrid({
                   src={image.src}
                   alt=""
                   fill
-                  sizes={desktop ? "(min-width: 1440px) 730px, 51vw" : "45vw"}
+                  sizes={desktop ? "(min-width: 1920px) 980px, 51vw" : "45vw"}
                   className="object-cover"
                   style={{ objectPosition: objectPosition(image) }}
                 />

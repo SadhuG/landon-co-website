@@ -7,6 +7,7 @@ import type { SiteImage } from "@/content";
 import { hero } from "@/copy/home";
 import { wrapIndex } from "@/lib/carousel";
 import { objectPosition } from "@/lib/site-image";
+import { NAV_HERO_ATTR } from "@/components/site/nav-frame";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "./use-reduced-motion";
 
@@ -23,12 +24,14 @@ const activeLink =
 /**
  * Hero (Figma Hero v1 · Image + featured card, Slide=1–4; Mobile / Hero).
  * Full-bleed photo, no gradient or overlay; picker card bottom-left.
- * Desktop: the hero fills the screen under the 64 px nav. The headline and
- * tabs sit 80 px from the left edge at every width, and 8% of the hero's
- * height from its top and bottom (40–96 px), so they follow the picture's
- * corners as the screen grows. Headline 72 px when the hero is under 700 px.
+ * Desktop: the hero fills the whole screen, with the nav over the photo
+ * (NavFrame reads `data-nav-hero`). The headline and tabs sit 80 px from the
+ * left edge at every width; the headline 8% of the visible height (40–96 px)
+ * below the nav, the tabs the same distance above the bottom. The picker card
+ * is paper 90% with the photo blurred behind it (grey labels stay ≥ 4.6 : 1). Headline 72 px when the hero is under 700 px.
  * Each slide shows for 3 s: the active tab's bar fills as the timer and the
- * next slide comes when it is full. Hover or focus pauses it (the bar stops);
+ * next slide comes when it is full. Hover and clicks don't pause it; keyboard
+ * focus inside the hero does (the bar stops);
  * reduced motion turns it off and shows the bar full.
  */
 export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
@@ -73,10 +76,13 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label={hero.pickerLabel}
-      className="relative flex h-[600px] flex-col justify-between overflow-hidden px-page-x-mobile pt-10 pb-5 lg:h-[calc(100svh-var(--spacing-nav))] lg:min-h-[560px] lg:px-page-x lg:py-[clamp(40px,calc((100svh-var(--spacing-nav))*0.08),96px)]"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
+      {...{ [NAV_HERO_ATTR]: "" }}
+      className="relative flex h-[600px] flex-col justify-between overflow-hidden px-page-x-mobile pt-10 pb-5 lg:-mt-nav lg:h-svh lg:min-h-[624px] lg:px-page-x lg:pt-[calc(var(--spacing-nav)+clamp(40px,calc((100svh-var(--spacing-nav))*0.08),96px))] lg:pb-[clamp(40px,calc((100svh-var(--spacing-nav))*0.08),96px)]"
+      // Hover and mouse clicks never pause; only keyboard focus does, so
+      // the slide doesn't change under someone tabbing through the picker.
+      onFocus={(e) => {
+        if (e.target.matches(":focus-visible")) setPaused(true);
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
       }}
@@ -112,7 +118,7 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
       </h1>
 
       {/* Mobile: progress bars + the active project (Mobile / Hero). */}
-      <div className="relative flex flex-col gap-3 bg-paper p-4 lg:hidden">
+      <div className="relative flex flex-col gap-3 bg-paper/90 p-4 backdrop-blur-[20px] lg:hidden">
         <div className="flex gap-2">
           {slides.map((slide, i) => (
             <button
@@ -138,7 +144,7 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
       </div>
 
       {/* Desktop: four tabs; the active one links to its project. */}
-      <ul className="relative hidden w-fit gap-8 bg-paper px-6 py-5 lg:flex">
+      <ul className="relative hidden w-fit gap-8 bg-paper/90 px-6 py-5 backdrop-blur-[20px] lg:flex">
         {slides.map((slide, i) => (
           <li
             key={slide.href}

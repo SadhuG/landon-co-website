@@ -73,7 +73,7 @@ export function Gallery({ project }: { project: Project }) {
     >
       <Figure
         item={full}
-        frame="aspect-[350/220] lg:aspect-[1280/720]"
+        frame="aspect-[350/220] lg:aspect-[1280/720] lg:max-h-[720px]"
         sizes="(min-width: 1024px) 89vw, 90vw"
       />
       <div className="flex flex-col gap-10 lg:flex-row lg:gap-6">
@@ -81,7 +81,7 @@ export function Gallery({ project }: { project: Project }) {
           <Figure
             key={item.image.src}
             item={item}
-            frame="aspect-[350/430] lg:aspect-[628/780]"
+            frame="aspect-[350/430] lg:aspect-[628/780] lg:max-h-[780px]"
             sizes="(min-width: 1024px) 44vw, 90vw"
             className="lg:flex-1"
           />
@@ -90,7 +90,7 @@ export function Gallery({ project }: { project: Project }) {
       <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:gap-20">
         <Figure
           item={last}
-          frame="aspect-[350/234] lg:aspect-[840/560]"
+          frame="aspect-[350/234] lg:aspect-[840/560] lg:max-h-[560px]"
           sizes="(min-width: 1024px) 59vw, 90vw"
           className="lg:flex-1"
         />

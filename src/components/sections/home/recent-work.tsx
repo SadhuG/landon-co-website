@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { DragCursor } from "@/components/site/drag-cursor";
 import { LinkedSectionTitle } from "@/components/site/linked-title";
 import type { Project } from "@/content";
 import { recentWork } from "@/copy/home";
@@ -46,7 +45,7 @@ const DESKTOP_IMAGE: Record<number, string> = {
  * Moves use Figma's smart-animate curve (0.7 s), instant with reduced motion.
  * Plays on its own, one project every 3 s, looping; it pauses while a mouse
  * is over the cards, while it has keyboard focus and while it is off screen, and
- * not at all with reduced motion. A mouse sees the Drag cursor on the cards.
+ * not at all with reduced motion.
  */
 export function RecentWork({ projects }: { projects: Project[] }) {
   const n = projects.length;
@@ -54,7 +53,6 @@ export function RecentWork({ projects }: { projects: Project[] }) {
   const go = (i: number) => setActive(wrapIndex(i, n));
 
   const section = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -143,7 +141,6 @@ export function RecentWork({ projects }: { projects: Project[] }) {
       </div>
 
       <div
-        ref={stage}
         onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
         onPointerLeave={() => setHovered(false)}
         className="relative h-[426px] touch-pan-y overflow-hidden select-none lg:h-[610px]"
@@ -208,7 +205,6 @@ export function RecentWork({ projects }: { projects: Project[] }) {
           })}
         </ul>
       </div>
-      <DragCursor target={stage} />
     </section>
   );
 }
