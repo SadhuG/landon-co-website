@@ -43,7 +43,10 @@ export function ContactCta({ contact }: { contact: ContactDetails }) {
       <Container className="flex flex-col gap-10 py-section-home-mobile lg:flex-row lg:gap-20 lg:py-section-home">
         {/* The two halves share the column: 600 each at 1440, 840 at 1920. */}
         <div className="flex min-w-0 flex-col gap-8 lg:flex-1 lg:gap-10">
-          <h2 className="text-m-h1 font-normal lg:text-h1">
+          {/* Between 1024 and 1280 the half column is narrower than the 56 px
+              "your site and when" line (≈455 px), so the title scales down
+              with the column to keep Figma's three lines. */}
+          <h2 className="text-m-h1 font-normal lg:text-h1 lg:max-xl:text-[length:min(56px,calc((100vw-240px)/17))] lg:max-xl:leading-[1.05]">
             <TitleText parts={contactCta.title} />
           </h2>
           <dl className="flex flex-col gap-3">

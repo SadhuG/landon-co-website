@@ -32,6 +32,7 @@ export function ServiceBlock({
   first?: boolean;
 }) {
   const pictures = useRef<(HTMLLIElement | null)[]>([]);
+  const column = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const reduced = usePrefersReducedMotion();
 
@@ -56,6 +57,37 @@ export function ServiceBlock({
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  // A short window (e.g. 1280×600) can't fit the whole pinned column under
+  // the nav. Then it pins with its bottom at the window's bottom instead, so
+  // it scrolls with the page until the last index row is in view.
+  useEffect(() => {
+    const el = column.current;
+    if (!el) return;
+    const desktop = window.matchMedia(DESKTOP);
+    const fit = () => {
+      if (!desktop.matches) {
+        el.style.top = "";
+        return;
+      }
+      const nav = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--spacing-nav",
+        ),
+      );
+      const room = window.innerHeight - el.offsetHeight - 24;
+      el.style.top = room < nav ? `${room}px` : "";
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    window.addEventListener("resize", fit);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", fit);
+      el.style.top = "";
     };
   }, []);
 
@@ -85,7 +117,10 @@ export function ServiceBlock({
         />
       )}
 
-      <div className="px-page-x-mobile pt-section-mobile lg:sticky lg:top-nav lg:w-[400px] lg:shrink-0 lg:self-start lg:px-0 lg:pt-24">
+      <div
+        ref={column}
+        className="px-page-x-mobile pt-section-mobile lg:sticky lg:top-nav lg:w-[400px] lg:shrink-0 lg:self-start lg:px-0 lg:pt-24"
+      >
         <h2 id={titleId} className="text-m-h1 lg:text-h1">
           {service.title}
         </h2>

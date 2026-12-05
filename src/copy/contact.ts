@@ -58,10 +58,10 @@ export const contactPage = {
       "the drawings in person.",
     ] satisfies TitlePart[],
     note: "Visits are by appointment, so the person running your project is there to meet you.",
-    /** Figma's placeholder target (no real studio to point at). */
+    /** Placeholder until there's a real studio: opens Pune, not a business search. */
     directions: {
       label: "Get directions",
-      href: "https://maps.google.com/?q=Landon+%26+Co",
+      href: "https://www.google.com/maps/place/Pune,+Maharashtra",
     },
   },
 };
