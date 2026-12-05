@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 /** The homepage hero marks itself with this attribute. */
 export const NAV_HERO_ATTR = "data-nav-hero";
 
-const DESKTOP = "(min-width: 64rem)";
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
 type State = { over: boolean; progress: number };
@@ -16,15 +15,17 @@ const SOLID: State = { over: false, progress: 1 };
 /**
  * The fixed nav's frame (Figma Nav 15:958, Version=Default / Over photo).
  *
- * On the homepage, from lg up, the nav starts over the full-screen hero photo:
- * no background or line, its edges 80 px from the screen edges (lined up with
- * the hero headline), the links on a translucent paper plate. While the first
+ * On the homepage the nav starts over the full-screen hero photo, on every
+ * device: no background or line, the logo bare, the links (desktop) or the
+ * menu button (mobile, Figma Mobile / Nav Version=Over photo) on a paper
+ * 50% + blur plate. Desktop edges start 80 px from the screen edges (lined up
+ * with the hero headline). While the first
  * half of the hero scrolls by, the edges move in to the page column
  * (`--container-page`, 1920 max, so this only shows on screens wider than 1920;
  * `--nav-progress` 0 → 1). Once the hero's bottom has passed under the nav it
  * turns solid: paper background, ink 15% line, links without the plate.
  * Reduced motion: no in-between, the edges jump with the switch.
- * Every other page, and mobile, always has the solid nav.
+ * Every other page always has the solid nav.
  */
 export function NavFrame({ children }: { children: React.ReactNode }) {
   const isHome = usePathname() === "/";
@@ -37,14 +38,13 @@ export function NavFrame({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isHome) return;
-    const desktop = window.matchMedia(DESKTOP);
     const reduced = window.matchMedia(REDUCED);
     let frame = 0;
 
     const measure = () => {
       frame = 0;
       const hero = document.querySelector<HTMLElement>(`[${NAV_HERO_ATTR}]`);
-      if (!hero || !desktop.matches) {
+      if (!hero) {
         setState({ over: false, progress: 1 });
         return;
       }
@@ -68,13 +68,11 @@ export function NavFrame({ children }: { children: React.ReactNode }) {
     measure();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    desktop.addEventListener("change", schedule);
     reduced.addEventListener("change", schedule);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      desktop.removeEventListener("change", schedule);
       reduced.removeEventListener("change", schedule);
     };
   }, [isHome]);
@@ -94,7 +92,7 @@ export function NavFrame({ children }: { children: React.ReactNode }) {
       className={cn(
         "group/nav fixed inset-x-0 top-0 z-40 h-nav-mobile border-b border-ink-15 bg-paper lg:h-nav",
         "transition-[background-color,border-color] duration-300 ease-out motion-reduce:transition-none",
-        "lg:data-over-photo:border-transparent lg:data-over-photo:bg-transparent",
+        "data-over-photo:border-transparent data-over-photo:bg-transparent",
       )}
     >
       {children}

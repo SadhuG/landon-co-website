@@ -36,7 +36,7 @@ export function MenuOverlay({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className={`${iconButton} lg:hidden`}
+        className={`${iconButton} transition-[background-color] duration-300 ease-out group-data-over-photo/nav:bg-paper/50 group-data-over-photo/nav:backdrop-blur-[20px] motion-reduce:transition-none lg:hidden`}
         aria-label="Open menu"
       >
         <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">

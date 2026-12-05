@@ -24,10 +24,10 @@ const activeLink =
 /**
  * Hero (Figma Hero v1 · Image + featured card, Slide=1–4; Mobile / Hero).
  * Full-bleed photo, no gradient or overlay; picker card bottom-left.
- * Desktop: the hero fills the whole screen, with the nav over the photo
- * (NavFrame reads `data-nav-hero`). The headline and tabs sit 80 px from the
- * left edge at every width; the headline 8% of the visible height (40–96 px)
- * below the nav, the tabs the same distance above the bottom. The picker card
+ * The hero fills the whole screen on every device, with the nav over the
+ * photo (NavFrame reads `data-nav-hero`). The headline sits 8% of the visible
+ * height below the nav (40–96 px) and the picker the same distance above the
+ * bottom. Desktop: headline and tabs 80 px from the left edge at every width. The picker card
  * is paper 90% with the photo blurred behind it (grey labels stay ≥ 4.6 : 1). Headline 72 px when the hero is under 700 px.
  * Each slide shows for 3 s: the active tab's bar fills as the timer and the
  * next slide comes when it is full. Hover and clicks don't pause it; keyboard
@@ -77,7 +77,7 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
       aria-roledescription="carousel"
       aria-label={hero.pickerLabel}
       {...{ [NAV_HERO_ATTR]: "" }}
-      className="relative flex h-[600px] flex-col justify-between overflow-hidden px-page-x-mobile pt-10 pb-5 lg:-mt-nav lg:h-svh lg:min-h-[624px] lg:px-page-x lg:pt-[calc(var(--spacing-nav)+clamp(40px,calc((100svh-var(--spacing-nav))*0.08),96px))] lg:pb-[clamp(40px,calc((100svh-var(--spacing-nav))*0.08),96px)]"
+      className="relative -mt-(--hero-nav) flex h-svh min-h-[560px] flex-col justify-between overflow-hidden px-page-x-mobile pt-[calc(var(--hero-nav)+var(--hero-gap))] pb-(--hero-gap) [--hero-gap:clamp(40px,calc((100svh-var(--hero-nav))*0.08),96px)] [--hero-nav:var(--spacing-nav-mobile)] lg:min-h-[624px] lg:px-page-x lg:[--hero-nav:var(--spacing-nav)]"
       // Hover and mouse clicks never pause; only keyboard focus does, so
       // the slide doesn't change under someone tabbing through the picker.
       onFocus={(e) => {
