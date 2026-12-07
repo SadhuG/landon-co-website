@@ -10,6 +10,15 @@ import { content } from "@/content";
 import { moreProjects } from "@/lib/projects";
 import { pageMetadata, projectOgImage } from "@/lib/site-meta";
 
+/**
+ * Allowed to wait for its content instead of showing a generic shell first.
+ * Every live project is prerendered, so visitors never wait; this only
+ * matters when Next rebuilds a project page after a publish (the Sanity
+ * webhook drops saved pages at once). Without it, Next first tries to build
+ * a shell that doesn't know which project it is, which fails.
+ */
+export const instant = false;
+
 /** Every live project is prerendered; anything else is a 404. */
 export async function generateStaticParams() {
   const projects = await content.getProjects();

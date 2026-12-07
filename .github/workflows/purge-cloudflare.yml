@@ -1,0 +1,59 @@
+# Clears Cloudflare's saved pages after every live (Production) deploy on
+# Vercel. A deploy changes the site's script files; without this, Cloudflare
+# keeps serving pages that point at the previous deploy's files.
+#
+# Vercel's GitHub app reports each deploy back to GitHub as a "deployment
+# status"; this runs when a Production one succeeds. Preview deploys are
+# ignored. It can also be run by hand from the Actions tab.
+#
+# Needs two repository secrets (Settings → Secrets and variables → Actions),
+# the same values as on Vercel: CLOUDFLARE_ZONE_ID, CLOUDFLARE_API_TOKEN.
+# Publishing in Sanity is handled separately (src/app/api/revalidate).
+
+name: Clear Cloudflare after deploy
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: purge-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    # String comparisons here ignore case; Vercel names the environment
+    # "Production" (or "Production – <project>" in a multi-project repo).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       startsWith(github.event.deployment.environment, 'Production'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Give the live domain a moment to switch over
+        if: github.event_name == 'deployment_status'
+        run: sleep 15
+
+      - name: Clear Cloudflare
+        env:
+          ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$ZONE" ] || [ -z "$TOKEN" ]; then
+            echo "::error::CLOUDFLARE_ZONE_ID or CLOUDFLARE_API_TOKEN secret is missing"
+            exit 1
+          fi
+          response=$(curl -sS -X POST \
+            "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache" \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}')
+          echo "$response"
+          if ! echo "$response" | grep -q '"success":[[:space:]]*true'; then
+            echo "::error::Cloudflare did not clear the cache"
+            exit 1
+          fi
+          echo "Cloudflare cleared for deploy ${{ github.event.deployment.sha || github.sha }}"

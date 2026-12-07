@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import ProjectPage, {
   generateMetadata,
   generateStaticParams,
+  instant,
 } from "@/app/(site)/projects/[slug]/page";
 
 const props = (slug: string) =>
@@ -12,6 +13,12 @@ const isNotFound = (e: unknown) =>
   String((e as { digest?: string })?.digest).includes("404");
 
 describe("/projects/[slug]", () => {
+  it("may wait for its content, so rebuilds after a publish don't fail", () => {
+    // Without this, every project page answered 500 after the publish
+    // webhook dropped the saved pages (see the comment on `instant`).
+    expect(instant).toBe(false);
+  });
+
   it("prerenders all 12 live projects and nothing retired", async () => {
     const params = await generateStaticParams();
     expect(params).toHaveLength(12);

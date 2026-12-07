@@ -1,9 +1,23 @@
 import type { NextConfig } from "next";
 
+const DAY = 60 * 60 * 24;
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  /* React Compiler: skips needless re-renders in the interactive pieces
+     (hero slides, drag cursor, menu, FAQ, enquiry form). Server-rendered
+     content is unaffected. */
+  reactCompiler: true,
+  /* The standard cache timer every saved page and query uses. Publishing
+     refreshes pages within seconds through the Sanity webhook
+     (src/app/api/revalidate/route.ts), so this is only a safety net in case
+     a webhook is lost. `stale`: how long a visitor's browser reuses a page
+     it already has before asking again. */
+  cacheLife: {
+    default: { stale: 300, revalidate: DAY, expire: 30 * DAY },
+  },
   experimental: {
     /* src/app/global-not-found.tsx: the 404 page for unmatched URLs, since the
        site's root layout lives in the (site) route group. */
