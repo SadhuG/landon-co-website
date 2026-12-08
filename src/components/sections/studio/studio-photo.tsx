@@ -11,7 +11,8 @@ export function StudioPhoto() {
         src={image.src}
         alt={image.alt}
         fill
-        preload
+        loading="eager"
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover"
         style={{ objectPosition: objectPosition(image) }}

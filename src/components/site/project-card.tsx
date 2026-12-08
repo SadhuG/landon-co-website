@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import type { Project } from "@/content";
 import type { Crop } from "@/copy/home";
 import { projectCodeLine } from "@/lib/project-code";
-import { objectPosition } from "@/lib/site-image";
+import { objectPosition, trimToCrops } from "@/lib/site-image";
 import { cn } from "@/lib/utils";
 import { ArrowLink } from "./arrow-link";
 
@@ -42,7 +42,12 @@ export function ProjectCard({
   preload?: boolean;
 }) {
   const href = `/projects/${project.slug}`;
-  const zoom = crop ? 1 / Math.min(crop.desktop.w, crop.mobile.w) : 1;
+  // A cropped card downloads only the area its crops show, when the CDN can
+  // cut it out; otherwise the whole photo, zoomed so the crop fills the frame.
+  const trimmed = crop ? trimToCrops(project.mainImage.src, crop) : null;
+  const shown = trimmed?.crop ?? crop;
+  const src = trimmed?.src ?? project.mainImage.src;
+  const zoom = shown ? 1 / Math.min(shown.desktop.w, shown.mobile.w) : 1;
   const scaled = (s: string) =>
     zoom === 1
       ? s
@@ -56,27 +61,32 @@ export function ProjectCard({
         <div
           className={cn(
             "absolute",
-            crop
+            shown
               ? "top-(--crop-y) left-(--crop-x) h-(--crop-h) w-(--crop-w) lg:top-(--crop-y-lg) lg:left-(--crop-x-lg) lg:h-(--crop-h-lg) lg:w-(--crop-w-lg)"
               : "inset-0",
           )}
           style={
-            crop
+            shown
               ? ({
-                  ...cropVars(crop.mobile, ""),
-                  ...cropVars(crop.desktop, "-lg"),
+                  ...cropVars(shown.mobile, ""),
+                  ...cropVars(shown.desktop, "-lg"),
                 } as CSSProperties)
               : undefined
           }
         >
           <Image
-            src={project.mainImage.src}
+            src={src}
             alt={project.mainImage.alt}
             fill
             sizes={`(min-width: 1024px) ${scaled(sizes.desktop)}, ${scaled(sizes.mobile)}`}
-            preload={preload}
+            {...(preload && { loading: "eager", fetchPriority: "high" })}
             className="object-cover"
-            style={{ objectPosition: objectPosition(project.mainImage) }}
+            style={{
+              // The focus point belongs to the whole photo, not a trimmed area.
+              objectPosition: trimmed
+                ? "50% 50%"
+                : objectPosition(project.mainImage),
+            }}
           />
         </div>
       </div>
