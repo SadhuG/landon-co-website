@@ -13,7 +13,7 @@ import { usePrefersReducedMotion } from "./use-reduced-motion";
 
 export type HeroSlide = { name: string; href: string; image: SiteImage };
 
-const SLIDE_MS = 3000; // Figma: After delay 3 s → next slide
+const SLIDE_MS = 5000; // 5 s per slide (Figma prototype had 3 s)
 const SWIPE_PX = 40;
 
 const number = (i: number) => String(i + 1).padStart(2, "0");
@@ -29,7 +29,7 @@ const activeLink =
  * height below the nav (40–96 px) and the picker the same distance above the
  * bottom. Desktop: headline and tabs 80 px from the left edge at every width. The picker card
  * is paper 90% with the photo blurred behind it (grey labels stay ≥ 4.6 : 1). Headline 72 px when the hero is under 700 px.
- * Each slide shows for 3 s: the active tab's bar fills as the timer and the
+ * Each slide shows for 5 s: the active tab's bar fills as the timer and the
  * next slide comes when it is full. Hover and clicks don't pause it; keyboard
  * focus inside the hero does (the bar stops);
  * reduced motion turns it off and shows the bar full.
