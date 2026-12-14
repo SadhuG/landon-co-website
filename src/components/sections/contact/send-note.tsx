@@ -13,7 +13,9 @@ const copy = contactPage;
  * the enquiry form right at 600, 80 apart; mobile stacked 48 apart. On
  * Contact · Sent (186:12416 / 186:13277) the form is replaced by the thanks
  * block: Heading 2 (Mobile/Heading 2), reply note, urgent line and "Send
- * another note" (link style, no arrow) back to /contact, 20 apart.
+ * another note" (link style, no arrow) back to /contact, 20 apart. Below
+ * them, past an Ink 15% line, a small note that this is a portfolio demo
+ * and nothing was sent (not in Figma).
  */
 export function SendNote({
   contact,
@@ -44,6 +46,9 @@ export function SendNote({
           <ArrowLink kind="page" href={copy.sent.again.href} arrow={false}>
             {copy.sent.again.label}
           </ArrowLink>
+          <p className="mt-5 w-full border-t border-ink-15 pt-5 text-small text-stone">
+            {copy.sent.demo}
+          </p>
         </div>
       ) : (
         <EnquiryForm className="min-w-0 lg:w-[600px]" />

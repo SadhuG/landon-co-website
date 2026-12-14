@@ -1,9 +1,27 @@
 # Landon & Co. — website
 
-The website for **Landon & Co.** (L&Co), an architecture and interiors studio.
-It's a Next.js site with a built-in content dashboard (Sanity Studio) at
-`/admin`, where the studio edits projects, the Studio page, contact details
-and which projects appear on the homepage.
+> **A portfolio project.** Landon & Co. is a fictional architecture and
+> interiors studio in Pune. The studio, its people, clients and projects are
+> invented, and the project photos are generated. The contact form checks
+> what you type but sends nothing (see [The enquiry form](#the-enquiry-form)).
+
+**Live site:** _link coming at launch_
+
+![The Landon & Co. homepage: a white single-storey villa with a long pool under the headline "Design that stands."](docs/readme/home.webp)
+
+## What I made
+
+- **The brand and design.** Identity, type and colour system, wireframes and
+  desktop and mobile designs for every page, all in Figma.
+- **The website.** Built from those designs in Next.js, with every page
+  responsive from phone to wide desktop.
+- **The editing experience.** A content dashboard at `/admin` (Sanity Studio)
+  where the studio edits projects, the Studio page, contact details and which
+  projects appear on the homepage, with a live preview of unpublished edits.
+- **Publishing and speed.** Pages are pre-built and served from a CDN. A
+  publish in the dashboard reaches the live site within seconds.
+
+The sections below are the technical handbook for running and deploying it.
 
 ## Pages
 
@@ -193,7 +211,15 @@ tests/               Vitest tests, mirroring src/
 sanity.config.ts     dashboard configuration
 ```
 
-## Known gaps
+## The enquiry form
 
-- The enquiry form validates on both browser and server but doesn't deliver
-  messages yet (`src/app/(site)/contact/actions.ts`, `TODO(delivery)`).
+The form (homepage, every page's contact block and `/contact`) is
+intentionally a demo. It checks every field in the browser and again on the
+server, then shows the "Thanks, we have your note" page, but it never sends
+or stores the message, because there's no real studio to receive it. The
+thanks page says so in a short note at the bottom.
+
+To make it deliver messages, send them from `sendEnquiry` in
+`src/app/(site)/contact/actions.ts` (marked `TODO(delivery)`) to a mail
+service or CRM, and remove `demo` from the thanks copy in
+`src/copy/contact.ts`.

@@ -29,6 +29,8 @@ export const contactPage = {
     urgent: (phone: string) => `If it’s urgent, call ${phone}.`,
     /** Figma: Send another note → Contact. */
     again: { label: "Send another note", href: "/contact" },
+    /** Not in Figma: the site is a portfolio piece and the form delivers nothing. */
+    demo: "This site is a portfolio project. Landon & Co. is a fictional studio, so the form checks your note but doesn’t send it anywhere.",
   },
   next: {
     title: ["What happens", br(), "after you write."] satisfies TitlePart[],
