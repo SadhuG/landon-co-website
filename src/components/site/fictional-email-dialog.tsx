@@ -2,46 +2,79 @@
 
 import { Dialog } from "@base-ui/react/dialog";
 import { useEffect, useRef, useState } from "react";
-import { fictionalEmail as copy } from "@/copy/fictional-email";
-import { buttonStyles } from "./button-link";
+import {
+  fictionalContact as copy,
+  type FictionalContactKind,
+} from "@/copy/fictional-email";
 import { cn } from "@/lib/utils";
+import { buttonStyles } from "./button-link";
+
+/** Email, phone and WhatsApp links: everything that would reach a person. */
+const CONTACT_LINK =
+  'a[href^="mailto:"], a[href^="tel:"], a[href^="https://wa.me/"]';
+
+type Contact = { kind: FictionalContactKind; value: string };
+
+/** What the pop-up names: the address, or the number as shown on the page. */
+export function readContact(link: HTMLAnchorElement): Contact {
+  const href = link.getAttribute("href") ?? "";
+  if (href.startsWith("mailto:")) {
+    return {
+      kind: "email",
+      value: decodeURIComponent(href.slice(7).split("?")[0]),
+    };
+  }
+  const shown = link.textContent?.trim() ?? "";
+  if (/\d{6,}/.test(shown.replace(/\D/g, "")))
+    return { kind: "phone", value: shown };
+  // A label like "WhatsApp": spell the number out, Indian mobiles as
+  // +91 98220 77001 to match how the site writes them.
+  const digits = href.replace(/\D/g, "");
+  const value = /^91\d{10}$/.test(digits)
+    ? `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`
+    : `+${digits}`;
+  return { kind: "phone", value };
+}
 
 /**
- * Catches every email link on the page (footer, contact blocks, Studio,
- * mobile menu, legal pages) and shows a note that the address is fictional
- * instead of opening a mail app. One listener covers them all, so the links
- * themselves stay plain `mailto:` anchors.
+ * Catches every email, phone and WhatsApp link on the page (footer, contact
+ * blocks, Studio, mobile menu, legal pages) and shows a note that the
+ * address or number is fictional instead of opening a mail app, dialler or
+ * WhatsApp. One listener covers them all, so the links stay plain anchors.
  *
- * Figma "Fictional email pop-up": Paper panel, 520 wide with 40 padding
+ * Figma "Fictional contact pop-up": Paper panel, 520 wide with 40 padding
  * (mobile: 20 from the screen edges, 24 padding), Ink 40% scrim; Label in
- * Laterite, Heading 3 (Mobile/Heading 3), Body in Stone with the address in
+ * Laterite, Heading 3 (Mobile/Heading 3), Body in Stone with the value in
  * Ink, Primary "Got it". Escape and a click outside close it too; focus
  * goes back to the link that opened it.
  */
 export function FictionalEmailDialog() {
-  const [address, setAddress] = useState<string | null>(null);
+  const [contact, setContact] = useState<Contact | null>(null);
   const opener = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     function onClick(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0) return;
-      const link = (event.target as Element | null)?.closest?.(
-        'a[href^="mailto:"]',
-      );
+      const link = (event.target as Element | null)?.closest?.(CONTACT_LINK);
       if (!(link instanceof HTMLAnchorElement)) return;
       event.preventDefault();
       opener.current = link;
-      setAddress(decodeURIComponent(link.href.slice(7).split("?")[0]));
+      setContact(readContact(link));
     }
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
+  // Keep the last text while the pop-up fades out.
+  const [shown, setShown] = useState<Contact | null>(null);
+  if (contact && contact !== shown) setShown(contact);
+  const text = copy[shown?.kind ?? "email"];
+
   return (
     <Dialog.Root
-      open={address !== null}
+      open={contact !== null}
       onOpenChange={(open) => {
-        if (!open) setAddress(null);
+        if (!open) setContact(null);
       }}
     >
       <Dialog.Portal>
@@ -55,12 +88,13 @@ export function FictionalEmailDialog() {
               {copy.label}
             </p>
             <Dialog.Title className="text-m-h3 lg:text-h3">
-              {copy.title}
+              {text.title}
             </Dialog.Title>
           </div>
           <Dialog.Description className="text-body text-stone">
-            {copy.before} <span className="text-ink">{address}</span>{" "}
-            {copy.after}
+            {text.before}{" "}
+            <span className="whitespace-nowrap text-ink">{shown?.value}</span>{" "}
+            {text.after}
           </Dialog.Description>
           <Dialog.Close
             className={cn(

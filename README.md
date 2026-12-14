@@ -3,7 +3,9 @@
 > **A portfolio project.** Landon & Co. is a fictional architecture and
 > interiors studio in Pune. The studio, its people, clients and projects are
 > invented, and most project photos are AI-generated. The contact form checks
-> what you type but sends nothing (see [The enquiry form](#the-enquiry-form)).
+> what you type but sends nothing (see [The enquiry form](#the-enquiry-form)),
+> and the email, phone and WhatsApp links open a note that they're imagined
+> (`src/components/site/fictional-email-dialog.tsx`) instead of reaching anyone.
 
 **Live site:** _link coming at launch_
 
