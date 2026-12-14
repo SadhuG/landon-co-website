@@ -19,7 +19,11 @@ export const NOT_FOUND_PATH = "/_not-found";
  */
 export async function proxy(request: NextRequest) {
   if (isUnknownProject(request.nextUrl.pathname, await getProjectSlugs())) {
-    return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
+    // The status is set here too: on Vercel the rewritten page otherwise
+    // answers 200, and Cloudflare would keep that "not found" copy.
+    return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url), {
+      status: 404,
+    });
   }
   return NextResponse.next();
 }
