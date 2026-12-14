@@ -7,7 +7,7 @@
 > and the email, phone and WhatsApp links open a note that they're imagined
 > (`src/components/site/fictional-email-dialog.tsx`) instead of reaching anyone.
 
-**Live site:** _link coming at launch_
+**Live site:** <https://landon-co-website.vercel.app>
 
 ![The Landon & Co. homepage: a white single-storey villa with a long pool under the headline "Design that stands."](docs/readme/home.webp)
 
