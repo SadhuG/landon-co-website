@@ -1,6 +1,7 @@
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { ReactNode } from "react";
+import { FictionalEmailDialog } from "./fictional-email-dialog";
 import { Footer } from "./footer";
 import { Nav } from "./nav";
 import "../../app/globals.css";
@@ -34,6 +35,7 @@ export function SiteDocument({
           {children}
         </main>
         <Footer />
+        <FictionalEmailDialog />
         {after}
       </body>
     </html>
