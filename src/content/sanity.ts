@@ -3,7 +3,7 @@
  *
  * - Public site: published content. Every publish reaches the site in
  *   seconds through the Sanity webhook (src/app/api/revalidate/route.ts),
- *   which drops all pages tagged "sanity" and clears Cloudflare.
+ *   which drops all pages tagged "sanity".
  *   `<SanityLive>` also refreshes pages for anyone who has the site open.
  *   The one-day `cacheLife` (next.config.ts) is only a safety net in case a
  *   webhook is lost.
